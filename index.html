@@ -4,12 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SOHAN TECH – Mobiles, Laptops, Chargers & Accessories</title>
-  <meta name="description" content="SOHAN TECH – Discover the latest mobiles, laptops, chargers and accessories. Premium tech at your fingertips." />
+  <meta name="description" content="SOHAN TECH – Discover the latest mobiles, laptops, chargers, drones and accessories. Premium tech at your fingertips." />
+  <meta name="theme-color" content="#070d19" />
+  <meta property="og:title" content="SOHAN TECH – Mobiles, Laptops, Chargers & Accessories" />
+  <meta property="og:description" content="Discover the latest mobiles, laptops, chargers, drones and accessories in Bangladesh." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/images/banners/exchange-offer.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="manifest" href="/manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="icon" type="image/png" href="https://avatars.githubusercontent.com/u/260539794?v=4&s=32" />
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" /></noscript>
+  <link rel="icon" type="image/svg+xml" href="images/icons/icon.svg" />
+  <link rel="preload" as="image" href="images/banners/exchange-offer.webp" fetchpriority="high" />
+  <link rel="stylesheet" href="css/style.css?v=6" />
   <script>(function(){const t=localStorage.getItem('st_theme')||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);})();</script>
 </head>
 <body>
@@ -28,7 +37,7 @@
       <!-- Center: Combined Category & Main Links with Dropdowns -->
       <div class="nav-categories">
         <div class="cat-item" data-cat="mobiles">
-          <a href="pages/mobiles.html"><img src="images/categories/1.svg" class="cat-svg-icon" alt="" /> PHONES</a>
+          <a href="pages/mobiles.html"><img src="images/categories/1.svg" class="cat-svg-icon" width="18" height="18" alt="" /> PHONES</a>
           <div class="cat-dropdown">
             <div class="cat-drop-grid cols-3">
               <a href="pages/mobiles.html?brand=Apple">Apple iPhone</a>
@@ -47,7 +56,7 @@
           </div>
         </div>
         <div class="cat-item" data-cat="laptops">
-          <a href="pages/laptops.html"><img src="images/categories/3.svg" class="cat-svg-icon" alt="" /> LAPTOP</a>
+          <a href="pages/laptops.html"><img src="images/categories/3.svg" class="cat-svg-icon" width="18" height="18" alt="" /> LAPTOP</a>
           <div class="cat-dropdown">
             <div class="cat-drop-grid cols-3">
               <a href="pages/laptops.html?brand=Apple">Apple MacBook</a>
@@ -64,7 +73,7 @@
           </div>
         </div>
         <div class="cat-item" data-cat="chargers">
-          <a href="pages/chargers.html"><img src="images/categories/7.svg" class="cat-svg-icon" alt="" /> CHARGERS</a>
+          <a href="pages/chargers.html"><img src="images/categories/7.svg" class="cat-svg-icon" width="18" height="18" alt="" /> CHARGERS</a>
           <div class="cat-dropdown">
             <div class="cat-drop-grid cols-2">
               <a href="pages/chargers.html?brand=Anker">Anker GaN / Prime</a>
@@ -80,7 +89,7 @@
           </div>
         </div>
         <div class="cat-item" data-cat="accessories">
-          <a href="pages/accessories.html"><img src="images/categories/6.svg" class="cat-svg-icon" alt="" /> ACCESSORIES</a>
+          <a href="pages/accessories.html"><img src="images/categories/6.svg" class="cat-svg-icon" width="18" height="18" alt="" /> ACCESSORIES</a>
           <div class="cat-dropdown">
             <div class="cat-drop-grid cols-3">
               <a href="pages/accessories.html?brand=Apple">Apple AirPods & Watch</a>
@@ -97,7 +106,7 @@
           </div>
         </div>
         <div class="cat-item" data-cat="drones">
-          <a href="pages/drones.html"><img src="images/categories/5.svg" class="cat-svg-icon" alt="" /> DRONES</a>
+          <a href="pages/drones.html"><img src="images/categories/5.svg" class="cat-svg-icon" width="18" height="18" alt="" /> DRONES</a>
           <div class="cat-dropdown">
             <div class="cat-drop-grid cols-2">
               <a href="pages/drones.html?brand=DJI">DJI Mini / Air / Mavic</a>
@@ -119,47 +128,34 @@
 
       <!-- Exact Middle Between SUPPORT and SEARCH: Admin Info Button -->
       <div class="nav-admin-slot">
-        <a href="https://sohanahammed14.vercel.app/" target="_blank" rel="noopener noreferrer" class="nav-admin-btn" title="Admin — Sohan Ahammed">
-          <span class="admin-avatar-icon"><img src="https://avatars.githubusercontent.com/u/260539794?v=4&s=40" alt="Sohan Ahammed" class="admin-avatar-img" /></span>
+        <a href="https://sohanahmed.co.uk/" target="_blank" rel="noopener noreferrer" class="nav-admin-btn" title="Admin — Sohan Ahammed">
+          <span class="admin-avatar-icon"><img src="images/icons/admin-avatar.webp" alt="Sohan Ahammed" width="20" height="20" class="admin-avatar-img" decoding="async" /></span>
           <span class="admin-btn-text">ADMIN INFO</span>
         </a>
       </div>
 
       <!-- Right: Action Buttons -->
       <div class="nav-actions">
-        <button class="icon-btn" id="searchBtn" aria-label="Search" title="Search">
+        <button type="button" class="cmd-k-btn" id="cmdPaletteBtn" aria-label="Smart Command Palette" title="Smart Tech Finder (⌘K)">⌘K</button>
+        <button type="button" class="icon-btn" id="searchBtn" aria-label="Search" title="Search">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         </button>
-        <button class="icon-btn" id="cartBtn" aria-label="Cart" title="Cart">
+        <button type="button" class="icon-btn" id="wishlistBtn" aria-label="Wishlist" title="Wishlist">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span class="cart-badge wish-badge" id="wishlistCountBadge">0</span>
+        </button>
+        <button type="button" class="icon-btn" id="cartBtn" aria-label="Cart" title="Cart">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
           <span class="cart-badge" id="cartCount">0</span>
         </button>
         <a href="pages/account.html" class="icon-btn" id="userBtn" aria-label="My Account" title="My Account" style="color:inherit;text-decoration:none;display:flex;align-items:center;justify-content:center;">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
         </a>
-        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle light/dark mode">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle light/dark mode">
           <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           <svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
         </button>
-        <button class="hamburger" id="hamburger" aria-label="Menu">
-          <span></span><span></span><span></span>
-        </button>
       </div>
-    </div>
-
-    <!-- Mobile menu -->
-    <div class="mobile-menu" id="mobileMenu">
-      <a href="pages/mobiles.html"><img src="images/categories/1.svg" class="cat-svg-icon" alt="" /> Mobiles</a>
-      <a href="pages/laptops.html"><img src="images/categories/3.svg" class="cat-svg-icon" alt="" /> Laptops</a>
-      <a href="pages/chargers.html"><img src="images/categories/7.svg" class="cat-svg-icon" alt="" /> Chargers</a>
-      <a href="pages/accessories.html"><img src="images/categories/6.svg" class="cat-svg-icon" alt="" /> Accessories</a>
-      <a href="pages/drones.html"><img src="images/categories/5.svg" class="cat-svg-icon" alt="" /> Drones</a>
-      <a href="pages/orders.html">📦 Orders</a>
-      <a href="pages/account.html">👤 Account</a>
-      <a href="pages/support.html">🎯 Support</a>
-      <a href="https://sohanahammed14.vercel.app/" target="_blank" rel="noopener noreferrer" class="admin-info-mobile-link">
-        <span class="admin-avatar-icon-mobile"><img src="https://avatars.githubusercontent.com/u/260539794?v=4&s=40" alt="Sohan" class="admin-avatar-img" /></span> Admin Info
-      </a>
     </div>
 
     <!-- Search overlay -->
@@ -186,16 +182,16 @@
       <button class="cat-sidebar-close" id="catSidebarClose" aria-label="Close menu">✕</button>
     </div>
     <div class="cat-sidebar-body">
-      <a href="pages/mobiles.html" class="cat-sidebar-item"><img src="images/categories/1.svg" class="cat-svg-icon" alt="" /> Mobiles</a>
-      <a href="pages/laptops.html" class="cat-sidebar-item"><img src="images/categories/3.svg" class="cat-svg-icon" alt="" /> Laptops</a>
-      <a href="pages/chargers.html" class="cat-sidebar-item"><img src="images/categories/7.svg" class="cat-svg-icon" alt="" /> Chargers</a>
-      <a href="pages/accessories.html" class="cat-sidebar-item"><img src="images/categories/6.svg" class="cat-svg-icon" alt="" /> Accessories</a>
-      <a href="pages/drones.html" class="cat-sidebar-item"><img src="images/categories/5.svg" class="cat-svg-icon" alt="" /> Drones</a>
+      <a href="pages/mobiles.html" class="cat-sidebar-item"><img src="images/categories/1.svg" class="cat-svg-icon" width="18" height="18" alt="" /> Mobiles</a>
+      <a href="pages/laptops.html" class="cat-sidebar-item"><img src="images/categories/3.svg" class="cat-svg-icon" width="18" height="18" alt="" /> Laptops</a>
+      <a href="pages/chargers.html" class="cat-sidebar-item"><img src="images/categories/7.svg" class="cat-svg-icon" width="18" height="18" alt="" /> Chargers</a>
+      <a href="pages/accessories.html" class="cat-sidebar-item"><img src="images/categories/6.svg" class="cat-svg-icon" width="18" height="18" alt="" /> Accessories</a>
+      <a href="pages/drones.html" class="cat-sidebar-item"><img src="images/categories/5.svg" class="cat-svg-icon" width="18" height="18" alt="" /> Drones</a>
       <a href="pages/orders.html" class="cat-sidebar-item">📦 Orders</a>
       <a href="pages/account.html" class="cat-sidebar-item">👤 Account</a>
       <a href="pages/support.html" class="cat-sidebar-item">🎯 Support</a>
-      <a href="https://sohanahammed14.vercel.app/" target="_blank" rel="noopener noreferrer" class="cat-sidebar-item admin-sidebar-item">
-        <span class="admin-avatar-icon-mobile"><img src="https://avatars.githubusercontent.com/u/260539794?v=4&s=40" alt="Sohan" class="admin-avatar-img" /></span> Admin Info
+      <a href="https://sohanahmed.co.uk/" target="_blank" rel="noopener noreferrer" class="cat-sidebar-item admin-sidebar-item">
+        <span class="admin-avatar-icon-mobile"><img src="images/icons/admin-avatar.webp" alt="Sohan" width="22" height="22" class="admin-avatar-img" decoding="async" /></span> Admin Info
       </a>
     </div>
   </aside>
@@ -213,7 +209,7 @@
               <div class="banner-slide" style="background:linear-gradient(135deg,#0c0602 0%,#2d1203 50%,#180800 100%)">
                 <div class="slide-content">
                   <div class="slide-badge" style="background:rgba(249,115,22,.25);color:#fb923c">🔄 EXCHANGE & UPGRADE OFFER</div>
-                  <h2 class="slide-title">পুরোনো ফোন এক্সচেঞ্জ করলেই <span class="slide-highlight" style="background:linear-gradient(135deg,#fb923c,#f97316);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">১৫% পর্যন্ত বোনাস</span></h2>
+                  <h1 class="slide-title">পুরোনো ফোন এক্সচেঞ্জ করলেই <span class="slide-highlight" style="background:linear-gradient(135deg,#fb923c,#f97316);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">১৫% পর্যন্ত বোনাস</span></h1>
                   <p class="slide-desc">Exchange your old smartphone & get instant trade-in valuation with an extra 15% bonus voucher!</p>
                   <div class="slide-features">
                     <span>🚚 Instant Doorstep Valuation</span>
@@ -225,20 +221,20 @@
                   </div>
                 </div>
                 <div class="slide-visual">
-                  <img src="images/banners/exchange-offer.jpg" alt="Exchange Offer Bonus" class="slide-phone-img" style="border-radius:14px;box-shadow:0 12px 36px rgba(0,0,0,.6)" />
+                  <img src="images/banners/exchange-offer.webp" alt="Exchange Offer Bonus" width="1400" height="1050" fetchpriority="high" decoding="async" class="slide-phone-img" style="border-radius:14px;box-shadow:0 12px 36px rgba(0,0,0,.6)" />
                 </div>
               </div>
               <!-- Slide 2: iPhone 17 Flagship Launch -->
               <div class="banner-slide" style="background:linear-gradient(135deg,#120924 0%,#24103f 50%,#091736 100%)">
                 <div class="slide-content">
                   <div class="slide-badge" style="background:rgba(168,85,247,.25);color:#d8b4fe">🍎 OFFICIAL FLAGSHIP LAUNCH</div>
-                  <h2 class="slide-title">iPhone 17 <span class="slide-highlight" style="background:linear-gradient(135deg,#c084fc,#818cf8);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">Series</span></h2>
+                  <h2 class="slide-title">iPhone 17 <span class="slide-highlight" style="background:linear-gradient(135deg,#c084fc,#818cf8);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">Pro Max</span></h2>
                   <p class="slide-desc">A19 Pro Chip · Slim Titanium Frame · 48MP Fusion Triple Camera · Cosmic Orange</p>
-                  <div class="slide-price-tag">Starting from <strong>৳ 1,59,999</strong></div>
-                  <a href="pages/mobiles.html" class="btn btn-primary slide-btn" style="background:#8b5cf6" onclick="addToCart('m2',199999,'📱')">Buy iPhone 17 →</a>
+                  <div class="slide-price-tag">Starting from <strong>৳ 1,99,999</strong></div>
+                  <button type="button" class="btn btn-primary slide-btn" style="background:#8b5cf6" onclick="buyNowHero('m2',event)">Buy iPhone 17 Pro Max →</button>
                 </div>
                 <div class="slide-visual">
-                  <img src="images/banners/iphone17-launch.jpg" alt="iPhone 17 Series Launch" class="slide-phone-img" style="border-radius:14px;box-shadow:0 12px 36px rgba(0,0,0,.6)" />
+                  <img src="images/banners/iphone17-launch.webp" loading="lazy" decoding="async" alt="iPhone 17 Series Launch" width="1400" height="1050" class="slide-phone-img" style="border-radius:14px;box-shadow:0 12px 36px rgba(0,0,0,.6)" />
                 </div>
               </div>
               <!-- Slide 3: MacBook & Windows Deals -->
@@ -248,10 +244,10 @@
                   <h2 class="slide-title">MacBook Air <span class="slide-highlight" style="background:linear-gradient(135deg,#06b6d4,#3b82f6);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">M5 & Deals</span></h2>
                   <p class="slide-desc">Impossibly thin. Incredibly powerful. The ultimate performance laptops on special offer.</p>
                   <div class="slide-price-tag">Starting from <strong>৳ 1,49,999</strong></div>
-                  <a href="pages/laptops.html" class="btn btn-primary slide-btn" style="background:#0ea5e9" onclick="addToCart('l15',149999,'💻')">Shop Laptops →</a>
+                  <a href="pages/laptops.html" class="btn btn-primary slide-btn" style="background:#0ea5e9">Shop Laptops →</a>
                 </div>
                 <div class="slide-visual">
-                  <img src="images/banners/laptop-deals.jpg" alt="Windows Laptops Deals" class="slide-laptop-img" style="border-radius:14px;box-shadow:0 12px 36px rgba(0,0,0,.6)" />
+                  <img src="images/banners/laptop-deals.webp" loading="lazy" decoding="async" alt="Windows Laptops Deals" width="1400" height="783" class="slide-laptop-img" style="border-radius:14px;box-shadow:0 12px 36px rgba(0,0,0,.6)" />
                 </div>
               </div>
             </div>
@@ -271,26 +267,26 @@
         </div>
         <!-- Side Banners -->
         <div class="banner-side">
-          <div class="side-card side-card-top" onclick="window.location.href='pages/laptops.html'" style="background-image:url('images/banners/laptop-deals.jpg');background-size:cover;background-position:center">
-            <div class="side-card-bg" style="background:linear-gradient(135deg,rgba(15,23,42,.92),rgba(30,41,59,.7))"></div>
+          <a href="pages/laptops.html" class="side-card side-card-top" style="background-image:url('images/banners/laptop-deals.webp');background-size:cover;background-position:center">
+            <div class="side-card-bg" style="background:linear-gradient(135deg,rgba(7,13,25,.92),rgba(14,23,42,.72))"></div>
             <div class="side-card-content" style="position:relative;z-index:2">
               <span class="side-tag" style="color:#38bdf8">Best deals on</span>
-              <h3 style="color:#fff">WINDOWS LAPTOPS<br/>& MACBOOK</h3>
+              <h3 style="color:#fff">WINDOWS LAPTOPS<br/>&amp; MACBOOK</h3>
               <div class="side-badge-row">
                 <span class="side-warranty">🛡️ 1 YEAR OFFICIAL WARRANTY</span>
               </div>
-              <a href="pages/laptops.html" class="side-btn">Buy Now →</a>
+              <span class="side-btn">Buy Now →</span>
             </div>
-          </div>
-          <div class="side-card side-card-bottom" onclick="window.location.href='#deals'" style="background-image:url('images/banners/gaming-zone.jpg');background-size:cover;background-position:center">
-            <div class="side-card-bg" style="background:linear-gradient(135deg,rgba(40,15,0,.92),rgba(80,30,0,.75))"></div>
+          </a>
+          <a href="#deals" class="side-card side-card-bottom" style="background-image:url('images/banners/gaming-zone.webp');background-size:cover;background-position:center">
+            <div class="side-card-bg" style="background:linear-gradient(135deg,rgba(7,13,25,.92),rgba(30,27,75,.78))"></div>
             <div class="side-card-content" style="position:relative;z-index:2">
               <span class="side-tag" style="color:#fbbf24">Largest Tech Store</span>
               <h3 style="font-size:20px;color:#fff">SOHAN TECH</h3>
-              <p class="side-offer" style="color:#fde68a">ENJOY UP TO <strong style="color:#fbbf24;font-size:18px">70% OFF</strong></p>
-              <a href="#deals" class="side-btn" style="background:#b45309;border-color:#b45309">Shop Deals →</a>
+              <p class="side-offer" style="color:#fde68a">ENJOY UP TO <strong style="color:#fbbf24;font-size:18px">40% OFF</strong></p>
+              <span class="side-btn" style="background:#b45309;border-color:#b45309">Shop Deals →</span>
             </div>
-          </div>
+          </a>
         </div>
       </div>
     </section>
@@ -308,7 +304,7 @@
         </div>
         <div class="trust-item">
           <span class="trust-icon">🔄</span>
-          <span class="trust-text">7-Day Easy Returns</span>
+          <span class="trust-text">30-Day Easy Returns</span>
         </div>
         <div class="trust-item">
           <span class="trust-icon">💳</span>
@@ -332,7 +328,7 @@
         <div class="na-hero-card">
           <div class="na-glow"></div>
           <div class="na-image-wrap">
-            <img src="images/mobiles/S26 Ultra.png" alt="Samsung Galaxy S26 Ultra" class="na-phone-img" />
+            <img src="images/mobiles/s26-ultra.webp" loading="lazy" decoding="async" alt="Samsung Galaxy S26 Ultra" width="760" height="513" class="na-phone-img" />
           </div>
           <div class="na-info">
             <div class="na-label">NEW ARRIVAL</div>
@@ -346,7 +342,7 @@
               <div class="na-discount">-10%</div>
             </div>
             <div class="na-actions">
-              <button class="btn btn-primary" onclick="addToCart('m6',134999,'📱')">Add to Cart</button>
+              <button class="btn btn-primary" onclick="addToCart('m6',134999,'📱',event)">Add to Cart</button>
               <button class="btn btn-ghost na-wishlist" id="naWishlistBtn" onclick="toggleWishlist('m6', this)">♡ Wishlist</button>
             </div>
           </div>
@@ -373,7 +369,7 @@
           </div>
         </div>
         <div class="exchange-strip-visual">
-          <img src="images/banners/exchange-offer.jpg" alt="Exchange Offer Bonus" class="exchange-strip-img" />
+          <img src="images/banners/exchange-offer.webp" alt="Exchange Offer Bonus" width="320" height="200" loading="lazy" decoding="async" class="exchange-strip-img" />
         </div>
       </div>
     </section>
@@ -391,7 +387,7 @@
     <!-- ===== DUAL PROMO BANNER GRID ===== -->
     <section class="promo-grid-dual">
       <a href="pages/accessories.html" class="promo-card-image">
-        <img src="images/banners/gadgets-banner.jpg" alt="Gadgets & Accessories" class="promo-card-bg" />
+        <img src="images/banners/gadgets-banner.webp" loading="lazy" decoding="async" alt="Gadgets & Accessories" width="1400" height="1050" class="promo-card-bg" />
         <div class="promo-card-overlay">
           <span class="cat-promo-tag" style="background:#8b5cf6">Trending Tech</span>
           <h3>Gadgets Wonderland</h3>
@@ -400,7 +396,7 @@
         </div>
       </a>
       <a href="pages/laptops.html" class="promo-card-image">
-        <img src="images/banners/gaming-zone.jpg" alt="Pro Gaming Zone" class="promo-card-bg" />
+        <img src="images/banners/gaming-zone.webp" loading="lazy" decoding="async" alt="Pro Gaming Zone" width="1400" height="1050" class="promo-card-bg" />
         <div class="promo-card-overlay">
           <span class="cat-promo-tag" style="background:#0ea5e9">Performance Beasts</span>
           <h3>Pro Gaming Arena</h3>
@@ -589,9 +585,10 @@
           <h4>Contact</h4>
           <ul class="contact-list">
             <li>📍 Dhaka, Bangladesh</li>
-            <li>📞 <a href="tel:+8801905857651" style="color:inherit;text-decoration:none">+880 1905-857651</a></li>
+            <li>📞 <a href="tel:+8801905867651" style="color:inherit;text-decoration:none">+880 1905-867651</a></li>
             <li>✉️ <a href="mailto:sohanahamed884@gmail.com" style="color:inherit;text-decoration:none">sohanahamed884@gmail.com</a></li>
-            <li>🔗 <a href="https://www.facebook.com/sohanahammed014" target="_blank" style="color:inherit;text-decoration:none">Facebook Page</a></li>
+            <li>🔗 <a href="https://www.facebook.com/sohanahammed014" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none">Facebook Page</a></li>
+            <li>🌐 <a href="https://sohanahmed.co.uk/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none">Portfolio</a></li>
             <li>🕐 Sat–Thu, 9am–9pm</li>
           </ul>
         </div>
@@ -655,9 +652,8 @@
   <!-- ===== SCROLL TO TOP ===== -->
   <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">↑</button>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="js/api.js?v=2"></script>
-  <script src="js/db.js"></script>
-  <script src="js/app.js"></script>
+  <script defer src="js/api.js?v=6"></script>
+  <script defer src="js/db.js?v=6"></script>
+  <script defer src="js/app.js?v=6"></script>
 </body>
 </html>

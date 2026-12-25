@@ -60,6 +60,10 @@ CREATE POLICY "Allow order insert" ON orders
 CREATE POLICY "Allow order select" ON orders
   FOR SELECT USING (true);
 
+-- Allow order updates (status / notes / payment method)
+CREATE POLICY "Allow order update" ON orders
+  FOR UPDATE USING (true);
+
 -- ===== ORDER ITEMS =====
 -- Allow order item creation
 CREATE POLICY "Allow order item insert" ON order_items
@@ -85,4 +89,7 @@ CREATE POLICY "Allow newsletter select" ON newsletter_subscribers
 -- ==========================================================
 -- IMPORTANT: After running this, RLS is enforced.
 -- The anon key will now respect these policies.
+-- SECURITY NOTE: In production, migrate custom users/password
+-- auth to Supabase Auth (or SECURITY DEFINER RPC functions) so
+-- password hashes and cross-user rows are never exposed via anon.
 -- ==========================================================

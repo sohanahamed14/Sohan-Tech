@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — Page Not Found | SOHAN TECH</title>
+  <meta name="description" content="The page you requested could not be found on SOHAN TECH." />
+  <meta name="theme-color" content="#070d19" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" /></noscript>
+  <link rel="icon" type="image/svg+xml" href="/images/icons/icon.svg" />
+  <link rel="stylesheet" href="/css/style.css?v=6" />
+  <script>(function(){const t=localStorage.getItem('st_theme')||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);})();</script>
+</head>
+<body>
+  <main class="error-404-wrap">
+    <div class="error-404-card">
+      <div class="error-404-badge">⚡ SOHAN TECH</div>
+      <h1>404</h1>
+      <h2>Signal Lost — Page Not Found</h2>
+      <p>The product or page you are looking for has moved or does not exist. Jump back into the store or press <strong>⌘K</strong> to search instantly.</p>
+      <div class="error-404-actions">
+        <a href="/" class="btn btn-primary">← Back to Home</a>
+        <a href="/pages/mobiles.html" class="btn btn-dark">📱 Mobiles</a>
+        <a href="/pages/laptops.html" class="btn btn-dark">💻 Laptops</a>
+        <a href="/pages/support.html" class="btn btn-dark">🎯 Support</a>
+        <button type="button" class="btn btn-ghost" onclick="if(typeof openCommandPalette==='function')openCommandPalette()">⌘K Search Tech</button>
+      </div>
+    </div>
+  </main>
+  <div class="toast" id="toast"></div>
+  <script defer src="/js/api.js?v=6"></script>
+  <script defer src="/js/db.js?v=6"></script>
+  <script defer src="/js/app.js?v=6"></script>
+</body>
+</html>

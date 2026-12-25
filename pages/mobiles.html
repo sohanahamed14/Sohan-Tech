@@ -5,50 +5,39 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>All Mobiles – SOHAN TECH</title>
   <meta name="description" content="Browse all smartphones at SOHAN TECH – Samsung, iPhone, Xiaomi, OnePlus, Realme, OPPO and more." />
+  <meta name="theme-color" content="#070d19" />
+  <meta property="og:title" content="All Mobiles – SOHAN TECH" />
+  <meta property="og:description" content="Browse all smartphones at SOHAN TECH – Samsung, iPhone, Xiaomi, OnePlus, Realme, OPPO and more." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/images/banners/iphone17-launch.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="manifest" href="/manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="icon" type="image/png" href="https://avatars.githubusercontent.com/u/260539794?v=4&s=32" />
-  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" /></noscript>
+  <link rel="icon" type="image/svg+xml" href="../images/icons/icon.svg" />
+  <link rel="stylesheet" href="../css/style.css?v=6" />
   <script>(function(){const t=localStorage.getItem('st_theme')||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);})();</script>
   <style>
-    .page-hero{background:#000;padding:110px 8% 60px;position:relative;overflow:hidden}
-    .page-hero-bg{position:absolute;inset:0}
-    .page-hero-bg .orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.4;animation:float 8s ease-in-out infinite}
-    .page-hero-bg .orb-1{width:400px;height:400px;background:radial-gradient(circle,#6366f1,transparent);top:-80px;left:-60px}
-    .page-hero-bg .orb-2{width:300px;height:300px;background:radial-gradient(circle,#8b5cf6,transparent);bottom:0;right:10%;animation-delay:3s}
-    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
-    .page-hero-content{position:relative;z-index:2}
-    .page-back{display:inline-flex;align-items:center;gap:6px;color:rgba(255,255,255,.55);text-decoration:none;font-size:14px;margin-bottom:24px;transition:.3s}
-    .page-back:hover{color:#fff}
-    .page-hero h1{font-size:clamp(36px,5vw,64px);font-weight:900;color:#fff;letter-spacing:-2px;margin-bottom:10px}
-    .page-hero p{font-size:17px;color:rgba(255,255,255,.6)}
-    .filter-bar{display:flex;gap:10px;flex-wrap:wrap;padding:28px 8%;background:var(--bg2);border-bottom:1px solid var(--border-color);align-items:center}
-    .filter-btn{padding:8px 18px;border-radius:980px;border:1.5px solid var(--border-color);background:var(--card-bg);font-size:13px;font-weight:500;cursor:pointer;transition:.3s;font-family:inherit;color:var(--fg)}
-    .filter-btn.active,.filter-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
-    .filter-label{font-size:13px;font-weight:600;color:var(--fg2);margin-right:4px}
-    .page-grid-wrap{padding:48px 8%;max-width:1400px;margin:0 auto}
-    .page-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
-    .count-tag{font-size:14px;color:var(--fg2);margin-bottom:20px}
+    .page-hero-bg .orb-1{background:radial-gradient(circle,#6366f1,transparent)}
+    .page-hero-bg .orb-2{background:radial-gradient(circle,#38bdf8,transparent)}
   </style>
 </head>
-<body>
+<body data-category="mobiles" data-grid="allMobileGrid">
 
-  <!-- ===== COMBINED UNIFIED NAVBAR ===== -->
   <nav id="navbar" class="navbar">
     <div class="nav-inner">
-      <!-- Left: Category Menu Drawer Button & Logo -->
       <div class="nav-left">
-        <button class="cat-menu-btn" id="catMenuBtn" aria-label="Browse Categories" title="Browse Categories">
+        <button type="button" class="cat-menu-btn" id="catMenuBtn" aria-label="Browse Categories" title="Browse Categories">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
         </button>
         <a href="../index.html" class="nav-logo">SOHAN TECH</a>
       </div>
 
-            <!-- Center: Combined Category & Main Links with Dropdowns -->
       <div class="nav-categories">
         <div class="cat-item" data-cat="mobiles">
-          <a href="mobiles.html"><img src="../images/categories/1.svg" class="cat-svg-icon" alt="" /> PHONES</a>
+          <a href="mobiles.html"><img src="../images/categories/1.svg" class="cat-svg-icon" width="18" height="18" alt="" /> PHONES</a>
           <div class="cat-dropdown">
             <div class="cat-drop-grid cols-3">
               <a href="mobiles.html?brand=Apple">Apple iPhone</a>
@@ -67,7 +56,7 @@
           </div>
         </div>
         <div class="cat-item" data-cat="laptops">
-          <a href="laptops.html"><img src="../images/categories/3.svg" class="cat-svg-icon" alt="" /> LAPTOP</a>
+          <a href="laptops.html"><img src="../images/categories/3.svg" class="cat-svg-icon" width="18" height="18" alt="" /> LAPTOP</a>
           <div class="cat-dropdown">
             <div class="cat-drop-grid cols-3">
               <a href="laptops.html?brand=Apple">Apple MacBook</a>
@@ -84,7 +73,7 @@
           </div>
         </div>
         <div class="cat-item" data-cat="chargers">
-          <a href="chargers.html"><img src="../images/categories/7.svg" class="cat-svg-icon" alt="" /> CHARGERS</a>
+          <a href="chargers.html"><img src="../images/categories/7.svg" class="cat-svg-icon" width="18" height="18" alt="" /> CHARGERS</a>
           <div class="cat-dropdown">
             <div class="cat-drop-grid cols-2">
               <a href="chargers.html?brand=Anker">Anker GaN / Prime</a>
@@ -100,13 +89,13 @@
           </div>
         </div>
         <div class="cat-item" data-cat="accessories">
-          <a href="accessories.html"><img src="../images/categories/6.svg" class="cat-svg-icon" alt="" /> ACCESSORIES</a>
+          <a href="accessories.html"><img src="../images/categories/6.svg" class="cat-svg-icon" width="18" height="18" alt="" /> ACCESSORIES</a>
           <div class="cat-dropdown">
             <div class="cat-drop-grid cols-3">
-              <a href="accessories.html?brand=Apple">Apple AirPods & Watch</a>
+              <a href="accessories.html?brand=Apple">Apple AirPods &amp; Watch</a>
               <a href="accessories.html?brand=Sony">Sony WH / WF Series</a>
               <a href="accessories.html?brand=Samsung">Samsung Galaxy Buds</a>
-              <a href="accessories.html?brand=JBL">JBL Charge & Boombox</a>
+              <a href="accessories.html?brand=JBL">JBL Charge &amp; Boombox</a>
               <a href="accessories.html?brand=Logitech">Logitech MX Series</a>
               <a href="accessories.html?brand=Anker">Anker Soundcore</a>
               <a href="accessories.html?brand=Xiaomi">Xiaomi Smart Band</a>
@@ -117,7 +106,7 @@
           </div>
         </div>
         <div class="cat-item" data-cat="drones">
-          <a href="drones.html"><img src="../images/categories/5.svg" class="cat-svg-icon" alt="" /> DRONES</a>
+          <a href="drones.html"><img src="../images/categories/5.svg" class="cat-svg-icon" width="18" height="18" alt="" /> DRONES</a>
           <div class="cat-dropdown">
             <div class="cat-drop-grid cols-2">
               <a href="drones.html?brand=DJI">DJI Mini / Air / Mavic</a>
@@ -136,163 +125,178 @@
           <a href="support.html"><span class="cat-icon">🎯</span> SUPPORT</a>
         </div>
       </div>
-      <!-- Exact Middle Between SUPPORT and SEARCH: Admin Info Button -->
+
       <div class="nav-admin-slot">
-        <a href="https://sohanahammed14.vercel.app/" target="_blank" rel="noopener noreferrer" class="nav-admin-btn" title="Admin — Sohan Ahammed">
-          <span class="admin-avatar-icon"><img src="https://avatars.githubusercontent.com/u/260539794?v=4&s=40" alt="Sohan Ahammed" class="admin-avatar-img" /></span>
+        <a href="https://sohanahmed.co.uk/" target="_blank" rel="noopener noreferrer" class="nav-admin-btn" title="Admin — Sohan Ahammed">
+          <span class="admin-avatar-icon"><img src="../images/icons/admin-avatar.webp" alt="Sohan Ahammed" width="20" height="20" class="admin-avatar-img" decoding="async" /></span>
           <span class="admin-btn-text">ADMIN INFO</span>
         </a>
       </div>
 
-      <!-- Right: Action Buttons -->
       <div class="nav-actions">
-        <button class="icon-btn" id="searchBtn" aria-label="Search" title="Search">
+        <button type="button" class="cmd-k-btn" id="cmdPaletteBtn" aria-label="Smart Command Palette" title="Smart Tech Finder (⌘K)">⌘K</button>
+        <button type="button" class="icon-btn" id="searchBtn" aria-label="Search" title="Search">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         </button>
-        <button class="icon-btn" id="cartBtn" aria-label="Cart" title="Cart">
+        <button type="button" class="icon-btn" id="wishlistBtn" aria-label="Wishlist" title="Wishlist">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span class="cart-badge wish-badge" id="wishlistCountBadge">0</span>
+        </button>
+        <button type="button" class="icon-btn" id="cartBtn" aria-label="Cart" title="Cart">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
           <span class="cart-badge" id="cartCount">0</span>
         </button>
         <a href="account.html" class="icon-btn" id="userBtn" aria-label="My Account" title="My Account" style="color:inherit;text-decoration:none;display:flex;align-items:center;justify-content:center;">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
         </a>
-        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle light/dark mode">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle light/dark mode">
           <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           <svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-        </button>
-        <button class="hamburger" id="hamburger" aria-label="Menu">
-          <span></span><span></span><span></span>
         </button>
       </div>
     </div>
 
-    <!-- Mobile menu -->
-    <div class="mobile-menu" id="mobileMenu">
-      <a href="mobiles.html" style="color:var(--accent);font-weight:600">📱 Mobiles</a>
-      <a href="laptops.html">💻 Laptops</a>
-      <a href="chargers.html">🔌 Chargers</a>
-      <a href="accessories.html">🎧 Accessories</a>
-      <a href="drones.html">🚁 Drones</a>
-      <a href="orders.html">📦 Orders</a>
-      <a href="account.html">👤 Account</a>
-      <a href="support.html">🎯 Support</a>
-      <a href="https://sohanahammed14.vercel.app/" target="_blank" rel="noopener noreferrer" class="admin-info-mobile-link">
-        <span class="admin-avatar-icon-mobile"><img src="https://avatars.githubusercontent.com/u/260539794?v=4&s=40" alt="Sohan" class="admin-avatar-img" /></span> Admin Info
-      </a>
-    </div>
-
-    <!-- Search overlay -->
     <div class="search-overlay" id="searchOverlay">
       <div class="search-input-wrap">
         <svg class="search-icon-inner" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         <input type="text" id="searchInput" placeholder="Search mobiles, laptops, accessories…" autocomplete="off" spellcheck="false" />
         <span class="search-kbd" id="searchClear" style="display:none" title="Clear">✕</span>
       </div>
-      <button id="closeSearch" aria-label="Close search">✕</button>
+      <button type="button" id="closeSearch" aria-label="Close search">✕</button>
     </div>
 
-    <!-- Search Results Dropdown -->
     <div class="search-results-panel" id="searchResultsPanel">
       <div class="srp-inner" id="searchResultsInner"></div>
     </div>
   </nav>
 
-  <!-- ===== FULL-SCREEN CATEGORY SIDEBAR DRAWER ===== -->
   <div class="cat-sidebar-overlay" id="catSidebarOverlay"></div>
   <aside class="cat-sidebar" id="catSidebar">
     <div class="cat-sidebar-header">
       <h3>Browse Categories</h3>
-      <button class="cat-sidebar-close" id="catSidebarClose" aria-label="Close menu">✕</button>
+      <button type="button" class="cat-sidebar-close" id="catSidebarClose" aria-label="Close menu">✕</button>
     </div>
     <div class="cat-sidebar-body">
-      <a href="mobiles.html" class="cat-sidebar-item" style="color:var(--accent);font-weight:600">📱 Phones</a>
-      <a href="laptops.html" class="cat-sidebar-item">💻 Laptops</a>
-      <a href="chargers.html" class="cat-sidebar-item">🔌 Chargers</a>
-      <a href="accessories.html" class="cat-sidebar-item">🎧 Accessories</a>
-      <a href="drones.html" class="cat-sidebar-item">🚁 Drones</a>
+      <a href="mobiles.html" class="cat-sidebar-item" style="color:#38bdf8;font-weight:700"><img src="../images/categories/1.svg" class="cat-svg-icon" width="18" height="18" alt="" /> Phones</a>
+      <a href="laptops.html" class="cat-sidebar-item"><img src="../images/categories/3.svg" class="cat-svg-icon" width="18" height="18" alt="" /> Laptops</a>
+      <a href="chargers.html" class="cat-sidebar-item"><img src="../images/categories/7.svg" class="cat-svg-icon" width="18" height="18" alt="" /> Chargers</a>
+      <a href="accessories.html" class="cat-sidebar-item"><img src="../images/categories/6.svg" class="cat-svg-icon" width="18" height="18" alt="" /> Accessories</a>
+      <a href="drones.html" class="cat-sidebar-item"><img src="../images/categories/5.svg" class="cat-svg-icon" width="18" height="18" alt="" /> Drones</a>
       <a href="orders.html" class="cat-sidebar-item">📦 Orders</a>
       <a href="account.html" class="cat-sidebar-item">👤 Account</a>
       <a href="support.html" class="cat-sidebar-item">🎯 Support</a>
-      <a href="https://sohanahammed14.vercel.app/" target="_blank" rel="noopener noreferrer" class="cat-sidebar-item admin-sidebar-item">
-        <span class="admin-avatar-icon-mobile"><img src="https://avatars.githubusercontent.com/u/260539794?v=4&s=40" alt="Sohan" class="admin-avatar-img" /></span> Admin Info
+      <a href="https://sohanahmed.co.uk/" target="_blank" rel="noopener noreferrer" class="cat-sidebar-item admin-sidebar-item">
+        <span class="admin-avatar-icon-mobile"><img src="../images/icons/admin-avatar.webp" alt="Sohan" width="22" height="22" class="admin-avatar-img" decoding="async" /></span> Admin Info
       </a>
     </div>
   </aside>
 
-  <!-- PAGE HERO -->
-  <section class="page-hero">
-    <div class="page-hero-bg">
-      <div class="orb orb-1"></div>
-      <div class="orb orb-2"></div>
-    </div>
-    <div class="page-hero-content">
-      <a href="../index.html" class="page-back">← Back to Home</a>
-      <h1>📱 All Mobiles</h1>
-      <p>The latest smartphones — flagship to budget, every brand you love.</p>
-    </div>
-  </section>
+  <main>
+    <section class="page-hero">
+      <div class="page-hero-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+      </div>
+      <div class="page-hero-content">
+        <a href="../index.html" class="page-back">← Back to Home</a>
+        <h1>📱 All Mobiles</h1>
+        <p>The latest smartphones — flagship to budget, every brand you love.</p>
+      </div>
+    </section>
 
-  <!-- CATEGORY HERO BANNER -->
-  <div class="category-promo-banner">
-    <div class="cat-promo-inner" style="background-image: url('../images/banners/iphone17-launch.jpg');">
-      <div class="cat-promo-text">
-        <span class="cat-promo-tag">Flagship Series 2026</span>
-        <h2>Smartphones & Exchange Deals</h2>
-        <p>Explore official & international warranty smartphones with instant trade-in bonus up to 15%.</p>
-        <button class="btn btn-primary" onclick="openExchangeModal()">Exchange Your Old Phone →</button>
+    <div class="category-promo-banner">
+      <div class="cat-promo-inner" style="background-image:url('../images/banners/iphone17-launch.webp')">
+        <div class="cat-promo-text">
+          <span class="cat-promo-tag">Flagship Series 2026</span>
+          <h2>Smartphones &amp; Exchange Deals</h2>
+          <p>Explore official &amp; international warranty smartphones with instant trade-in bonus up to 15%.</p>
+          <button type="button" class="btn btn-primary" onclick="openExchangeModal()">Exchange Your Old Phone →</button>
+        </div>
       </div>
     </div>
-  </div>
 
-  <!-- FILTER BAR -->
-  <div class="filter-bar">
-    <span class="filter-label">Brand:</span>
-    <button class="filter-btn active" data-filter="all">All</button>
-    <button class="filter-btn" data-filter="Samsung">Samsung</button>
-    <button class="filter-btn" data-filter="Apple">Apple</button>
-    <button class="filter-btn" data-filter="Xiaomi">Xiaomi</button>
-    <button class="filter-btn" data-filter="OnePlus">OnePlus</button>
-    <button class="filter-btn" data-filter="Realme">Realme</button>
-    <button class="filter-btn" data-filter="OPPO">OPPO</button>
-    <button class="filter-btn" data-filter="Vivo">Vivo</button>
-    <button class="filter-btn" data-filter="iQOO">iQOO</button>
-    <button class="filter-btn" data-filter="Poco">Poco</button>
-    <button class="filter-btn" data-filter="Tecno">Tecno</button>
-    <button class="filter-btn" data-filter="Google">Google</button>
-  </div>
+    <div class="filter-bar">
+      <div class="filter-row">
+        <span class="filter-label">Brand:</span>
+        <button type="button" class="filter-btn active" data-filter="all">All</button>
+        <button type="button" class="filter-btn" data-filter="Samsung">Samsung</button>
+        <button type="button" class="filter-btn" data-filter="Apple">Apple</button>
+        <button type="button" class="filter-btn" data-filter="Xiaomi">Xiaomi</button>
+        <button type="button" class="filter-btn" data-filter="OnePlus">OnePlus</button>
+        <button type="button" class="filter-btn" data-filter="Realme">Realme</button>
+        <button type="button" class="filter-btn" data-filter="OPPO">OPPO</button>
+        <button type="button" class="filter-btn" data-filter="Vivo">Vivo</button>
+        <button type="button" class="filter-btn" data-filter="iQOO">iQOO</button>
+        <button type="button" class="filter-btn" data-filter="Poco">Poco</button>
+        <button type="button" class="filter-btn" data-filter="Tecno">Tecno</button>
+        <button type="button" class="filter-btn" data-filter="Google">Google</button>
+      </div>
+      <div class="filter-row">
+        <input type="search" id="catSearchInput" class="cat-search-input" placeholder="Filter mobiles by model or spec…" aria-label="Filter mobiles" />
+        <button type="button" class="tag-filter-btn active" data-tag="all">All Tags</button>
+        <button type="button" class="tag-filter-btn" data-tag="sale">Sale</button>
+        <button type="button" class="tag-filter-btn" data-tag="new">New</button>
+        <button type="button" class="tag-filter-btn" data-tag="hot">Hot</button>
+        <div class="sort-wrap">
+          <select id="priceSelect" class="sort-select" aria-label="Filter by price">
+            <option value="all">Any Price</option>
+            <option value="0-20000">Under ৳ 20,000</option>
+            <option value="20000-50000">৳ 20k – 50k</option>
+            <option value="50000-150000">৳ 50k – 1.5L</option>
+            <option value="150000+">Over ৳ 1.5L</option>
+          </select>
+          <select id="sortSelect" class="sort-select" aria-label="Sort products">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating">Top Rated</option>
+            <option value="discount">Biggest Discount</option>
+          </select>
+          <button type="button" id="resetFiltersBtn" class="filter-reset-btn">Reset</button>
+        </div>
+      </div>
+    </div>
 
-  <!-- PRODUCT GRID -->
-  <div class="page-grid-wrap">
-    <p class="count-tag" id="countTag">Showing all products</p>
-    <div class="page-grid" id="allMobileGrid"></div>
-  </div>
+    <div class="page-grid-wrap">
+      <p class="count-tag" id="countTag">Showing all products</p>
+      <div class="page-grid" id="allMobileGrid"></div>
+    </div>
+  </main>
 
-  <!-- CART DRAWER -->
+  <footer class="subpage-footer">
+    <span>© 2026 SOHAN TECH. All rights reserved.</span>
+    <div class="subpage-footer-links">
+      <a href="../index.html">Home</a>
+      <a href="orders.html">Orders</a>
+      <a href="support.html">Support</a>
+      <a href="tel:+8801905867651">+880 1905-867651</a>
+    </div>
+  </footer>
+
   <div class="cart-overlay" id="cartOverlay"></div>
   <aside class="cart-drawer" id="cartDrawer">
     <div class="cart-header">
       <h3>Your Cart</h3>
-      <button class="cart-close" id="cartClose">✕</button>
+      <button type="button" class="cart-close" id="cartClose" aria-label="Close cart">✕</button>
     </div>
     <div class="cart-body" id="cartBody">
       <div class="cart-empty" id="cartEmpty">
         <div class="empty-icon">🛍️</div>
         <p>Your cart is empty</p>
-        <a href="../index.html#mobiles" class="btn btn-primary">Start Shopping</a>
+        <a href="../index.html#mobiles" class="btn btn-primary" onclick="closeCart()">Start Shopping</a>
       </div>
     </div>
     <div class="cart-footer" id="cartFooter" style="display:none">
       <div class="cart-total">Total: <span id="cartTotal">৳ 0</span></div>
-      <button class="btn btn-primary full-btn" onclick="openCheckout()">Proceed to Checkout</button>
+      <button type="button" class="btn btn-primary full-btn" onclick="openCheckout()">Proceed to Checkout</button>
     </div>
   </aside>
 
-  <!-- ===== CHECKOUT MODAL ===== -->
   <div class="checkout-overlay" id="checkoutOverlay" onclick="if(event.target===this)closeCheckout()">
     <div class="checkout-modal">
       <div class="checkout-header">
         <h3>🛒 Checkout</h3>
-        <button class="checkout-close" onclick="closeCheckout()">×</button>
+        <button type="button" class="checkout-close" onclick="closeCheckout()" aria-label="Close checkout">×</button>
       </div>
       <div class="checkout-steps">
         <div class="step-dot active"></div>
@@ -303,75 +307,17 @@
       </div>
       <div class="checkout-body" id="checkoutBody"></div>
       <div class="checkout-footer">
-        <button class="btn btn-back" id="checkoutBack" onclick="prevStep()" style="display:none">← Back</button>
-        <button class="btn btn-primary" id="checkoutNext" onclick="nextStep()">Continue</button>
+        <button type="button" class="btn btn-back" id="checkoutBack" onclick="prevStep()" style="display:none">← Back</button>
+        <button type="button" class="btn btn-primary" id="checkoutNext" onclick="nextStep()">Continue</button>
       </div>
     </div>
   </div>
 
   <div class="toast" id="toast"></div>
-  <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">↑</button>
+  <button type="button" class="scroll-top" id="scrollTop" aria-label="Scroll to top">↑</button>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="../js/api.js?v=2"></script>
-  <script src="../js/db.js"></script>
-  <script src="../js/app.js"></script>
-  <script>
-    const ALL_MOBILES = PRODUCTS.mobiles;
-    let currentFilter = 'all';
-
-    function renderFiltered() {
-      const data = currentFilter === 'all' ? ALL_MOBILES : ALL_MOBILES.filter(p => p.brand.toLowerCase() === currentFilter.toLowerCase());
-      const countEl = document.getElementById('countTag');
-      if (countEl) {
-        countEl.textContent = 'Showing ' + data.length + ' product' + (data.length !== 1 ? 's' : '');
-      }
-      renderProducts(data, 'allMobileGrid');
-    }
-
-    function applyBrandFromUrl() {
-      const params = new URLSearchParams(window.location.search);
-      const brandParam = params.get('brand');
-      if (brandParam) {
-        const targetBtn = Array.from(document.querySelectorAll('.filter-btn')).find(
-          b => b.dataset.filter && b.dataset.filter.toLowerCase() === brandParam.toLowerCase()
-        );
-        if (targetBtn) {
-          document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-          targetBtn.classList.add('active');
-          currentFilter = targetBtn.dataset.filter;
-          return true;
-        }
-      }
-      return false;
-    }
-
-    document.querySelectorAll('.filter-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentFilter = btn.dataset.filter;
-        const newUrl = currentFilter === 'all' ? window.location.pathname : window.location.pathname + '?brand=' + encodeURIComponent(currentFilter);
-        window.history.replaceState(null, '', newUrl);
-        renderFiltered();
-      });
-    });
-
-    window.addEventListener('popstate', () => {
-      applyBrandFromUrl();
-      renderFiltered();
-    });
-
-    document.addEventListener('DOMContentLoaded', () => {
-      const hasBrand = applyBrandFromUrl();
-      renderFiltered();
-      if (hasBrand) {
-        setTimeout(() => {
-          const grid = document.getElementById('allMobileGrid');
-          if (grid) grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }, 150);
-      }
-    });
-  </script>
+  <script defer src="../js/api.js?v=6"></script>
+  <script defer src="../js/db.js?v=6"></script>
+  <script defer src="../js/app.js?v=6"></script>
 </body>
 </html>

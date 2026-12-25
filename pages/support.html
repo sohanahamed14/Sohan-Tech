@@ -5,22 +5,29 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Support – SOHAN TECH</title>
-  <meta name="description" content="SOHAN TECH Support – Safety information, genuine parts guidance, and contact us." />
+  <meta name="description" content="SOHAN TECH Support – Safety information, genuine parts guidance, warranty, and contact us." />
+  <meta name="theme-color" content="#070d19" />
+  <meta property="og:title" content="Support &amp; Safety – SOHAN TECH" />
+  <meta property="og:description" content="Genuine parts guidance, warranty, returns, and 24/7 support." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="manifest" href="/manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
-    rel="stylesheet" />
-  <link rel="icon" type="image/png" href="https://avatars.githubusercontent.com/u/260539794?v=4&s=32" />
-  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" /></noscript>
+  <link rel="icon" type="image/svg+xml" href="../images/icons/icon.svg" />
+  <link rel="stylesheet" href="../css/style.css?v=6" />
   <script>(function () { const t = localStorage.getItem('st_theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); document.documentElement.setAttribute('data-theme', t); })();</script>
   <style>
     /* === SUPPORT PAGE EXTRAS === */
     .sup-hero {
-      background: #000;
-      padding: 120px 8% 80px;
+      background: linear-gradient(135deg,#070d19 0%,#0b1326 60%,#0e172a 100%);
+      padding: 88px 6% 62px;
       text-align: center;
       position: relative;
-      overflow: hidden
+      overflow: hidden;
+      border-bottom: 1px solid rgba(59, 77, 138, .4);
     }
 
     .sup-hero::before {
@@ -61,21 +68,24 @@
     }
 
     .sup-tab {
-      padding: 12px 24px;
+      padding: 10px 20px;
       border-radius: 980px;
-      font-size: 14px;
-      font-weight: 600;
+      font-size: 13px;
+      font-weight: 700;
       cursor: pointer;
-      border: none;
+      border: 1px solid #3b4d8a;
       font-family: inherit;
-      background: transparent;
-      color: var(--fg2);
-      transition: .25s
+      background: #0e172a;
+      color: #e6edf7;
+      text-decoration: none;
+      transition: .25s;
+      margin-bottom: 16px;
     }
 
     .sup-tab.active,
     .sup-tab:hover {
-      background: #6366f1;
+      background: linear-gradient(135deg, #6366f1, #38bdf8);
+      border-color: #38bdf8;
       color: #fff
     }
 
@@ -144,40 +154,44 @@
     /* Info cards */
     .sup-cards {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
       gap: 20px;
       margin: 40px 0
     }
 
     .sup-card {
-      background: var(--bg2);
-      border: 1px solid var(--border-color);
+      background: var(--card-bg);
+      border: 1px solid #3b4d8a;
       border-radius: 20px;
-      padding: 28px;
+      padding: 26px;
       text-align: center;
-      transition: .3s
+      transition: .28s;
+      color: #e6edf7;
+      text-decoration: none;
+      display: block;
     }
 
     .sup-card:hover {
       transform: translateY(-4px);
-      box-shadow: 0 12px 40px rgba(0, 0, 0, .1)
+      border-color: #38bdf8;
+      box-shadow: 0 16px 40px rgba(2, 6, 23, .38)
     }
 
     .sup-card-icon {
-      font-size: 40px;
-      margin-bottom: 14px
+      font-size: 38px;
+      margin-bottom: 12px
     }
 
     .sup-card h3 {
       font-size: 16px;
       font-weight: 700;
       margin-bottom: 8px;
-      color: var(--fg)
+      color: #f8fafc
     }
 
     .sup-card p {
       font-size: 14px;
-      color: var(--fg2);
+      color: #94a3b8;
       line-height: 1.6
     }
 
@@ -210,10 +224,11 @@
 
     /* Contact section */
     .contact-section {
-      background: #000;
-      padding: 80px 8%;
+      background: linear-gradient(160deg,#070d19 0%,#0b1326 60%,#070d19 100%);
+      padding: 76px 6%;
       position: relative;
-      overflow: hidden
+      overflow: hidden;
+      border-top: 1px solid rgba(59, 77, 138, .4);
     }
 
     .contact-section::before {
@@ -358,7 +373,7 @@
             <!-- Center: Combined Category & Main Links with Dropdowns -->
       <div class="nav-categories">
         <div class="cat-item" data-cat="mobiles">
-          <a href="mobiles.html"><img src="../images/categories/1.svg" class="cat-svg-icon" alt="" /> PHONES</a>
+          <a href="mobiles.html"><img src="../images/categories/1.svg" class="cat-svg-icon" width="18" height="18" alt="" /> PHONES</a>
           <div class="cat-dropdown">
             <div class="cat-drop-grid cols-3">
               <a href="mobiles.html?brand=Apple">Apple iPhone</a>
@@ -377,7 +392,7 @@
           </div>
         </div>
         <div class="cat-item" data-cat="laptops">
-          <a href="laptops.html"><img src="../images/categories/3.svg" class="cat-svg-icon" alt="" /> LAPTOP</a>
+          <a href="laptops.html"><img src="../images/categories/3.svg" class="cat-svg-icon" width="18" height="18" alt="" /> LAPTOP</a>
           <div class="cat-dropdown">
             <div class="cat-drop-grid cols-3">
               <a href="laptops.html?brand=Apple">Apple MacBook</a>
@@ -394,7 +409,7 @@
           </div>
         </div>
         <div class="cat-item" data-cat="chargers">
-          <a href="chargers.html"><img src="../images/categories/7.svg" class="cat-svg-icon" alt="" /> CHARGERS</a>
+          <a href="chargers.html"><img src="../images/categories/7.svg" class="cat-svg-icon" width="18" height="18" alt="" /> CHARGERS</a>
           <div class="cat-dropdown">
             <div class="cat-drop-grid cols-2">
               <a href="chargers.html?brand=Anker">Anker GaN / Prime</a>
@@ -410,7 +425,7 @@
           </div>
         </div>
         <div class="cat-item" data-cat="accessories">
-          <a href="accessories.html"><img src="../images/categories/6.svg" class="cat-svg-icon" alt="" /> ACCESSORIES</a>
+          <a href="accessories.html"><img src="../images/categories/6.svg" class="cat-svg-icon" width="18" height="18" alt="" /> ACCESSORIES</a>
           <div class="cat-dropdown">
             <div class="cat-drop-grid cols-3">
               <a href="accessories.html?brand=Apple">Apple AirPods & Watch</a>
@@ -427,7 +442,7 @@
           </div>
         </div>
         <div class="cat-item" data-cat="drones">
-          <a href="drones.html"><img src="../images/categories/5.svg" class="cat-svg-icon" alt="" /> DRONES</a>
+          <a href="drones.html"><img src="../images/categories/5.svg" class="cat-svg-icon" width="18" height="18" alt="" /> DRONES</a>
           <div class="cat-dropdown">
             <div class="cat-drop-grid cols-2">
               <a href="drones.html?brand=DJI">DJI Mini / Air / Mavic</a>
@@ -448,24 +463,29 @@
       </div>
       <!-- Exact Middle Between SUPPORT and SEARCH: Admin Info Button -->
       <div class="nav-admin-slot">
-        <a href="https://sohanahammed14.vercel.app/" target="_blank" rel="noopener noreferrer" class="nav-admin-btn"
+        <a href="https://sohanahmed.co.uk/" target="_blank" rel="noopener noreferrer" class="nav-admin-btn"
           title="Admin — Sohan Ahammed">
-          <span class="admin-avatar-icon"><img src="https://avatars.githubusercontent.com/u/260539794?v=4&s=40"
-              alt="Sohan Ahammed" class="admin-avatar-img" /></span>
+          <span class="admin-avatar-icon"><img src="../images/icons/admin-avatar.webp"
+              alt="Sohan Ahammed" width="20" height="20" class="admin-avatar-img" decoding="async" /></span>
           <span class="admin-btn-text">ADMIN INFO</span>
         </a>
       </div>
 
       <!-- Right: Action Buttons -->
       <div class="nav-actions">
-        <button class="icon-btn" id="searchBtn" aria-label="Search" title="Search">
+        <button type="button" class="cmd-k-btn" id="cmdPaletteBtn" aria-label="Smart Command Palette" title="Smart Tech Finder (⌘K)">⌘K</button>
+        <button type="button" class="icon-btn" id="searchBtn" aria-label="Search" title="Search">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round">
             <circle cx="11" cy="11" r="8" />
             <line x1="21" y1="21" x2="16.65" y2="16.65" />
           </svg>
         </button>
-        <button class="icon-btn" id="cartBtn" aria-label="Cart" title="Cart">
+        <button type="button" class="icon-btn" id="wishlistBtn" aria-label="Wishlist" title="Wishlist">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span class="cart-badge wish-badge" id="wishlistCountBadge">0</span>
+        </button>
+        <button type="button" class="icon-btn" id="cartBtn" aria-label="Cart" title="Cart">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round">
             <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
@@ -482,7 +502,7 @@
             <circle cx="12" cy="7" r="4" />
           </svg>
         </a>
-        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle light/dark mode">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle light/dark mode">
           <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
@@ -500,27 +520,7 @@
             <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
           </svg>
         </button>
-        <button class="hamburger" id="hamburger" aria-label="Menu">
-          <span></span><span></span><span></span>
-        </button>
       </div>
-    </div>
-
-    <!-- Mobile menu -->
-    <div class="mobile-menu" id="mobileMenu">
-      <a href="mobiles.html">📱 Mobiles</a>
-      <a href="laptops.html">💻 Laptops</a>
-      <a href="chargers.html">🔌 Chargers</a>
-      <a href="accessories.html">🎧 Accessories</a>
-      <a href="drones.html">🚁 Drones</a>
-      <a href="orders.html">📦 Orders</a>
-      <a href="account.html">👤 Account</a>
-      <a href="support.html" style="color:var(--accent);font-weight:600">🎯 Support</a>
-      <a href="https://sohanahammed14.vercel.app/" target="_blank" rel="noopener noreferrer"
-        class="admin-info-mobile-link">
-        <span class="admin-avatar-icon-mobile"><img src="https://avatars.githubusercontent.com/u/260539794?v=4&s=40"
-            alt="Sohan" class="admin-avatar-img" /></span> Admin Info
-      </a>
     </div>
 
     <!-- Search overlay -->
@@ -560,10 +560,10 @@
       <a href="orders.html" class="cat-sidebar-item">📦 Orders</a>
       <a href="account.html" class="cat-sidebar-item">👤 Account</a>
       <a href="support.html" class="cat-sidebar-item" style="color:var(--accent);font-weight:600">🎯 Support</a>
-      <a href="https://sohanahammed14.vercel.app/" target="_blank" rel="noopener noreferrer"
+      <a href="https://sohanahmed.co.uk/" target="_blank" rel="noopener noreferrer"
         class="cat-sidebar-item admin-sidebar-item">
-        <span class="admin-avatar-icon-mobile"><img src="https://avatars.githubusercontent.com/u/260539794?v=4&s=40"
-            alt="Sohan" class="admin-avatar-img" /></span> Admin Info
+        <span class="admin-avatar-icon-mobile"><img src="../images/icons/admin-avatar.webp"
+            alt="Sohan" width="22" height="22" class="admin-avatar-img" decoding="async" /></span> Admin Info
       </a>
     </div>
   </aside>
@@ -574,29 +574,37 @@
     <p>We're here to help. Find everything you need — from safety guidance to getting in touch with our team.</p>
   </section>
 
+  <!-- JUMP TABS -->
+  <nav class="sup-tabs" aria-label="Support sections">
+    <a href="#safety" class="sup-tab active">🛡️ Safety &amp; Genuine Parts</a>
+    <a href="#warranty" class="sup-tab">📅 Warranty &amp; Returns</a>
+    <a href="#faq" class="sup-tab">❓ FAQ</a>
+    <a href="#contact" class="sup-tab">📞 Contact Us</a>
+  </nav>
+
   <!-- QUICK CARDS -->
-  <div style="background:var(--bg2);padding:48px 8%">
-    <div class="sup-cards" style="max-width:900px;margin:0 auto">
-      <div class="sup-card">
+  <div style="background:var(--bg2);padding:44px 6%">
+    <div class="sup-cards" style="max-width:960px;margin:0 auto">
+      <a href="#safety" class="sup-card">
         <div class="sup-card-icon">🛡️</div>
         <h3>Genuine Parts</h3>
         <p>Learn how to identify and get authentic replacement parts for your devices.</p>
-      </div>
-      <div class="sup-card">
+      </a>
+      <a href="#safety" class="sup-card">
         <div class="sup-card-icon">⚡</div>
         <h3>Counterfeit Warning</h3>
         <p>Stay safe — understand the risks of counterfeit adapters and batteries.</p>
-      </div>
-      <div class="sup-card">
-        <div class="sup-card-icon">🖥️</div>
-        <h3>Screen Repair</h3>
-        <p>Official advice on getting your display repaired by certified experts.</p>
-      </div>
-      <div class="sup-card">
+      </a>
+      <a href="#warranty" class="sup-card">
+        <div class="sup-card-icon">🔄</div>
+        <h3>Warranty &amp; Returns</h3>
+        <p>1-year manufacturer warranty and 30-day hassle-free return policy.</p>
+      </a>
+      <a href="#contact" class="sup-card">
         <div class="sup-card-icon">🎧</div>
         <h3>Contact Us</h3>
         <p>Reach our expert support team by phone, email, or Facebook — anytime.</p>
-      </div>
+      </a>
     </div>
   </div>
 
@@ -750,11 +758,11 @@
       <h2>Get In Touch</h2>
       <p class="lead">Our support team is ready to help you — reach out through any channel below.</p>
       <div class="contact-grid">
-        <a href="tel:+8801905857651" class="contact-card">
+        <a href="tel:+8801905867651" class="contact-card">
           <div class="contact-card-icon">📞</div>
           <h3>Call Us</h3>
           <p>Speak directly with our support team</p>
-          <span>+880 1905-857651</span>
+          <span>+880 1905-867651</span>
           <div class="hours-badge">Sat–Thu · 9am–9pm</div>
         </a>
         <a href="mailto:sohanahamed884@gmail.com" class="contact-card">
@@ -763,7 +771,7 @@
           <p>We typically reply within 2–4 hours</p>
           <span>sohanahamed884@gmail.com</span>
         </a>
-        <a href="https://www.facebook.com/sohanahammed014" target="_blank" class="contact-card">
+        <a href="https://www.facebook.com/sohanahammed014" target="_blank" rel="noopener noreferrer" class="contact-card">
           <div class="contact-card-icon">📘</div>
           <h3>Facebook Page</h3>
           <p>Message us on our official page</p>
@@ -781,20 +789,66 @@
     </div>
   </section>
 
-  <!-- FOOTER MINI -->
-  <footer
-    style="background:#111;padding:24px 8%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:13px;color:rgba(255,255,255,.35)">
+  <!-- FOOTER -->
+  <footer class="subpage-footer">
     <span>© 2026 SOHAN TECH. All rights reserved.</span>
-    <a href="../index.html" style="color:#6366f1;text-decoration:none;font-weight:600">← Back to Home</a>
+    <div class="subpage-footer-links">
+      <a href="../index.html">Home</a>
+      <a href="orders.html">Orders</a>
+      <a href="account.html">Account</a>
+      <a href="tel:+8801905867651">+880 1905-867651</a>
+    </div>
   </footer>
+
+
+  <!-- ===== CART DRAWER ===== -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button class="cart-close" id="cartClose">✕</button>
+    </div>
+    <div class="cart-body" id="cartBody">
+      <div class="cart-empty" id="cartEmpty">
+        <div class="empty-icon">🛍️</div>
+        <p>Your cart is empty</p>
+        <a href="../index.html#mobiles" class="btn btn-primary" onclick="closeCart()">Start Shopping</a>
+      </div>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div class="cart-total">Total: <span id="cartTotal">৳ 0</span></div>
+      <button class="btn btn-primary full-btn" onclick="openCheckout()">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- ===== CHECKOUT MODAL ===== -->
+  <div class="checkout-overlay" id="checkoutOverlay" onclick="if(event.target===this)closeCheckout()">
+    <div class="checkout-modal">
+      <div class="checkout-header">
+        <h3>🛒 Checkout</h3>
+        <button class="checkout-close" onclick="closeCheckout()">×</button>
+      </div>
+      <div class="checkout-steps">
+        <div class="step-dot active"></div>
+        <div class="step-dot"></div>
+        <div class="step-dot"></div>
+        <div class="step-dot"></div>
+        <span class="step-label" id="stepLabel">Review Order</span>
+      </div>
+      <div class="checkout-body" id="checkoutBody"></div>
+      <div class="checkout-footer">
+        <button class="btn btn-back" id="checkoutBack" onclick="prevStep()" style="display:none">← Back</button>
+        <button class="btn btn-primary" id="checkoutNext" onclick="nextStep()">Continue</button>
+      </div>
+    </div>
+  </div>
 
   <div class="toast" id="toast"></div>
   <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">↑</button>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="../js/api.js?v=2"></script>
-  <script src="../js/db.js"></script>
-  <script src="../js/app.js"></script>
+  <script defer src="../js/api.js?v=6"></script>
+  <script defer src="../js/db.js?v=6"></script>
+  <script defer src="../js/app.js?v=6"></script>
 </body>
 
 </html>

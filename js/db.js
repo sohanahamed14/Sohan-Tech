@@ -1,13 +1,11 @@
 // ===== SOHAN TECH — IndexedDB Database Engine =====
-// Provides persistent client-side storage for cart, orders, and customers.
+// Persistent offline-first client storage synced with Supabase Cloud.
 
 const DB_NAME = 'SohanTechDB';
 const DB_VERSION = 1;
 let db = null;
+let _dbInitPromise = null;
 
-// ===== LOCAL TIME HELPER =====
-// Returns ISO 8601 string in the user's LOCAL timezone (e.g. 2026-08-22T21:55:00+06:00)
-// instead of UTC (toISOString gives Z suffix which mismatches MySQL server time)
 function localISOString(date) {
   const d = date || new Date();
   const pad = (n, len = 2) => String(n).padStart(len, '0');
@@ -19,7 +17,6 @@ function localISOString(date) {
     sign + pad(Math.floor(absOff / 60)) + ':' + pad(absOff % 60);
 }
 
-// ===== OPEN / INIT =====
 function openDB() {
   return new Promise((resolve, reject) => {
     if (db) return resolve(db);
@@ -28,7 +25,6 @@ function openDB() {
     req.onupgradeneeded = (e) => {
       const database = e.target.result;
 
-      // Cart store — keyed by product id
       if (!database.objectStoreNames.contains('cart')) {
         const cartStore = database.createObjectStore('cart', { keyPath: 'id' });
         cartStore.createIndex('brand', 'brand', { unique: false });
@@ -36,14 +32,12 @@ function openDB() {
         cartStore.createIndex('addedAt', 'addedAt', { unique: false });
       }
 
-      // Orders store — auto-increment key
       if (!database.objectStoreNames.contains('orders')) {
         const orderStore = database.createObjectStore('orders', { keyPath: 'orderId' });
         orderStore.createIndex('createdAt', 'createdAt', { unique: false });
         orderStore.createIndex('customerPhone', 'customer.phone', { unique: false });
       }
 
-      // Customers store — keyed by phone
       if (!database.objectStoreNames.contains('customers')) {
         const custStore = database.createObjectStore('customers', { keyPath: 'phone' });
         custStore.createIndex('name', 'name', { unique: false });
@@ -63,12 +57,9 @@ function openDB() {
   });
 }
 
-// ===== GENERIC HELPERS =====
-// Fixed: Removed `new Promise(async ...)` anti-pattern — now proper async functions
 function getStore(storeName, mode = 'readonly') {
   if (!db) throw new Error('IndexedDB not initialized — call openDB() first');
-  const tx = db.transaction(storeName, mode);
-  return tx.objectStore(storeName);
+  return db.transaction(storeName, mode).objectStore(storeName);
 }
 
 function _idbRequest(req) {
@@ -110,7 +101,6 @@ async function dbCount(storeName) {
 
 // ===== CART OPERATIONS =====
 
-// Find full product details from PRODUCTS data (by ID or exact Name)
 function findProduct(productIdOrName) {
   if (typeof PRODUCTS === 'undefined' || !productIdOrName) return null;
   for (const [category, items] of Object.entries(PRODUCTS)) {
@@ -120,17 +110,17 @@ function findProduct(productIdOrName) {
   return null;
 }
 
-async function dbAddToCart(productId, name, price, emoji = '🛍️', qty = 1) {
+async function dbAddToCart(productId, name, price, emoji = '🛍️', qty = 1, syncRemote = true) {
   await openDB();
-  // Resolve product from catalog
   const product = findProduct(productId) || (name && name !== productId ? findProduct(name) : null);
   const resolvedId = product ? product.id : (productId || 'item_' + Date.now());
   const existing = await dbGet('cart', resolvedId);
   const now = localISOString();
+  const safeQty = Math.max(1, parseInt(qty, 10) || 1);
 
   let cartItem;
   if (existing) {
-    existing.qty += qty;
+    existing.qty += safeQty;
     existing.updatedAt = now;
     await dbPut('cart', existing);
     cartItem = existing;
@@ -142,7 +132,7 @@ async function dbAddToCart(productId, name, price, emoji = '🛍️', qty = 1) {
       desc: product.desc,
       price: product.price,
       oldPrice: product.old || null,
-      qty: qty,
+      qty: safeQty,
       emoji: product.emoji || emoji,
       img: product.img || null,
       bg: product.bg,
@@ -157,12 +147,12 @@ async function dbAddToCart(productId, name, price, emoji = '🛍️', qty = 1) {
       brand: '',
       name: name || 'Product',
       desc: '',
-      price: price || 0,
+      price: Number(price) || 0,
       oldPrice: null,
-      qty: qty,
-      emoji: emoji,
+      qty: safeQty,
+      emoji,
       img: null,
-      bg: 'linear-gradient(135deg,#6366f1,#8b5cf6)',
+      bg: 'linear-gradient(135deg,#0b1326,#0e172a)',
       category: 'general',
       rating: 0,
       reviews: 0,
@@ -170,12 +160,13 @@ async function dbAddToCart(productId, name, price, emoji = '🛍️', qty = 1) {
       addedAt: now,
       updatedAt: now
     };
-
     await dbPut('cart', cartItem);
   }
 
-  // Note: API sync is handled by the caller (addToCart in app.js) to avoid double-syncing
-  // Only persist locally here
+  // Single-point cloud sync (callers do not duplicate API.addToCart)
+  if (syncRemote && typeof API !== 'undefined' && typeof API.addToCart === 'function') {
+    API.addToCart(cartItem, safeQty).catch(() => {});
+  }
 
   return cartItem;
 }
@@ -183,7 +174,7 @@ async function dbAddToCart(productId, name, price, emoji = '🛍️', qty = 1) {
 async function dbRemoveFromCart(productId) {
   await dbDelete('cart', productId);
   if (typeof API !== 'undefined') {
-    API.removeFromCart(productId).catch(err => console.warn('MySQL cart remove notice:', err.message));
+    API.removeFromCart(productId).catch(() => {});
   }
 }
 
@@ -193,14 +184,14 @@ async function dbUpdateCartQty(productId, newQty) {
   if (newQty <= 0) {
     await dbDelete('cart', productId);
     if (typeof API !== 'undefined') {
-      API.removeFromCart(productId).catch(err => console.warn('MySQL cart remove notice:', err.message));
+      API.removeFromCart(productId).catch(() => {});
     }
   } else {
     item.qty = newQty;
     item.updatedAt = localISOString();
     await dbPut('cart', item);
     if (typeof API !== 'undefined') {
-      API.updateCartQty(productId, newQty).catch(err => console.warn('MySQL cart update notice:', err.message));
+      API.updateCartQty(productId, newQty).catch(() => {});
     }
   }
 }
@@ -212,42 +203,64 @@ async function dbGetCart() {
 async function dbClearCart() {
   await dbClear('cart');
   if (typeof API !== 'undefined') {
-    API.clearCart().catch(err => console.warn('MySQL cart clear notice:', err.message));
+    API.clearCart().catch(() => {});
   }
 }
 
-async function dbGetCartTotal() {
+async function dbGetCartTotal(discountInfo = null) {
   const items = await dbGetCart();
   const subtotal = items.reduce((sum, item) => sum + (item.price * item.qty), 0);
-  const savings = items.reduce((sum, item) => {
-    if (item.oldPrice) return sum + ((item.oldPrice - item.price) * item.qty);
+  const mrpSavings = items.reduce((sum, item) => {
+    if (item.oldPrice && item.oldPrice > item.price) {
+      return sum + ((item.oldPrice - item.price) * item.qty);
+    }
     return sum;
   }, 0);
   const count = items.reduce((sum, item) => sum + item.qty, 0);
-  const shipping = subtotal >= 5000 || count === 0 ? 0 : 99;
-  const total = subtotal + shipping;
-  return { subtotal, savings, count, shipping, total, items };
+  const promoDiscount = discountInfo && discountInfo.amount > 0
+    ? Math.min(Math.round(discountInfo.amount), subtotal)
+    : 0;
+  const discountedSubtotal = Math.max(0, subtotal - promoDiscount);
+  const shipping = discountedSubtotal >= 5000 || count === 0 ? 0 : 99;
+  const total = discountedSubtotal + shipping;
+  const savings = mrpSavings + promoDiscount;
+  return { subtotal, mrpSavings, promoDiscount, discountedSubtotal, savings, count, shipping, total, items };
 }
 
 // ===== ORDER OPERATIONS =====
 
-// Fixed: Uses random suffix instead of COUNT-based sequence to avoid race conditions
+function _randomOrderSuffix() {
+  try {
+    if (typeof crypto !== 'undefined' && typeof crypto.getRandomValues === 'function') {
+      const bytes = new Uint8Array(4);
+      crypto.getRandomValues(bytes);
+      return Array.from(bytes, b => b.toString(36).padStart(2, '0')).join('').slice(0, 6).toUpperCase();
+    }
+  } catch (e) {}
+  return Math.random().toString(36).substring(2, 8).toUpperCase();
+}
+
 async function generateOrderId() {
   const now = new Date();
   const date = now.toISOString().slice(0, 10).replace(/-/g, '');
-  const rand = Math.random().toString(36).substring(2, 6).toUpperCase();
-  const ts = now.getMilliseconds().toString().padStart(3, '0');
+  const rand = _randomOrderSuffix();
+  const ts = String(now.getMilliseconds()).padStart(3, '0');
   return `ST-${date}-${rand}${ts}`;
 }
 
-async function dbCreateOrder(customerInfo, paymentMethod) {
-  const cartData = await dbGetCartTotal();
+async function dbCreateOrder(customerInfo, paymentMethod, discountInfo = null) {
+  const cartData = await dbGetCartTotal(discountInfo);
   if (cartData.items.length === 0) throw new Error('Cart is empty');
+
+  const promoCode = discountInfo && discountInfo.code ? String(discountInfo.code).toUpperCase() : '';
+  const noteCombined = promoCode && cartData.promoDiscount > 0
+    ? [customerInfo.note || '', `Coupon: ${promoCode} (-৳${cartData.promoDiscount.toLocaleString()})`].filter(Boolean).join(' | ')
+    : (customerInfo.note || '');
 
   const orderId = await generateOrderId();
   const now = localISOString();
   const order = {
-    orderId: orderId,
+    orderId,
     items: cartData.items.map(item => ({
       id: item.id,
       brand: item.brand || '',
@@ -266,8 +279,11 @@ async function dbCreateOrder(customerInfo, paymentMethod) {
       email: customerInfo.email || '',
       address: customerInfo.address || '',
       city: customerInfo.city || 'Dhaka',
-      note: customerInfo.note || ''
+      note: noteCombined
     },
+    couponCode: cartData.promoDiscount > 0 ? promoCode : null,
+    discount: cartData.promoDiscount,
+    mrpSavings: cartData.mrpSavings,
     subtotal: cartData.subtotal,
     shipping: cartData.shipping,
     savings: cartData.savings,
@@ -278,7 +294,7 @@ async function dbCreateOrder(customerInfo, paymentMethod) {
     updatedAt: now
   };
 
-  // 1. Save to local IndexedDB first
+  // 1. Save locally first (offline-safe)
   await dbPut('orders', order);
 
   // 2. Save customer info for future auto-fill
@@ -292,28 +308,25 @@ async function dbCreateOrder(customerInfo, paymentMethod) {
         city: customerInfo.city || '',
         lastOrderAt: now
       });
-    } catch(err) {}
+    } catch (err) {}
   }
 
-  // 3. Save to MySQL database FIRST (before clearing cart)
+  // 3. Sync to Supabase Cloud
   if (typeof API !== 'undefined') {
     try {
       const res = await API.createOrder(order);
-      console.log('✅ Order saved to MySQL database (Sohan_Tech_db):', order.orderId);
-      // If server returned a different orderId (collision fix), update local copy
-      if (res && res.data && res.data.orderId && res.data.orderId !== order.orderId) {
+      if (res?.data?.orderId && res.data.orderId !== order.orderId) {
         const oldId = order.orderId;
         order.orderId = res.data.orderId;
         await dbDelete('orders', oldId);
         await dbPut('orders', order);
       }
     } catch (err) {
-      console.warn('MySQL order save notice:', err.message);
-      // Order is still saved locally in IndexedDB—will show in Orders page
+      console.warn('Supabase order sync notice (saved locally):', err.message);
     }
   }
 
-  // 4. Clear local cart AFTER MySQL save succeeds
+  // 4. Clear cart
   await dbClearCart();
 
   return order;
@@ -322,37 +335,45 @@ async function dbCreateOrder(customerInfo, paymentMethod) {
 async function dbGetOrders(forcePhone = '') {
   await openDB();
   const localOrders = await dbGetAll('orders');
+  const localMap = new Map(localOrders.map(o => [o.orderId, o]));
   const localIds = localOrders.map(o => o.orderId).filter(Boolean);
 
-  // If API available, fetch fresh live status from MySQL database
   if (typeof API !== 'undefined') {
     try {
       const user = API.getUser();
       const phone = forcePhone || user?.phone || (await dbGetLastCustomer())?.phone || '';
-      
-      const queryOptions = {};
+
+      let queryOptions = null;
       if (user?.role === 'admin') {
-        // Admin: fetch all orders — don't filter by phone
-        // API.getOrders with empty queryOptions returns all
-      } else if (phone) {
-        queryOptions.phone = phone;
-      }
-      if (localIds.length > 0) {
-        queryOptions.ids = localIds;
+        queryOptions = { all: true };
+      } else if (user?.id || phone || localIds.length > 0) {
+        queryOptions = {};
+        if (user?.id) queryOptions.userId = user.id;
+        if (phone) queryOptions.phone = phone;
+        if (localIds.length > 0) queryOptions.ids = localIds;
       }
 
-      // If we have any criteria to search (user logged in, phone, or local orders)
-      if (user || phone || localIds.length > 0) {
+      if (queryOptions !== null) {
         const res = await API.getOrders(queryOptions);
-        if (res && res.data?.orders && Array.isArray(res.data.orders)) {
+        if (res?.data?.orders && Array.isArray(res.data.orders)) {
           for (const ord of res.data.orders) {
-            // Update / overwrite with live data from MySQL
+            const existing = localMap.get(ord.orderId);
+            if ((!ord.items || ord.items.length === 0) && existing?.items?.length > 0) {
+              ord.items = existing.items;
+            }
+            if (existing?.couponCode && !ord.couponCode) {
+              ord.couponCode = existing.couponCode;
+              ord.discount = existing.discount || 0;
+            }
+            if (existing?.mrpSavings != null && ord.mrpSavings == null) {
+              ord.mrpSavings = existing.mrpSavings;
+            }
             await dbPut('orders', ord);
           }
         }
       }
-    } catch(e) {
-      console.warn('MySQL live orders sync note:', e.message);
+    } catch (e) {
+      console.warn('Supabase orders sync notice:', e.message);
     }
   }
 
@@ -362,22 +383,28 @@ async function dbGetOrders(forcePhone = '') {
 
 async function dbGetOrder(orderId) {
   await openDB();
-  // Try live fetch from MySQL first for latest data
+  const localOrder = await dbGet('orders', orderId);
   if (typeof API !== 'undefined') {
     try {
       const res = await API.getOrder(orderId);
-      if (res && res.data?.order) {
-        await dbPut('orders', res.data.order);
-        return res.data.order;
+      if (res?.data?.order) {
+        const ord = res.data.order;
+        if ((!ord.items || ord.items.length === 0) && localOrder?.items?.length > 0) {
+          ord.items = localOrder.items;
+        }
+        if (localOrder?.couponCode && !ord.couponCode) {
+          ord.couponCode = localOrder.couponCode;
+          ord.discount = localOrder.discount || 0;
+        }
+        await dbPut('orders', ord);
+        return ord;
       }
-    } catch(e) {}
+    } catch (e) {}
   }
-  return await dbGet('orders', orderId);
+  return localOrder;
 }
 
-
-// Live database sync function for periodic polling
-async function dbSyncOrdersWithMySQL() {
+async function dbSyncOrdersWithSupabase() {
   return await dbGetOrders();
 }
 
@@ -393,60 +420,55 @@ async function dbGetLastCustomer() {
   return customers.sort((a, b) => new Date(b.lastOrderAt) - new Date(a.lastOrderAt))[0];
 }
 
-// ===== MIGRATION: Import existing localStorage cart =====
+// ===== MIGRATION: Import legacy localStorage cart =====
 async function migrateLocalStorageCart() {
   try {
     const old = JSON.parse(localStorage.getItem('st_cart') || '[]');
-    if (old.length === 0) return;
+    if (!Array.isArray(old) || old.length === 0) return;
 
     await openDB();
-
     for (const item of old) {
-      // Try to find the product in PRODUCTS by name
-      let productId = null;
-      if (typeof PRODUCTS !== 'undefined') {
-        for (const [cat, items] of Object.entries(PRODUCTS)) {
-          const found = items.find(p => p.name === item.name);
-          if (found) { productId = found.id; break; }
-        }
-      }
-
-      if (productId) {
-        await dbAddToCart(productId, item.name, item.price, item.emoji, item.qty);
+      const found = findProduct(item.id || item.name);
+      if (found) {
+        await dbAddToCart(found.id, found.name, found.price, found.emoji, item.qty || 1, false);
       } else {
-        // Create a fallback entry
-        const fallbackId = 'legacy_' + item.name.toLowerCase().replace(/\s+/g, '_');
-        await dbAddToCart(fallbackId, item.name, item.price, item.emoji, item.qty);
+        const fallbackId = 'legacy_' + String(item.name || 'item').toLowerCase().replace(/\s+/g, '_');
+        await dbAddToCart(fallbackId, item.name, item.price, item.emoji, item.qty || 1, false);
       }
     }
-
-    // Clear old localStorage cart after migration
     localStorage.removeItem('st_cart');
-    console.log('✅ Migrated', old.length, 'cart items from localStorage to IndexedDB');
   } catch (e) {
     console.warn('Cart migration skipped:', e);
   }
 }
 
-// Synchronize IndexedDB cart to MySQL database
-async function syncCartWithMySQL() {
+async function syncCartWithSupabase() {
   if (typeof API === 'undefined') return;
   try {
     const localItems = await dbGetCart();
     if (localItems.length > 0) {
       await API.syncCart(localItems, false);
-      console.log('✅ Cart synchronized with MySQL database (cart_items table)');
     }
   } catch (e) {
     console.warn('Cart sync notice:', e.message);
   }
 }
 
-// Init DB on load
-openDB().then(async () => {
-  console.log('✅ SohanTechDB ready');
-  await migrateLocalStorageCart();
-  await syncCartWithMySQL();
-}).catch(err => {
-  console.error('❌ DB init failed:', err);
-});
+// Ordered initialization (called from app.js on DOMContentLoaded after PRODUCTS exists)
+async function initDBAndSync() {
+  if (_dbInitPromise) return _dbInitPromise;
+  _dbInitPromise = (async () => {
+    try {
+      await openDB();
+      await migrateLocalStorageCart();
+      // Only touch cloud SDK if user has items to sync or is logged in
+      const localItems = await dbGetCart();
+      if (localItems.length > 0) {
+        syncCartWithSupabase().catch(() => {});
+      }
+    } catch (err) {
+      console.error('DB init failed:', err);
+    }
+  })();
+  return _dbInitPromise;
+}

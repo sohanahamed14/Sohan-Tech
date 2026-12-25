@@ -4,961 +4,357 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Account &amp; User Management – SOHAN TECH</title>
-  <meta name="description" content="Manage your SOHAN TECH account, profile, orders, and cart." />
+  <title>Account &amp; Dashboard – SOHAN TECH</title>
+  <meta name="description" content="Manage your SOHAN TECH account, profile, orders, addresses, and wishlist." />
+  <meta name="theme-color" content="#070d19" />
+  <meta property="og:title" content="Account – SOHAN TECH" />
+  <meta property="og:description" content="Manage your profile, orders, saved addresses, and wishlist." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="manifest" href="/manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
-    rel="stylesheet" />
-  <link rel="icon" type="image/png" href="https://avatars.githubusercontent.com/u/260539794?v=4&s=32" />
-  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" /></noscript>
+  <link rel="icon" type="image/svg+xml" href="../images/icons/icon.svg" />
+  <link rel="stylesheet" href="../css/style.css?v=6" />
   <script>(function () { const t = localStorage.getItem('st_theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); document.documentElement.setAttribute('data-theme', t); })();</script>
   <style>
-    /* ===== ACCOUNT PAGE STYLES ===== */
     .account-hero {
-      background: #000;
-      padding: 120px 8% 60px;
+      background: linear-gradient(135deg,#070d19 0%,#0b1326 60%,#0e172a 100%);
+      padding: 84px 6% 52px;
       position: relative;
       overflow: hidden;
       text-align: center;
+      border-bottom: 1px solid rgba(59, 77, 138, .4);
     }
-
     .account-hero::before {
       content: '';
       position: absolute;
       inset: 0;
-      background: radial-gradient(ellipse at 50% 0%, rgba(99, 102, 241, .32), transparent 70%);
+      background: radial-gradient(ellipse at 50% 0%, rgba(56, 189, 248, .22), transparent 68%);
     }
-
     .account-hero h1 {
       font-size: clamp(32px, 5vw, 52px);
       font-weight: 900;
       color: #fff;
       letter-spacing: -1.5px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       position: relative;
       z-index: 1;
     }
-
     .account-hero p {
       font-size: 16px;
-      color: rgba(255, 255, 255, .65);
+      color: #cbd5e1;
       max-width: 520px;
       margin: 0 auto;
       line-height: 1.6;
       position: relative;
       z-index: 1;
     }
-
     .account-container {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 40px 24px 90px;
+      padding: 38px 20px 84px;
     }
-
-    /* ===== AUTH BOX ===== */
     .auth-box {
       max-width: 480px;
       margin: 0 auto;
       background: var(--card-bg);
-      border: 1px solid var(--border-color);
+      border: 1px solid #3b4d8a;
       border-radius: 24px;
-      padding: 36px;
-      box-shadow: var(--shadow);
+      padding: 34px;
+      box-shadow: 0 22px 60px rgba(2, 6, 23, .38);
+      color: #e6edf7;
     }
-
     .auth-tabs {
       display: flex;
-      background: var(--bg2);
+      background: #070d19;
+      border: 1px solid rgba(59, 77, 138, .45);
       border-radius: 14px;
       padding: 4px;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
-
     .auth-tab-btn {
       flex: 1;
       padding: 10px 16px;
       border: none;
       background: transparent;
-      color: var(--fg2);
-      font-weight: 600;
+      color: #94a3b8;
+      font-weight: 700;
       font-size: 14px;
       border-radius: 10px;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: var(--trans);
       font-family: inherit;
     }
-
     .auth-tab-btn.active {
-      background: var(--accent);
+      background: linear-gradient(135deg, #6366f1, #38bdf8);
       color: #fff;
-      box-shadow: 0 4px 14px rgba(99, 102, 241, .35);
+      box-shadow: 0 4px 14px rgba(56, 189, 248, .28);
     }
-
-    .auth-form {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-      animation: fadeSlideIn 0.25s ease;
-    }
-
-    @keyframes fadeSlideIn {
-      from {
-        opacity: 0;
-        transform: translateY(8px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .form-field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      text-align: left;
-    }
-
+    .auth-form { display: flex; flex-direction: column; gap: 16px; animation: fadeSlideIn .22s ease; }
+    @keyframes fadeSlideIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .form-field { display: flex; flex-direction: column; gap: 6px; text-align: left; }
     .form-field label {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--fg);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: .5px;
     }
-
-    .form-field input,
-    .form-field select,
-    .form-field textarea {
-      padding: 12px 16px;
-      border-radius: 12px;
-      border: 1.5px solid var(--border-color);
-      background: var(--bg);
-      color: var(--fg);
+    .form-field input, .form-field select, .form-field textarea {
+      padding: 11px 14px;
+      border-radius: 11px;
+      border: 1.5px solid rgba(59, 77, 138, .6);
+      background: #070d19;
+      color: #f8fafc;
       font-size: 14px;
       font-family: inherit;
       outline: none;
-      transition: all 0.2s ease;
+      transition: var(--trans);
     }
-
-    .form-field input:focus,
-    .form-field select:focus,
-    .form-field textarea:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(99, 102, 241, .15);
+    .form-field input:focus, .form-field select:focus, .form-field textarea:focus {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, .18);
     }
-
-    .form-field input.input-valid {
-      border-color: #10b981;
-    }
-
-    .form-field input.input-invalid {
-      border-color: #ef4444;
-      background: rgba(239, 68, 68, .03);
-    }
-
-    .pw-wrap {
-      position: relative;
-    }
-
-    .pw-wrap input {
-      width: 100%;
-      padding-right: 42px;
-      box-sizing: border-box;
-    }
-
+    .form-field input.input-valid { border-color: #10b981; }
+    .form-field input.input-invalid { border-color: #ef4444; background: rgba(239, 68, 68, .08); }
+    .pw-wrap { position: relative; }
+    .pw-wrap input { width: 100%; padding-right: 42px; }
     .pw-toggle {
-      position: absolute;
-      right: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      background: none;
-      border: none;
-      color: var(--fg2);
-      cursor: pointer;
-      font-size: 16px;
-      padding: 4px;
+      position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+      background: none; border: none; color: #94a3b8; cursor: pointer; font-size: 15px; padding: 4px;
     }
-
-    .form-row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .auth-alert {
-      padding: 14px 18px;
-      border-radius: 14px;
+      padding: 12px 16px;
+      border-radius: 12px;
       font-size: 13px;
       line-height: 1.5;
       display: none;
-      margin-bottom: 8px;
-      animation: alertPop 0.2s ease;
+      margin-bottom: 10px;
     }
+    .auth-alert.error { display: block; background: rgba(239, 68, 68, .14); color: #fca5a5; border: 1px solid rgba(239, 68, 68, .35); }
+    .auth-alert.success { display: block; background: rgba(16, 185, 129, .14); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, .35); }
 
-    @keyframes alertPop {
-      0% {
-        opacity: 0;
-        transform: translateY(-6px);
-      }
-
-      100% {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .auth-alert.error {
-      display: block;
-      background: rgba(239, 68, 68, .12);
-      color: #ef4444;
-      border: 1px solid rgba(239, 68, 68, .25);
-    }
-
-    .auth-alert.success {
-      display: block;
-      background: rgba(16, 185, 129, .12);
-      color: #10b981;
-      border: 1px solid rgba(16, 185, 129, .25);
-    }
-
-    /* ===== DASHBOARD LAYOUT ===== */
     .dash-welcome {
-      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a855f7 100%);
+      background: linear-gradient(135deg, #070d19 0%, #0e172a 55%, #1e295b 100%);
+      border: 1px solid #3b4d8a;
       border-radius: 24px;
-      padding: 32px 36px;
-      margin-bottom: 28px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 20px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .dash-welcome::before {
-      content: '';
-      position: absolute;
-      top: -50%;
-      right: -20%;
-      width: 300px;
-      height: 300px;
-      background: rgba(255, 255, 255, .08);
-      border-radius: 50%;
-    }
-
-    .dash-welcome::after {
-      content: '';
-      position: absolute;
-      bottom: -40%;
-      left: 10%;
-      width: 200px;
-      height: 200px;
-      background: rgba(255, 255, 255, .05);
-      border-radius: 50%;
-    }
-
-    .dash-welcome-left {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .user-avatar {
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, .2);
-      backdrop-filter: blur(10px);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 28px;
-      font-weight: 800;
-      border: 3px solid rgba(255, 255, 255, .3);
-      flex-shrink: 0;
-    }
-
-    .dash-welcome-text h2 {
-      font-size: 24px;
-      font-weight: 800;
-      color: #fff;
-      margin: 0 0 4px;
-    }
-
-    .dash-welcome-text p {
-      font-size: 14px;
-      color: rgba(255, 255, 255, .8);
-      margin: 0 0 8px;
-    }
-
-    .user-badges {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .role-badge {
-      display: inline-block;
-      padding: 3px 10px;
-      border-radius: 20px;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: .5px;
-      background: rgba(255, 255, 255, .2);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, .3);
-    }
-
-    .role-badge.admin {
-      background: rgba(245, 158, 11, .3);
-      color: #fde68a;
-      border-color: rgba(245, 158, 11, .5);
-    }
-
-    .dash-welcome-right {
-      display: flex;
-      gap: 12px;
-      position: relative;
-      z-index: 1;
-      flex-wrap: wrap;
-    }
-
-    .dash-welcome-right .btn {
-      border-radius: 12px;
-      font-weight: 600;
-    }
-
-    /* Stats Cards */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 16px;
-      margin-bottom: 32px;
-    }
-
-    .stat-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 18px;
-      padding: 22px 24px;
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      box-shadow: var(--shadow);
-      transition: all 0.2s ease;
-    }
-
-    .stat-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 40px rgba(0, 0, 0, .1);
-    }
-
-    .stat-icon {
-      width: 50px;
-      height: 50px;
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
-      flex-shrink: 0;
-    }
-
-    .stat-icon.purple {
-      background: rgba(99, 102, 241, .12);
-    }
-
-    .stat-icon.green {
-      background: rgba(16, 185, 129, .12);
-    }
-
-    .stat-icon.amber {
-      background: rgba(245, 158, 11, .12);
-    }
-
-    .stat-icon.blue {
-      background: rgba(59, 130, 246, .12);
-    }
-
-    .stat-meta .stat-val {
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--fg);
-    }
-
-    .stat-meta .stat-lbl {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--fg2);
-      text-transform: uppercase;
-      letter-spacing: .5px;
-    }
-
-    /* Dashboard Content Area */
-    .dash-layout {
-      display: grid;
-      grid-template-columns: 240px 1fr;
-      gap: 24px;
-    }
-
-    @media (max-width: 860px) {
-      .dash-layout {
-        grid-template-columns: 1fr;
-      }
-
-      .dash-sidebar {
-        order: -1;
-      }
-    }
-
-    /* Sidebar Nav */
-    .dash-sidebar {
-      position: sticky;
-      top: 100px;
-      height: fit-content;
-    }
-
-    .sidebar-nav {
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 20px;
-      padding: 12px;
-      box-shadow: var(--shadow);
-    }
-
-    .sidebar-nav-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 12px 16px;
-      border-radius: 12px;
-      border: none;
-      background: transparent;
-      color: var(--fg2);
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      width: 100%;
-      text-align: left;
-      font-family: inherit;
-    }
-
-    .sidebar-nav-item:hover {
-      background: var(--bg2);
-      color: var(--fg);
-    }
-
-    .sidebar-nav-item.active {
-      background: var(--accent);
-      color: #fff;
-      box-shadow: 0 4px 12px rgba(99, 102, 241, .25);
-    }
-
-    .sidebar-nav-item .nav-icon {
-      font-size: 18px;
-      width: 24px;
-      text-align: center;
-      flex-shrink: 0;
-    }
-
-    .sidebar-nav-item .nav-badge {
-      margin-left: auto;
-      background: rgba(239, 68, 68, .15);
-      color: #ef4444;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 10px;
-    }
-
-    .sidebar-nav-item.active .nav-badge {
-      background: rgba(255, 255, 255, .25);
-      color: #fff;
-    }
-
-    .sidebar-divider {
-      height: 1px;
-      background: var(--border-color);
-      margin: 8px 12px;
-    }
-
-    /* Main content */
-    .dash-main {
-      min-width: 0;
-    }
-
-    .panel-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 20px;
-      padding: 28px;
-      box-shadow: var(--shadow);
+      padding: 30px 34px;
       margin-bottom: 24px;
-      animation: fadeSlideIn 0.25s ease;
-    }
-
-    .panel-card h3 {
-      font-size: 18px;
-      font-weight: 700;
-      margin: 0 0 20px;
-      color: var(--fg);
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 20px;
+      box-shadow: 0 18px 46px rgba(2, 6, 23, .36);
     }
-
-    /* Tab Panel System */
-    .tab-panel {
-      display: none;
+    .dash-welcome-left { display: flex; align-items: center; gap: 18px; }
+    .user-avatar {
+      width: 68px; height: 68px; border-radius: 50%;
+      background: linear-gradient(135deg, #6366f1, #38bdf8);
+      color: #fff; display: flex; align-items: center; justify-content: center;
+      font-size: 26px; font-weight: 900; border: 2px solid rgba(56, 189, 248, .55); flex-shrink: 0;
     }
-
-    .tab-panel.active {
-      display: block;
+    .dash-welcome-text h2 { font-size: 23px; font-weight: 800; color: #fff; margin: 0 0 4px; }
+    .dash-welcome-text p { font-size: 13px; color: #cbd5e1; margin: 0 0 8px; }
+    .user-badges { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .role-badge {
+      display: inline-block; padding: 3px 10px; border-radius: 20px;
+      font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .5px;
+      background: rgba(56, 189, 248, .18); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, .38);
     }
+    .role-badge.admin { background: rgba(245, 158, 11, .22); color: #fde68a; border-color: rgba(245, 158, 11, .48); }
+    .dash-welcome-right { display: flex; gap: 10px; flex-wrap: wrap; }
+    .logout-confirm { background: rgba(239, 68, 68, .22) !important; border-color: #ef4444 !important; color: #fca5a5 !important; }
 
-    /* Tables */
-    .table-responsive {
-      overflow-x: auto;
-    }
-
-    .custom-table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: left;
-      font-size: 13px;
-    }
-
-    .custom-table th {
-      padding: 12px 16px;
-      background: var(--bg2);
-      color: var(--fg2);
-      font-weight: 600;
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .custom-table td {
-      padding: 14px 16px;
-      border-bottom: 1px solid var(--border-color);
-      color: var(--fg);
-    }
-
-    .custom-table tr:last-child td {
-      border-bottom: none;
-    }
-
-    .custom-table tr:hover td {
-      background: var(--bg2);
-    }
-
-    .btn-sm {
-      padding: 6px 14px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 600;
-    }
-
-    /* Address cards */
-    .address-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 16px;
-    }
-
-    .address-card {
-      background: var(--bg2);
-      border: 1.5px solid var(--border-color);
-      border-radius: 16px;
-      padding: 20px;
-      position: relative;
-      transition: all 0.2s ease;
-    }
-
-    .address-card:hover {
-      border-color: var(--accent);
-    }
-
-    .address-card.default {
-      border-color: var(--accent);
-    }
-
-    .address-card .default-tag {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      background: var(--accent);
-      color: #fff;
-      font-size: 10px;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 8px;
-      text-transform: uppercase;
-    }
-
-    .address-card h4 {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--fg);
-      margin-bottom: 8px;
-    }
-
-    .address-card p {
-      font-size: 13px;
-      color: var(--fg2);
-      line-height: 1.6;
-    }
-
-    .address-card-actions {
-      display: flex;
-      gap: 8px;
-      margin-top: 14px;
-    }
-
-    .address-card-actions button {
-      padding: 6px 14px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 600;
-      border: 1px solid var(--border-color);
-      background: var(--card-bg);
-      color: var(--fg2);
-      cursor: pointer;
-      transition: all 0.15s ease;
-      font-family: inherit;
-    }
-
-    .address-card-actions button:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    /* Wishlist */
-    .wishlist-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 16px;
-    }
-
-    .wishlist-item {
-      background: var(--bg2);
-      border: 1.5px solid var(--border-color);
-      border-radius: 16px;
-      padding: 18px;
-      display: flex;
-      gap: 14px;
-      align-items: center;
-      transition: all 0.2s ease;
-    }
-
-    .wishlist-item:hover {
-      border-color: var(--accent);
-      transform: translateY(-2px);
-    }
-
-    .wishlist-item-icon {
-      font-size: 32px;
-      width: 52px;
-      height: 52px;
-      background: var(--card-bg);
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .wishlist-item-info {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .wishlist-item-name {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--fg);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .wishlist-item-price {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--accent);
-      margin-top: 2px;
-    }
-
-    .wishlist-item-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    /* Activity Timeline */
-    .activity-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-
-    .activity-item {
-      display: flex;
-      gap: 16px;
-      padding: 16px 0;
-      border-bottom: 1px solid var(--border-color);
-      align-items: flex-start;
-    }
-
-    .activity-item:last-child {
-      border-bottom: none;
-    }
-
-    .activity-dot {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 16px;
-      flex-shrink: 0;
-    }
-
-    .activity-dot.order {
-      background: rgba(99, 102, 241, .12);
-    }
-
-    .activity-dot.login {
-      background: rgba(16, 185, 129, .12);
-    }
-
-    .activity-dot.profile {
-      background: rgba(245, 158, 11, .12);
-    }
-
-    .activity-dot.cart {
-      background: rgba(59, 130, 246, .12);
-    }
-
-    .activity-content h4 {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--fg);
-      margin-bottom: 2px;
-    }
-
-    .activity-content p {
-      font-size: 12px;
-      color: var(--fg2);
-    }
-
-    /* Security section */
-    .security-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 16px;
-    }
-
-    .security-card {
-      background: var(--bg2);
-      border: 1.5px solid var(--border-color);
-      border-radius: 16px;
-      padding: 22px;
-      transition: all 0.2s ease;
-    }
-
-    .security-card .sec-icon {
-      font-size: 28px;
-      margin-bottom: 12px;
-    }
-
-    .security-card h4 {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--fg);
-      margin-bottom: 4px;
-    }
-
-    .security-card p {
-      font-size: 13px;
-      color: var(--fg2);
-      line-height: 1.5;
-    }
-
-    .security-card .sec-status {
-      display: inline-block;
-      padding: 3px 10px;
-      border-radius: 8px;
-      font-size: 11px;
-      font-weight: 700;
-      margin-top: 10px;
-    }
-
-    .security-card .sec-status.good {
-      background: rgba(16, 185, 129, .12);
-      color: #10b981;
-    }
-
-    .security-card .sec-status.warn {
-      background: rgba(245, 158, 11, .12);
-      color: #f59e0b;
-    }
-
-    /* Quick action buttons */
     .quick-actions {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
       gap: 12px;
-      margin-bottom: 32px;
+      margin-bottom: 24px;
     }
-
     .quick-action-btn {
       background: var(--card-bg);
-      border: 1px solid var(--border-color);
+      border: 1px solid #3b4d8a;
       border-radius: 16px;
-      padding: 20px 16px;
+      padding: 18px 14px;
       text-align: center;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: var(--trans);
       text-decoration: none;
       display: block;
+      width: 100%;
+      font-family: inherit;
     }
+    .quick-action-btn:hover { transform: translateY(-3px); border-color: #38bdf8; box-shadow: 0 12px 28px rgba(2, 6, 23, .36); }
+    .quick-action-btn .qa-icon { font-size: 26px; margin-bottom: 6px; }
+    .quick-action-btn .qa-label { font-size: 13px; font-weight: 700; color: #f8fafc; }
 
-    .quick-action-btn:hover {
-      transform: translateY(-3px);
-      border-color: var(--accent);
-      box-shadow: 0 8px 30px rgba(99, 102, 241, .12);
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
     }
-
-    .quick-action-btn .qa-icon {
-      font-size: 28px;
-      margin-bottom: 8px;
-    }
-
-    .quick-action-btn .qa-label {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--fg);
-    }
-
-    /* Cart items */
-    .cart-item-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 14px 0;
-      border-bottom: 1px solid var(--border-color);
-      gap: 16px;
-    }
-
-    .cart-item-row:last-child {
-      border-bottom: none;
-    }
-
-    .cart-item-left {
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid #3b4d8a;
+      border-radius: 18px;
+      padding: 20px 22px;
       display: flex;
       align-items: center;
       gap: 14px;
+      box-shadow: 0 12px 30px rgba(7, 13, 25, .24);
+      transition: var(--trans);
     }
+    .stat-card:hover { transform: translateY(-3px); border-color: #38bdf8; }
+    .stat-icon { width: 46px; height: 46px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 21px; flex-shrink: 0; }
+    .stat-icon.purple { background: rgba(99, 102, 241, .18); }
+    .stat-icon.green { background: rgba(16, 185, 129, .18); }
+    .stat-icon.amber { background: rgba(245, 158, 11, .18); }
+    .stat-icon.blue { background: rgba(56, 189, 248, .18); }
+    .stat-val { font-size: 22px; font-weight: 800; color: #f8fafc; }
+    .stat-lbl { font-size: 11px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: .5px; }
 
-    .cart-item-img {
-      width: 48px;
-      height: 48px;
-      border-radius: 10px;
-      background: var(--bg2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
-      overflow: hidden;
+    .dash-layout { display: grid; grid-template-columns: 240px 1fr; gap: 22px; }
+    .dash-sidebar { position: sticky; top: 82px; height: fit-content; }
+    .sidebar-nav {
+      background: var(--card-bg);
+      border: 1px solid #3b4d8a;
+      border-radius: 20px;
+      padding: 12px;
+      box-shadow: 0 12px 32px rgba(7, 13, 25, .26);
     }
-
-    .cart-item-img img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
+    .sidebar-nav-item {
+      display: flex; align-items: center; gap: 11px;
+      padding: 11px 14px; border-radius: 12px; border: none;
+      background: transparent; color: #cbd5e1; font-size: 14px; font-weight: 600;
+      cursor: pointer; transition: var(--trans); width: 100%; text-align: left; font-family: inherit;
     }
+    .sidebar-nav-item:hover { background: rgba(56, 189, 248, .12); color: #38bdf8; }
+    .sidebar-nav-item.active { background: linear-gradient(135deg, #6366f1, #38bdf8); color: #fff; }
+    .nav-icon { font-size: 17px; width: 22px; text-align: center; flex-shrink: 0; }
+    .nav-badge { margin-left: auto; background: rgba(239, 68, 68, .22); color: #fca5a5; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 10px; }
+    .sidebar-nav-item.active .nav-badge { background: rgba(255, 255, 255, .24); color: #fff; }
+    .sidebar-divider { height: 1px; background: rgba(59, 77, 138, .4); margin: 8px 10px; }
 
-    @media (max-width: 768px) {
-      .form-row-2 {
-        grid-template-columns: 1fr;
-      }
-
-      .dash-welcome {
-        flex-direction: column;
-        text-align: center;
-        padding: 28px 24px;
-      }
-
-      .dash-welcome-left {
-        flex-direction: column;
-      }
-
-      .quick-actions {
-        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-      }
-
-      .address-grid {
-        grid-template-columns: 1fr;
-      }
+    .dash-main { min-width: 0; }
+    .panel-card {
+      background: var(--card-bg);
+      border: 1px solid #3b4d8a;
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: 0 14px 36px rgba(7, 13, 25, .28);
+      margin-bottom: 20px;
+      color: #e6edf7;
+      animation: fadeSlideIn .22s ease;
     }
+    .panel-card h3 {
+      font-size: 18px; font-weight: 800; margin: 0 0 18px; color: #f8fafc;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .table-responsive { overflow-x: auto; }
+    .custom-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
+    .custom-table th { padding: 12px 14px; background: #070d19; color: #38bdf8; font-weight: 700; border-bottom: 1px solid rgba(59, 77, 138, .45); }
+    .custom-table td { padding: 12px 14px; border-bottom: 1px solid rgba(59, 77, 138, .28); color: #e6edf7; }
+    .custom-table tr:last-child td { border-bottom: none; }
+    .custom-table tr:hover td { background: rgba(56, 189, 248, .06); }
+
+    .address-grid, .wishlist-grid, .security-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 14px;
+    }
+    .address-card, .security-card {
+      background: #070d19; border: 1.5px solid rgba(59, 77, 138, .55);
+      border-radius: 16px; padding: 18px; position: relative; transition: var(--trans);
+    }
+    .address-card:hover, .address-card.default, .security-card:hover { border-color: #38bdf8; }
+    .default-tag {
+      position: absolute; top: 12px; right: 12px;
+      background: #38bdf8; color: #070d19; font-size: 10px; font-weight: 800;
+      padding: 3px 9px; border-radius: 8px; text-transform: uppercase;
+    }
+    .address-card h4, .security-card h4 { font-size: 15px; font-weight: 700; color: #f8fafc; margin-bottom: 6px; }
+    .address-card p, .security-card p { font-size: 13px; color: #94a3b8; line-height: 1.55; }
+    .address-card-actions { display: flex; gap: 8px; margin-top: 12px; }
+    .address-card-actions button {
+      padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600;
+      border: 1px solid #3b4d8a; background: #0e172a; color: #e6edf7; cursor: pointer; font-family: inherit;
+    }
+    .address-card-actions button:hover { border-color: #38bdf8; color: #38bdf8; }
+    .sec-icon { font-size: 26px; margin-bottom: 10px; }
+    .sec-status { display: inline-block; padding: 3px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; margin-top: 10px; }
+    .sec-status.good { background: rgba(16, 185, 129, .18); color: #34d399; }
+    .sec-status.warn { background: rgba(245, 158, 11, .18); color: #fbbf24; }
+
+    .wishlist-item {
+      background: #070d19; border: 1.5px solid rgba(59, 77, 138, .55);
+      border-radius: 16px; padding: 14px; display: flex; gap: 12px; align-items: center; transition: var(--trans);
+    }
+    .wishlist-item:hover { border-color: #38bdf8; transform: translateY(-2px); }
+    .wishlist-item-icon {
+      font-size: 26px; width: 54px; height: 54px; background: #fff;
+      border-radius: 12px; display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; padding: 4px; overflow: hidden;
+    }
+    .wishlist-item-icon img { width: 100%; height: 100%; object-fit: contain; }
+    .wishlist-item-info { flex: 1; min-width: 0; }
+    .wishlist-item-name { font-size: 14px; font-weight: 700; color: #f8fafc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .wishlist-item-price { font-size: 14px; font-weight: 800; color: #38bdf8; margin-top: 2px; }
+    .wishlist-item-actions { display: flex; flex-direction: column; gap: 6px; }
+
+    .activity-list { list-style: none; padding: 0; margin: 0; }
+    .activity-item { display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid rgba(59, 77, 138, .32); align-items: flex-start; }
+    .activity-item:last-child { border-bottom: none; }
+    .activity-dot { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; }
+    .activity-dot.order { background: rgba(99, 102, 241, .2); }
+    .activity-dot.login { background: rgba(16, 185, 129, .2); }
+    .activity-dot.profile { background: rgba(245, 158, 11, .2); }
+    .activity-dot.cart { background: rgba(56, 189, 248, .2); }
+    .activity-content h4 { font-size: 14px; font-weight: 600; color: #f8fafc; margin-bottom: 2px; }
+    .activity-content p { font-size: 12px; color: #94a3b8; }
+
+    .cart-item-row { display: flex; align-items: center; justify-content: space-between; padding: 13px 0; border-bottom: 1px solid rgba(59, 77, 138, .32); gap: 14px; flex-wrap: wrap; }
+    .cart-item-row:last-child { border-bottom: none; }
+    .cart-item-left { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; }
+    .cart-item-img { width: 48px; height: 48px; border-radius: 10px; background: #fff; padding: 3px; display: flex; align-items: center; justify-content: center; font-size: 22px; overflow: hidden; flex-shrink: 0; }
+    .cart-item-img img { width: 100%; height: 100%; object-fit: contain; }
+    .cart-row-right { display: flex; align-items: center; gap: 10px; }
 
     @media (max-width: 860px) {
-      .sidebar-nav {
-        display: flex;
-        overflow-x: auto;
-        gap: 4px;
-        padding: 8px;
-        border-radius: 16px;
-      }
-
-      .sidebar-nav-item {
-        white-space: nowrap;
-        padding: 10px 14px;
-        font-size: 13px;
-        border-radius: 10px;
-      }
-
-      .sidebar-divider {
-        display: none;
-      }
+      .dash-layout { grid-template-columns: 1fr; }
+      .dash-sidebar { order: -1; position: static; }
+      .sidebar-nav { display: flex; overflow-x: auto; gap: 4px; padding: 8px; }
+      .sidebar-nav-item { white-space: nowrap; padding: 10px 14px; font-size: 13px; }
+      .sidebar-divider { display: none; }
+    }
+    @media (max-width: 640px) {
+      .form-row-2 { grid-template-columns: 1fr; }
+      .dash-welcome { flex-direction: column; text-align: center; padding: 26px 20px; }
+      .dash-welcome-left { flex-direction: column; }
     }
   </style>
 </head>
 
 <body>
 
-  <!-- ===== COMBINED UNIFIED NAVBAR ===== -->
   <nav id="navbar" class="navbar">
     <div class="nav-inner">
-      <!-- Left: Category Menu Drawer Button & Logo -->
       <div class="nav-left">
-        <button class="cat-menu-btn" id="catMenuBtn" aria-label="Browse Categories" title="Browse Categories">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <line x1="4" x2="20" y1="12" y2="12" />
-            <line x1="4" x2="20" y1="6" y2="6" />
-            <line x1="4" x2="20" y1="18" y2="18" />
-          </svg>
+        <button type="button" class="cat-menu-btn" id="catMenuBtn" aria-label="Browse Categories" title="Browse Categories">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
         </button>
         <a href="../index.html" class="nav-logo">SOHAN TECH</a>
       </div>
 
-            <!-- Center: Combined Category & Main Links with Dropdowns -->
       <div class="nav-categories">
         <div class="cat-item" data-cat="mobiles">
-          <a href="mobiles.html"><img src="../images/categories/1.svg" class="cat-svg-icon" alt="" /> PHONES</a>
+          <a href="mobiles.html"><img src="../images/categories/1.svg" class="cat-svg-icon" width="18" height="18" alt="" /> PHONES</a>
           <div class="cat-dropdown">
             <div class="cat-drop-grid cols-3">
               <a href="mobiles.html?brand=Apple">Apple iPhone</a>
@@ -977,7 +373,7 @@
           </div>
         </div>
         <div class="cat-item" data-cat="laptops">
-          <a href="laptops.html"><img src="../images/categories/3.svg" class="cat-svg-icon" alt="" /> LAPTOP</a>
+          <a href="laptops.html"><img src="../images/categories/3.svg" class="cat-svg-icon" width="18" height="18" alt="" /> LAPTOP</a>
           <div class="cat-dropdown">
             <div class="cat-drop-grid cols-3">
               <a href="laptops.html?brand=Apple">Apple MacBook</a>
@@ -994,7 +390,7 @@
           </div>
         </div>
         <div class="cat-item" data-cat="chargers">
-          <a href="chargers.html"><img src="../images/categories/7.svg" class="cat-svg-icon" alt="" /> CHARGERS</a>
+          <a href="chargers.html"><img src="../images/categories/7.svg" class="cat-svg-icon" width="18" height="18" alt="" /> CHARGERS</a>
           <div class="cat-dropdown">
             <div class="cat-drop-grid cols-2">
               <a href="chargers.html?brand=Anker">Anker GaN / Prime</a>
@@ -1010,13 +406,13 @@
           </div>
         </div>
         <div class="cat-item" data-cat="accessories">
-          <a href="accessories.html"><img src="../images/categories/6.svg" class="cat-svg-icon" alt="" /> ACCESSORIES</a>
+          <a href="accessories.html"><img src="../images/categories/6.svg" class="cat-svg-icon" width="18" height="18" alt="" /> ACCESSORIES</a>
           <div class="cat-dropdown">
             <div class="cat-drop-grid cols-3">
-              <a href="accessories.html?brand=Apple">Apple AirPods & Watch</a>
+              <a href="accessories.html?brand=Apple">Apple AirPods &amp; Watch</a>
               <a href="accessories.html?brand=Sony">Sony WH / WF Series</a>
               <a href="accessories.html?brand=Samsung">Samsung Galaxy Buds</a>
-              <a href="accessories.html?brand=JBL">JBL Charge & Boombox</a>
+              <a href="accessories.html?brand=JBL">JBL Charge &amp; Boombox</a>
               <a href="accessories.html?brand=Logitech">Logitech MX Series</a>
               <a href="accessories.html?brand=Anker">Anker Soundcore</a>
               <a href="accessories.html?brand=Xiaomi">Xiaomi Smart Band</a>
@@ -1027,7 +423,7 @@
           </div>
         </div>
         <div class="cat-item" data-cat="drones">
-          <a href="drones.html"><img src="../images/categories/5.svg" class="cat-svg-icon" alt="" /> DRONES</a>
+          <a href="drones.html"><img src="../images/categories/5.svg" class="cat-svg-icon" width="18" height="18" alt="" /> DRONES</a>
           <div class="cat-dropdown">
             <div class="cat-drop-grid cols-2">
               <a href="drones.html?brand=DJI">DJI Mini / Air / Mavic</a>
@@ -1039,199 +435,132 @@
             </div>
           </div>
         </div>
-        <div class="cat-item">
-          <a href="orders.html"><span class="cat-icon">📦</span> ORDERS</a>
-        </div>
-        <div class="cat-item">
-          <a href="support.html"><span class="cat-icon">🎯</span> SUPPORT</a>
-        </div>
+        <div class="cat-item"><a href="orders.html"><span class="cat-icon">📦</span> ORDERS</a></div>
+        <div class="cat-item"><a href="support.html"><span class="cat-icon">🎯</span> SUPPORT</a></div>
       </div>
-      <!-- Exact Middle Between SUPPORT and SEARCH: Admin Info Button -->
+
       <div class="nav-admin-slot">
-        <a href="https://sohanahammed14.vercel.app/" target="_blank" rel="noopener noreferrer" class="nav-admin-btn"
-          title="Admin — Sohan Ahammed">
-          <span class="admin-avatar-icon"><img src="https://avatars.githubusercontent.com/u/260539794?v=4&s=40"
-              alt="Sohan Ahammed" class="admin-avatar-img" /></span>
+        <a href="https://sohanahmed.co.uk/" target="_blank" rel="noopener noreferrer" class="nav-admin-btn" title="Admin — Sohan Ahammed">
+          <span class="admin-avatar-icon"><img src="../images/icons/admin-avatar.webp" alt="Sohan Ahammed" width="20" height="20" class="admin-avatar-img" decoding="async" /></span>
           <span class="admin-btn-text">ADMIN INFO</span>
         </a>
       </div>
 
-      <!-- Right: Action Buttons -->
       <div class="nav-actions">
-        <button class="icon-btn" id="searchBtn" aria-label="Search" title="Search">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8" />
-            <line x1="21" y1="21" x2="16.65" y2="16.65" />
-          </svg>
+        <button type="button" class="cmd-k-btn" id="cmdPaletteBtn" aria-label="Smart Command Palette" title="Smart Tech Finder (⌘K)">⌘K</button>
+        <button type="button" class="icon-btn" id="searchBtn" aria-label="Search" title="Search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         </button>
-        <button class="icon-btn" id="cartBtn" aria-label="Cart" title="Cart">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
-            <line x1="3" y1="6" x2="21" y2="6" />
-            <path d="M16 10a4 4 0 01-8 0" />
-          </svg>
+        <button type="button" class="icon-btn" id="wishlistBtn" aria-label="Wishlist" title="Wishlist">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span class="cart-badge wish-badge" id="wishlistCountBadge">0</span>
+        </button>
+        <button type="button" class="icon-btn" id="cartBtn" aria-label="Cart" title="Cart">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
           <span class="cart-badge" id="cartCount">0</span>
         </button>
-        <a href="account.html" class="icon-btn" id="userBtn" aria-label="My Account" title="My Account"
-          style="color:var(--accent);text-decoration:none;display:flex;align-items:center;justify-content:center;">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
-            <circle cx="12" cy="7" r="4" />
-          </svg>
+        <a href="account.html" class="icon-btn" id="userBtn" aria-label="My Account" title="My Account" style="color:#38bdf8;text-decoration:none;display:flex;align-items:center;justify-content:center;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
         </a>
-        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle light/dark mode">
-          <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-          </svg>
-          <svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="5" />
-            <line x1="12" y1="1" x2="12" y2="3" />
-            <line x1="12" y1="21" x2="12" y2="23" />
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
-            <line x1="1" y1="12" x2="3" y2="12" />
-            <line x1="21" y1="12" x2="23" y2="12" />
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
-          </svg>
-        </button>
-        <button class="hamburger" id="hamburger" aria-label="Menu">
-          <span></span><span></span><span></span>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle light/dark mode">
+          <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
         </button>
       </div>
     </div>
 
-    <!-- Mobile menu -->
-    <div class="mobile-menu" id="mobileMenu">
-      <a href="mobiles.html">📱 Mobiles</a>
-      <a href="laptops.html">💻 Laptops</a>
-      <a href="chargers.html">🔌 Chargers</a>
-      <a href="accessories.html">🎧 Accessories</a>
-      <a href="drones.html">🚁 Drones</a>
-      <a href="orders.html">📦 Orders</a>
-      <a href="account.html" style="color:var(--accent);font-weight:600">👤 Account</a>
-      <a href="support.html">🎯 Support</a>
-      <a href="https://sohanahammed14.vercel.app/" target="_blank" rel="noopener noreferrer"
-        class="admin-info-mobile-link">
-        <span class="admin-avatar-icon-mobile"><img src="https://avatars.githubusercontent.com/u/260539794?v=4&s=40"
-            alt="Sohan" class="admin-avatar-img" /></span> Admin Info
-      </a>
-    </div>
-
-    <!-- Search overlay -->
     <div class="search-overlay" id="searchOverlay">
       <div class="search-input-wrap">
-        <svg class="search-icon-inner" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="11" cy="11" r="8" />
-          <line x1="21" y1="21" x2="16.65" y2="16.65" />
-        </svg>
-        <input type="text" id="searchInput" placeholder="Search mobiles, laptops, accessories…" autocomplete="off"
-          spellcheck="false" />
+        <svg class="search-icon-inner" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="searchInput" placeholder="Search mobiles, laptops, accessories…" autocomplete="off" spellcheck="false" />
         <span class="search-kbd" id="searchClear" style="display:none" title="Clear">✕</span>
       </div>
-      <button id="closeSearch" aria-label="Close search">✕</button>
+      <button type="button" id="closeSearch" aria-label="Close search">✕</button>
     </div>
 
-    <!-- Search Results Dropdown -->
     <div class="search-results-panel" id="searchResultsPanel">
       <div class="srp-inner" id="searchResultsInner"></div>
     </div>
   </nav>
 
-  <!-- ===== FULL-SCREEN CATEGORY SIDEBAR DRAWER ===== -->
   <div class="cat-sidebar-overlay" id="catSidebarOverlay"></div>
   <aside class="cat-sidebar" id="catSidebar">
     <div class="cat-sidebar-header">
       <h3>Browse Categories</h3>
-      <button class="cat-sidebar-close" id="catSidebarClose" aria-label="Close menu">✕</button>
+      <button type="button" class="cat-sidebar-close" id="catSidebarClose" aria-label="Close menu">✕</button>
     </div>
     <div class="cat-sidebar-body">
-      <a href="mobiles.html" class="cat-sidebar-item">📱 Phones</a>
-      <a href="laptops.html" class="cat-sidebar-item">💻 Laptops</a>
-      <a href="chargers.html" class="cat-sidebar-item">🔌 Chargers</a>
-      <a href="accessories.html" class="cat-sidebar-item">🎧 Accessories</a>
-      <a href="drones.html" class="cat-sidebar-item">🚁 Drones</a>
+      <a href="mobiles.html" class="cat-sidebar-item"><img src="../images/categories/1.svg" class="cat-svg-icon" width="18" height="18" alt="" /> Phones</a>
+      <a href="laptops.html" class="cat-sidebar-item"><img src="../images/categories/3.svg" class="cat-svg-icon" width="18" height="18" alt="" /> Laptops</a>
+      <a href="chargers.html" class="cat-sidebar-item"><img src="../images/categories/7.svg" class="cat-svg-icon" width="18" height="18" alt="" /> Chargers</a>
+      <a href="accessories.html" class="cat-sidebar-item"><img src="../images/categories/6.svg" class="cat-svg-icon" width="18" height="18" alt="" /> Accessories</a>
+      <a href="drones.html" class="cat-sidebar-item"><img src="../images/categories/5.svg" class="cat-svg-icon" width="18" height="18" alt="" /> Drones</a>
       <a href="orders.html" class="cat-sidebar-item">📦 Orders</a>
-      <a href="account.html" class="cat-sidebar-item" style="color:var(--accent);font-weight:600">👤 Account</a>
+      <a href="account.html" class="cat-sidebar-item" style="color:#38bdf8;font-weight:700">👤 Account</a>
       <a href="support.html" class="cat-sidebar-item">🎯 Support</a>
-      <a href="https://sohanahammed14.vercel.app/" target="_blank" rel="noopener noreferrer"
-        class="cat-sidebar-item admin-sidebar-item">
-        <span class="admin-avatar-icon-mobile"><img src="https://avatars.githubusercontent.com/u/260539794?v=4&s=40"
-            alt="Sohan" class="admin-avatar-img" /></span> Admin Info
+      <a href="https://sohanahmed.co.uk/" target="_blank" rel="noopener noreferrer" class="cat-sidebar-item admin-sidebar-item">
+        <span class="admin-avatar-icon-mobile"><img src="../images/icons/admin-avatar.webp" alt="Sohan" width="22" height="22" class="admin-avatar-img" decoding="async" /></span> Admin Info
       </a>
     </div>
   </aside>
 
   <main>
-    <!-- HERO SECTION -->
     <section class="account-hero">
-      <h1 id="heroTitle">User Account &amp; Management</h1>
-      <p id="heroSubtitle">Manage your profile, view orders, and explore full-stack database features connected to MySQL
-        (Sohan_Tech_db).</p>
+      <h1 id="heroTitle">Sign In or Register</h1>
+      <p id="heroSubtitle">Access your orders, saved addresses, wishlist, and personalized shopping experience.</p>
     </section>
 
     <div class="account-container">
 
-      <!-- ==================== AUTH VIEW (GUEST) ==================== -->
+      <!-- AUTH VIEW -->
       <div id="authView" style="display:none;">
         <div class="auth-box">
           <div class="auth-tabs">
-            <button class="auth-tab-btn active" id="tabLoginBtn" onclick="switchAuthTab('login')">Sign In</button>
-            <button class="auth-tab-btn" id="tabRegisterBtn" onclick="switchAuthTab('register')">Register</button>
+            <button type="button" class="auth-tab-btn active" id="tabLoginBtn" onclick="switchAuthTab('login')">Sign In</button>
+            <button type="button" class="auth-tab-btn" id="tabRegisterBtn" onclick="switchAuthTab('register')">Register</button>
           </div>
 
           <div id="authAlert" class="auth-alert"></div>
 
-          <!-- LOGIN FORM -->
           <form id="loginForm" class="auth-form" onsubmit="handleLoginSubmit(event)">
             <div class="form-field">
               <label for="loginIdentifier">Email or Phone Number *</label>
-              <input type="text" id="loginIdentifier" placeholder="name@email.com or 01XXXXXXXXX" required />
+              <input type="text" id="loginIdentifier" autocomplete="username" placeholder="name@email.com or 01XXXXXXXXX" required />
             </div>
             <div class="form-field">
               <label for="loginPassword">Password *</label>
               <div class="pw-wrap">
-                <input type="password" id="loginPassword" placeholder="••••••••" required />
-                <button type="button" class="pw-toggle"
-                  onclick="togglePasswordVisibility('loginPassword', this)">👁️</button>
+                <input type="password" id="loginPassword" autocomplete="current-password" placeholder="••••••••" required />
+                <button type="button" class="pw-toggle" onclick="togglePasswordVisibility('loginPassword', this)" aria-label="Toggle password">👁️</button>
               </div>
             </div>
             <button type="submit" class="btn btn-primary full-btn" id="loginBtn">Sign In</button>
-            <p style="text-align:center;font-size:13px;color:var(--fg2);margin:4px 0 0;">
-              Don't have an account? <a href="#" onclick="switchAuthTab('register');return false;"
-                style="color:var(--accent);font-weight:600">Register now</a>
+            <p style="text-align:center;font-size:13px;color:#94a3b8;margin:4px 0 0;">
+              Don't have an account? <a href="#" onclick="switchAuthTab('register');return false;" style="color:#38bdf8;font-weight:700">Register now</a>
             </p>
           </form>
 
-          <!-- REGISTER FORM -->
           <form id="registerForm" class="auth-form" style="display:none;" onsubmit="handleRegisterSubmit(event)">
             <div class="form-field">
               <label for="regName">Full Name *</label>
-              <input type="text" id="regName" placeholder="Your Full Name" required />
+              <input type="text" id="regName" autocomplete="name" placeholder="Your Full Name" required />
             </div>
             <div class="form-row-2">
               <div class="form-field">
                 <label for="regEmail">Email Address *</label>
-                <input type="email" id="regEmail" placeholder="you@email.com" required />
+                <input type="email" id="regEmail" autocomplete="email" placeholder="you@email.com" required />
               </div>
               <div class="form-field">
                 <label for="regPhone">Phone Number</label>
-                <input type="tel" id="regPhone" placeholder="01XXXXXXXXX" />
+                <input type="tel" id="regPhone" autocomplete="tel" placeholder="01XXXXXXXXX" />
               </div>
             </div>
             <div class="form-row-2">
               <div class="form-field">
                 <label for="regPassword">Password *</label>
                 <div class="pw-wrap">
-                  <input type="password" id="regPassword" placeholder="Min 6 chars" required minlength="6" />
-                  <button type="button" class="pw-toggle"
-                    onclick="togglePasswordVisibility('regPassword', this)">👁️</button>
+                  <input type="password" id="regPassword" autocomplete="new-password" placeholder="Min 6 chars" required minlength="6" />
+                  <button type="button" class="pw-toggle" onclick="togglePasswordVisibility('regPassword', this)" aria-label="Toggle password">👁️</button>
                 </div>
               </div>
               <div class="form-field">
@@ -1244,18 +573,15 @@
               <input type="text" id="regAddress" placeholder="House, Road, Area" />
             </div>
             <button type="submit" class="btn btn-primary full-btn" id="registerBtn">Create Account</button>
-            <p style="text-align:center;font-size:13px;color:var(--fg2);margin:4px 0 0;">
-              Already registered? <a href="#" onclick="switchAuthTab('login');return false;"
-                style="color:var(--accent);font-weight:600">Sign In</a>
+            <p style="text-align:center;font-size:13px;color:#94a3b8;margin:4px 0 0;">
+              Already registered? <a href="#" onclick="switchAuthTab('login');return false;" style="color:#38bdf8;font-weight:700">Sign In</a>
             </p>
           </form>
         </div>
       </div>
 
-      <!-- ==================== DASHBOARD VIEW (LOGGED IN) ==================== -->
+      <!-- DASHBOARD VIEW -->
       <div id="dashView" style="display:none;">
-
-        <!-- Welcome Banner -->
         <div class="dash-welcome">
           <div class="dash-welcome-left">
             <div class="user-avatar" id="dashAvatar">U</div>
@@ -1264,247 +590,156 @@
               <p id="dashEmailPhone">user@email.com</p>
               <div class="user-badges">
                 <span class="role-badge" id="dashRole">USER</span>
-                <span style="font-size:12px;color:rgba(255,255,255,.7);">• Member since <span id="dashJoined">18 July
-                    2026</span></span>
+                <span style="font-size:12px;color:#94a3b8;">• Member since <span id="dashJoined">—</span></span>
               </div>
             </div>
           </div>
           <div class="dash-welcome-right">
-            <a href="../index.html" class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.3);">🛍️ Shop
-              Tech</a>
-            <button class="btn btn-dark" onclick="handleLogout()"
-              style="background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(8px);">Sign
-              Out</button>
+            <a href="../index.html" class="btn btn-ghost">🛍️ Shop Tech</a>
+            <button type="button" class="btn btn-dark" id="signOutBtn" onclick="handleLogoutClick()">Sign Out</button>
           </div>
         </div>
 
-        <!-- Quick Actions -->
         <div class="quick-actions">
           <a href="orders.html" class="quick-action-btn">
             <div class="qa-icon">📦</div>
             <div class="qa-label">Track Orders</div>
           </a>
-          <div class="quick-action-btn" onclick="switchDashTab('wishlist')">
+          <button type="button" class="quick-action-btn" onclick="switchDashTab('wishlist')">
             <div class="qa-icon">❤️</div>
             <div class="qa-label">My Wishlist</div>
-          </div>
-          <div class="quick-action-btn" onclick="switchDashTab('addresses')">
+          </button>
+          <button type="button" class="quick-action-btn" onclick="switchDashTab('addresses')">
             <div class="qa-icon">📍</div>
             <div class="qa-label">Addresses</div>
-          </div>
-          <div class="quick-action-btn" onclick="switchDashTab('security')">
+          </button>
+          <button type="button" class="quick-action-btn" onclick="switchDashTab('security')">
             <div class="qa-icon">🔐</div>
             <div class="qa-label">Security</div>
-          </div>
+          </button>
           <a href="support.html" class="quick-action-btn">
             <div class="qa-icon">💬</div>
             <div class="qa-label">Get Support</div>
           </a>
         </div>
 
-        <!-- Stats Grid -->
         <div class="stats-grid">
           <div class="stat-card">
             <div class="stat-icon purple">📦</div>
-            <div class="stat-meta">
-              <div class="stat-val" id="statOrders">0</div>
-              <div class="stat-lbl">Orders</div>
-            </div>
+            <div><div class="stat-val" id="statOrders">0</div><div class="stat-lbl">Orders</div></div>
           </div>
           <div class="stat-card">
             <div class="stat-icon green">🛒</div>
-            <div class="stat-meta">
-              <div class="stat-val" id="statCart">0</div>
-              <div class="stat-lbl">In Cart</div>
-            </div>
+            <div><div class="stat-val" id="statCart">0</div><div class="stat-lbl">In Cart</div></div>
           </div>
           <div class="stat-card">
             <div class="stat-icon amber">💳</div>
-            <div class="stat-meta">
-              <div class="stat-val" id="statSpent">৳ 0</div>
-              <div class="stat-lbl">Total Spent</div>
-            </div>
+            <div><div class="stat-val" id="statSpent">৳ 0</div><div class="stat-lbl">Total Spent</div></div>
           </div>
           <div class="stat-card">
             <div class="stat-icon blue">⭐</div>
-            <div class="stat-meta">
-              <div class="stat-val" id="statPoints">0</div>
-              <div class="stat-lbl">Loyalty Points</div>
-            </div>
+            <div><div class="stat-val" id="statPoints">0</div><div class="stat-lbl">Loyalty Points</div></div>
           </div>
         </div>
 
-        <!-- Dashboard Layout: Sidebar + Content -->
         <div class="dash-layout">
           <aside class="dash-sidebar">
-            <nav class="sidebar-nav">
-              <button class="sidebar-nav-item active" onclick="switchDashTab('profile', this)">
-                <span class="nav-icon">👤</span> My Profile
-              </button>
-              <button class="sidebar-nav-item" onclick="switchDashTab('orders', this)">
-                <span class="nav-icon">📋</span> Order History
-              </button>
-              <button class="sidebar-nav-item" onclick="switchDashTab('cart', this)">
-                <span class="nav-icon">🛍️</span> Saved Cart
-              </button>
-              <button class="sidebar-nav-item" onclick="switchDashTab('addresses', this)">
-                <span class="nav-icon">📍</span> Addresses
-              </button>
-              <button class="sidebar-nav-item" onclick="switchDashTab('wishlist', this)">
-                <span class="nav-icon">❤️</span> Wishlist
-                <span class="nav-badge" id="wishlistBadge" style="display:none">0</span>
-              </button>
+            <nav class="sidebar-nav" aria-label="Account navigation">
+              <button type="button" class="sidebar-nav-item active" data-tab="profile" onclick="switchDashTab('profile', this)"><span class="nav-icon">👤</span> My Profile</button>
+              <button type="button" class="sidebar-nav-item" data-tab="orders" onclick="switchDashTab('orders', this)"><span class="nav-icon">📋</span> Order History</button>
+              <button type="button" class="sidebar-nav-item" data-tab="cart" onclick="switchDashTab('cart', this)"><span class="nav-icon">🛍️</span> Saved Cart</button>
+              <button type="button" class="sidebar-nav-item" data-tab="addresses" onclick="switchDashTab('addresses', this)"><span class="nav-icon">📍</span> Addresses</button>
+              <button type="button" class="sidebar-nav-item" data-tab="wishlist" onclick="switchDashTab('wishlist', this)"><span class="nav-icon">❤️</span> Wishlist <span class="nav-badge" id="wishlistBadge" style="display:none">0</span></button>
               <div class="sidebar-divider"></div>
-              <button class="sidebar-nav-item" onclick="switchDashTab('activity', this)">
-                <span class="nav-icon">📊</span> Activity
-              </button>
-              <button class="sidebar-nav-item" onclick="switchDashTab('security', this)">
-                <span class="nav-icon">🔐</span> Security
-              </button>
-              <button class="sidebar-nav-item" id="usersTabBtn" onclick="switchDashTab('users', this)"
-                style="display:none;">
-                <span class="nav-icon">👥</span> All Users
-              </button>
+              <button type="button" class="sidebar-nav-item" data-tab="activity" onclick="switchDashTab('activity', this)"><span class="nav-icon">📊</span> Activity</button>
+              <button type="button" class="sidebar-nav-item" data-tab="security" onclick="switchDashTab('security', this)"><span class="nav-icon">🔐</span> Security</button>
+              <button type="button" class="sidebar-nav-item" data-tab="users" id="usersTabBtn" onclick="switchDashTab('users', this)" style="display:none;"><span class="nav-icon">👥</span> All Users</button>
             </nav>
           </aside>
 
           <div class="dash-main">
-            <!-- TAB: PROFILE -->
             <div id="tabProfile" class="tab-panel active">
               <div class="panel-card">
                 <h3>Profile Information</h3>
                 <form id="profileForm" onsubmit="handleProfileUpdate(event)">
                   <div id="profileAlert" class="auth-alert"></div>
                   <div class="form-row-2">
-                    <div class="form-field">
-                      <label>Full Name *</label>
-                      <input type="text" id="profName" required />
-                    </div>
-                    <div class="form-field">
-                      <label>Phone Number</label>
-                      <input type="tel" id="profPhone" />
-                    </div>
+                    <div class="form-field"><label for="profName">Full Name *</label><input type="text" id="profName" required /></div>
+                    <div class="form-field"><label for="profPhone">Phone Number</label><input type="tel" id="profPhone" /></div>
                   </div>
                   <div class="form-row-2" style="margin-top:14px;">
-                    <div class="form-field">
-                      <label>Email Address</label>
-                      <input type="email" id="profEmail" disabled style="opacity:.65;cursor:not-allowed;" />
-                    </div>
-                    <div class="form-field">
-                      <label>City</label>
-                      <input type="text" id="profCity" />
-                    </div>
+                    <div class="form-field"><label for="profEmail">Email Address</label><input type="email" id="profEmail" autocomplete="email" disabled style="opacity:.65;cursor:not-allowed;" /></div>
+                    <div class="form-field"><label for="profCity">City</label><input type="text" id="profCity" /></div>
                   </div>
                   <div class="form-field" style="margin-top:14px;">
-                    <label>Default Delivery Address</label>
+                    <label for="profAddress">Default Delivery Address</label>
                     <input type="text" id="profAddress" placeholder="House, Road, Area" />
                   </div>
-                  <h4
-                    style="margin:28px 0 14px;font-size:15px;color:var(--fg);border-top:1px solid var(--border-color);padding-top:20px;">
-                    Change Password (Optional)</h4>
+                  <h4 style="margin:26px 0 12px;font-size:14px;color:#38bdf8;border-top:1px solid rgba(59,77,138,.4);padding-top:18px;">Change Password (Optional)</h4>
                   <div class="form-row-2">
-                    <div class="form-field">
-                      <label>Current Password</label>
-                      <input type="password" id="profOldPass" placeholder="Enter current password" />
-                    </div>
-                    <div class="form-field">
-                      <label>New Password</label>
-                      <input type="password" id="profNewPass" placeholder="Minimum 6 characters" />
-                    </div>
+                    <div class="form-field"><label for="profOldPass">Current Password</label><input type="password" id="profOldPass" autocomplete="current-password" placeholder="Enter current password" /></div>
+                    <div class="form-field"><label for="profNewPass">New Password</label><input type="password" id="profNewPass" autocomplete="new-password" placeholder="Minimum 6 characters" /></div>
                   </div>
-                  <div style="margin-top:24px;">
+                  <div style="margin-top:22px;">
                     <button type="submit" class="btn btn-primary" id="saveProfBtn">Save Changes</button>
                   </div>
                 </form>
               </div>
             </div>
 
-            <!-- TAB: ORDERS -->
             <div id="tabOrders" class="tab-panel">
               <div class="panel-card">
-                <h3>
-                  <span>Your Orders</span>
-                  <button class="btn btn-ghost btn-sm" onclick="loadMyOrders()">🔄 Refresh</button>
-                </h3>
-                <div id="ordersListArea">
-                  <p style="color:var(--fg2)">Loading orders...</p>
-                </div>
+                <h3><span>Your Orders</span><button type="button" class="btn btn-ghost btn-sm" onclick="loadMyOrders()">🔄 Refresh</button></h3>
+                <div id="ordersListArea"><p style="color:#94a3b8">Loading orders…</p></div>
               </div>
             </div>
 
-            <!-- TAB: CART -->
             <div id="tabCart" class="tab-panel">
               <div class="panel-card">
-                <h3>
-                  <span>Saved Cart Items</span>
-                  <button class="btn btn-ghost btn-sm" onclick="loadMyCart()">🔄 Refresh</button>
-                </h3>
-                <div id="cartListArea">
-                  <p style="color:var(--fg2)">Loading cart...</p>
-                </div>
-                <div id="cartSummaryArea" style="margin-top:20px;text-align:right;"></div>
+                <h3><span>Saved Cart Items</span><button type="button" class="btn btn-ghost btn-sm" onclick="loadMyCart()">🔄 Refresh</button></h3>
+                <div id="cartListArea"><p style="color:#94a3b8">Loading cart…</p></div>
+                <div id="cartSummaryArea" style="margin-top:18px;text-align:right;"></div>
               </div>
             </div>
 
-            <!-- TAB: ADDRESSES -->
             <div id="tabAddresses" class="tab-panel">
               <div class="panel-card">
-                <h3>
-                  <span>Saved Addresses</span>
-                  <button class="btn btn-primary btn-sm" onclick="showAddAddressForm()">+ Add New</button>
-                </h3>
-                <div id="addressFormArea" style="display:none; margin-bottom:20px;">
-                  <div style="background:var(--bg2);border-radius:16px;padding:20px;">
+                <h3><span>Saved Addresses</span><button type="button" class="btn btn-primary btn-sm" onclick="showAddAddressForm()">+ Add New</button></h3>
+                <div id="addressFormArea" style="display:none;margin-bottom:20px;">
+                  <div style="background:#070d19;border:1px solid #3b4d8a;border-radius:16px;padding:18px;">
                     <div class="form-row-2">
-                      <div class="form-field"><label>Label</label><input type="text" id="addrLabel"
-                          placeholder="e.g. Home, Office" /></div>
-                      <div class="form-field"><label>Recipient Name</label><input type="text" id="addrName"
-                          placeholder="Full name" /></div>
+                      <div class="form-field"><label for="addrLabel">Label</label><input type="text" id="addrLabel" placeholder="e.g. Home, Office" /></div>
+                      <div class="form-field"><label for="addrName">Recipient Name</label><input type="text" id="addrName" placeholder="Full name" /></div>
                     </div>
-                    <div class="form-field" style="margin-top:12px"><label>Full Address</label><input type="text"
-                        id="addrFull" placeholder="House, Road, Area" /></div>
+                    <div class="form-field" style="margin-top:12px"><label for="addrFull">Full Address *</label><input type="text" id="addrFull" placeholder="House, Road, Area" /></div>
                     <div class="form-row-2" style="margin-top:12px">
-                      <div class="form-field"><label>City</label><input type="text" id="addrCity" placeholder="Dhaka"
-                          value="Dhaka" /></div>
-                      <div class="form-field"><label>Phone</label><input type="tel" id="addrPhone"
-                          placeholder="01XXXXXXXXX" /></div>
+                      <div class="form-field"><label for="addrCity">City</label><input type="text" id="addrCity" placeholder="Dhaka" value="Dhaka" /></div>
+                      <div class="form-field"><label for="addrPhone">Phone</label><input type="tel" id="addrPhone" placeholder="01XXXXXXXXX" /></div>
                     </div>
-                    <div style="margin-top:16px; display:flex; gap:10px;">
-                      <button class="btn btn-primary btn-sm" onclick="saveAddress()">Save Address</button>
-                      <button class="btn btn-ghost btn-sm" onclick="hideAddAddressForm()">Cancel</button>
+                    <div style="margin-top:16px;display:flex;gap:10px;">
+                      <button type="button" class="btn btn-primary btn-sm" onclick="saveAddress()">Save Address</button>
+                      <button type="button" class="btn btn-ghost btn-sm" onclick="hideAddAddressForm()">Cancel</button>
                     </div>
                   </div>
                 </div>
-                <div class="address-grid" id="addressGrid">
-                  <p style="color:var(--fg2)">Loading addresses...</p>
-                </div>
+                <div class="address-grid" id="addressGrid"></div>
               </div>
             </div>
 
-            <!-- TAB: WISHLIST -->
             <div id="tabWishlist" class="tab-panel">
               <div class="panel-card">
-                <h3>
-                  <span>My Wishlist</span>
-                  <span style="font-size:13px;font-weight:500;color:var(--fg2);" id="wishlistCount">0 items</span>
-                </h3>
-                <div class="wishlist-grid" id="wishlistGrid">
-                  <p style="color:var(--fg2)">Loading wishlist...</p>
-                </div>
+                <h3><span>My Wishlist</span><span style="font-size:13px;font-weight:600;color:#94a3b8;" id="wishlistCount">0 items</span></h3>
+                <div class="wishlist-grid" id="wishlistGrid"></div>
               </div>
             </div>
 
-            <!-- TAB: ACTIVITY -->
             <div id="tabActivity" class="tab-panel">
               <div class="panel-card">
                 <h3>Recent Activity</h3>
-                <ul class="activity-list" id="activityList">
-                  <li style="color:var(--fg2);padding:20px;text-align:center">Loading activity...</li>
-                </ul>
+                <ul class="activity-list" id="activityList"></ul>
               </div>
             </div>
 
-            <!-- TAB: SECURITY -->
             <div id="tabSecurity" class="tab-panel">
               <div class="panel-card">
                 <h3>Account Security</h3>
@@ -1512,34 +747,19 @@
               </div>
             </div>
 
-            <!-- TAB: USERS (ADMIN) -->
             <div id="tabUsers" class="tab-panel">
               <div class="panel-card">
                 <h3>
                   <span>Registered Users</span>
-                  <input type="text" id="userSearchInput" placeholder="Search by name, email, phone..."
-                    style="padding:6px 14px;border-radius:10px;border:1px solid var(--border-color);background:var(--bg);color:var(--fg);font-size:13px;"
-                    oninput="filterUsers(this.value)" />
+                  <input type="text" id="userSearchInput" placeholder="Search by name, email, phone…" style="padding:7px 14px;border-radius:10px;border:1px solid #3b4d8a;background:#070d19;color:#f8fafc;font-size:13px;" oninput="filterUsers(this.value)" />
                 </h3>
                 <div class="table-responsive">
                   <table class="custom-table" id="usersTable">
                     <thead>
-                      <tr>
-                        <th>ID</th>
-                        <th>Name</th>
-                        <th>Email</th>
-                        <th>Phone</th>
-                        <th>City</th>
-                        <th>Role</th>
-                        <th>Orders</th>
-                        <th>Spent</th>
-                        <th>Joined</th>
-                      </tr>
+                      <tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>City</th><th>Role</th><th>Orders</th><th>Spent</th><th>Joined</th></tr>
                     </thead>
                     <tbody id="usersTableBody">
-                      <tr>
-                        <td colspan="9" style="text-align:center;color:var(--fg2);">Loading users...</td>
-                      </tr>
+                      <tr><td colspan="9" style="text-align:center;color:#94a3b8;">Loading users…</td></tr>
                     </tbody>
                   </table>
                 </div>
@@ -1552,29 +772,43 @@
     </div>
   </main>
 
-  <!-- TOAST -->
-  <div class="toast" id="toast"></div>
+  <footer class="subpage-footer">
+    <span>© 2026 SOHAN TECH. All rights reserved.</span>
+    <div class="subpage-footer-links">
+      <a href="../index.html">Home</a>
+      <a href="orders.html">Orders</a>
+      <a href="support.html">Support</a>
+      <a href="tel:+8801905867651">+880 1905-867651</a>
+    </div>
+  </footer>
 
-  <!-- CART DRAWER -->
+  <div class="toast" id="toast"></div>
+  <button type="button" class="scroll-top" id="scrollTop" aria-label="Scroll to top">↑</button>
+
   <div class="cart-overlay" id="cartOverlay"></div>
   <aside class="cart-drawer" id="cartDrawer">
     <div class="cart-header">
       <h3>Your Cart</h3>
-      <button class="cart-close" id="cartClose">✕</button>
+      <button type="button" class="cart-close" id="cartClose" aria-label="Close cart">✕</button>
     </div>
-    <div class="cart-body" id="cartBody"></div>
+    <div class="cart-body" id="cartBody">
+      <div class="cart-empty" id="cartEmpty">
+        <div class="empty-icon">🛍️</div>
+        <p>Your cart is empty</p>
+        <a href="../index.html" class="btn btn-primary" onclick="closeCart()">Start Shopping</a>
+      </div>
+    </div>
     <div class="cart-footer" id="cartFooter" style="display:none">
       <div class="cart-total">Total: <span id="cartTotal">৳ 0</span></div>
-      <button class="btn btn-primary full-btn" onclick="openCheckout()">Proceed to Checkout</button>
+      <button type="button" class="btn btn-primary full-btn" onclick="openCheckout()">Proceed to Checkout</button>
     </div>
   </aside>
 
-  <!-- CHECKOUT MODAL -->
   <div class="checkout-overlay" id="checkoutOverlay" onclick="if(event.target===this)closeCheckout()">
     <div class="checkout-modal">
       <div class="checkout-header">
         <h3>🛒 Checkout</h3>
-        <button class="checkout-close" onclick="closeCheckout()">×</button>
+        <button type="button" class="checkout-close" onclick="closeCheckout()" aria-label="Close checkout">×</button>
       </div>
       <div class="checkout-steps">
         <div class="step-dot active"></div>
@@ -1585,23 +819,34 @@
       </div>
       <div class="checkout-body" id="checkoutBody"></div>
       <div class="checkout-footer">
-        <button class="btn btn-back" id="checkoutBack" onclick="prevStep()" style="display:none">← Back</button>
-        <button class="btn btn-primary" id="checkoutNext" onclick="nextStep()">Continue</button>
+        <button type="button" class="btn btn-back" id="checkoutBack" onclick="prevStep()" style="display:none">← Back</button>
+        <button type="button" class="btn btn-primary" id="checkoutNext" onclick="nextStep()">Continue</button>
       </div>
     </div>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="../js/api.js?v=2"></script>
-  <script src="../js/db.js"></script>
-  <script src="../js/app.js"></script>
+  <script defer src="../js/api.js?v=6"></script>
+  <script defer src="../js/db.js?v=6"></script>
+  <script defer src="../js/app.js?v=6"></script>
 
   <script>
-    // ===== ACCOUNT PAGE CONTROLLER =====
-
     let allUsersData = [];
+    let logoutConfirmTimer = null;
 
-    // ===== AUTH TAB SWITCHING =====
+    function _userKey(prefix) {
+      const uid = (typeof API !== 'undefined' && API.getUser()?.id) || 'guest';
+      return `${prefix}_${uid}`;
+    }
+
+    function _safeJsonGet(key, fallback) {
+      try {
+        const val = JSON.parse(localStorage.getItem(key) || 'null');
+        return val == null ? fallback : val;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
     function switchAuthTab(tab) {
       const loginForm = document.getElementById('loginForm');
       const regForm = document.getElementById('registerForm');
@@ -1610,9 +855,7 @@
       const alertBox = document.getElementById('authAlert');
       alertBox.className = 'auth-alert';
       alertBox.style.display = 'none';
-      document.querySelectorAll('.form-field input').forEach(input => {
-        input.classList.remove('input-valid', 'input-invalid');
-      });
+      document.querySelectorAll('.form-field input').forEach(i => i.classList.remove('input-valid', 'input-invalid'));
       if (tab === 'login') {
         loginForm.style.display = 'flex';
         regForm.style.display = 'none';
@@ -1640,13 +883,11 @@
       alertBox.textContent = msg;
       alertBox.className = `auth-alert ${isError ? 'error' : 'success'}`;
       alertBox.style.display = 'block';
-      alertBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
     function isValidEmail(email) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()); }
     function isValidPhone(phone) { const d = phone.replace(/[^0-9]/g, ''); return d.length >= 8 && d.length <= 15; }
 
-    // ===== LOGIN =====
     async function handleLoginSubmit(e) {
       e.preventDefault();
       const identifierInput = document.getElementById('loginIdentifier');
@@ -1654,16 +895,16 @@
       const identifier = identifierInput.value.trim();
       const password = passwordInput.value;
       const btn = document.getElementById('loginBtn');
-      if (!identifier) { showAuthAlert('Please enter your email or phone number'); identifierInput.classList.add('input-invalid'); identifierInput.focus(); return; }
-      if (!password) { showAuthAlert('Please enter your password'); passwordInput.classList.add('input-invalid'); passwordInput.focus(); return; }
+      if (!identifier) { showAuthAlert('Please enter your email or phone number'); identifierInput.classList.add('input-invalid'); return; }
+      if (!password) { showAuthAlert('Please enter your password'); passwordInput.classList.add('input-invalid'); return; }
       btn.disabled = true;
-      btn.innerHTML = 'Signing in <span style="display:inline-block;animation:spin 1s linear infinite">⏳</span>';
+      btn.textContent = 'Signing in…';
       try {
         await API.login(identifier, password);
-        showAuthAlert('Login successful! Loading dashboard...', false);
-        renderAccountView();
-        if (typeof syncCartWithMySQL === 'function') syncCartWithMySQL();
+        showAuthAlert('Login successful! Loading dashboard…', false);
         addActivity('login', 'Signed in to account');
+        renderAccountView();
+        if (typeof syncCartWithSupabase === 'function') syncCartWithSupabase();
       } catch (err) {
         showAuthAlert(err.message || 'Login failed. Please check your credentials.');
       } finally {
@@ -1672,7 +913,6 @@
       }
     }
 
-    // ===== REGISTER =====
     async function handleRegisterSubmit(e) {
       e.preventDefault();
       const nameInput = document.getElementById('regName');
@@ -1688,23 +928,21 @@
       const password = passwordInput.value;
       const city = cityInput.value.trim() || 'Dhaka';
       const address = addressInput.value.trim();
+
       [nameInput, emailInput, phoneInput, passwordInput].forEach(i => i.classList.remove('input-invalid', 'input-valid'));
-      if (name.length < 2) { showAuthAlert('Please enter your full name (at least 2 characters)'); nameInput.classList.add('input-invalid'); nameInput.focus(); return; }
-      else nameInput.classList.add('input-valid');
-      if (!email || !isValidEmail(email)) { showAuthAlert('Please enter a valid email address'); emailInput.classList.add('input-invalid'); emailInput.focus(); return; }
-      else emailInput.classList.add('input-valid');
-      if (phone && !isValidPhone(phone)) { showAuthAlert('Please enter a valid phone number'); phoneInput.classList.add('input-invalid'); phoneInput.focus(); return; }
-      else if (phone) phoneInput.classList.add('input-valid');
-      if (password.length < 6) { showAuthAlert('Password must be at least 6 characters long'); passwordInput.classList.add('input-invalid'); passwordInput.focus(); return; }
-      else passwordInput.classList.add('input-valid');
+      if (name.length < 2) { showAuthAlert('Please enter your full name'); nameInput.classList.add('input-invalid'); return; }
+      if (!email || !isValidEmail(email)) { showAuthAlert('Please enter a valid email address'); emailInput.classList.add('input-invalid'); return; }
+      if (phone && !isValidPhone(phone)) { showAuthAlert('Please enter a valid phone number'); phoneInput.classList.add('input-invalid'); return; }
+      if (password.length < 6) { showAuthAlert('Password must be at least 6 characters long'); passwordInput.classList.add('input-invalid'); return; }
+
       btn.disabled = true;
-      btn.innerHTML = 'Creating account <span style="display:inline-block;animation:spin 1s linear infinite">⏳</span>';
+      btn.textContent = 'Creating account…';
       try {
         await API.register(name, email, phone, password, address, city);
-        showAuthAlert('Account created successfully! Welcome to SOHAN TECH.', false);
-        renderAccountView();
-        if (typeof syncCartWithMySQL === 'function') syncCartWithMySQL();
+        showAuthAlert('Account created successfully!', false);
         addActivity('profile', 'Account created');
+        renderAccountView();
+        if (typeof syncCartWithSupabase === 'function') syncCartWithSupabase();
       } catch (err) {
         showAuthAlert(err.message || 'Registration failed. Please try again.');
       } finally {
@@ -1713,72 +951,60 @@
       }
     }
 
-    // Live input feedback
-    document.addEventListener('DOMContentLoaded', () => {
-      const emailIn = document.getElementById('regEmail');
-      const passIn = document.getElementById('regPassword');
-      const phoneIn = document.getElementById('regPhone');
-      emailIn?.addEventListener('input', () => { if (emailIn.value && isValidEmail(emailIn.value)) { emailIn.classList.add('input-valid'); emailIn.classList.remove('input-invalid'); } });
-      passIn?.addEventListener('input', () => { if (passIn.value.length >= 6) { passIn.classList.add('input-valid'); passIn.classList.remove('input-invalid'); } });
-      phoneIn?.addEventListener('input', () => { if (phoneIn.value && isValidPhone(phoneIn.value)) { phoneIn.classList.add('input-valid'); phoneIn.classList.remove('input-invalid'); } });
-    });
+    // 2-step inline logout confirmation (no blocking confirm())
+    function handleLogoutClick() {
+      const btn = document.getElementById('signOutBtn');
+      if (!btn) return;
+      if (btn.dataset.armed === '1') {
+        clearTimeout(logoutConfirmTimer);
+        btn.dataset.armed = '0';
+        btn.classList.remove('logout-confirm');
+        btn.textContent = 'Signing out…';
+        btn.disabled = true;
+        performLogout();
+        return;
+      }
+      btn.dataset.armed = '1';
+      btn.classList.add('logout-confirm');
+      btn.textContent = 'Confirm Sign Out?';
+      clearTimeout(logoutConfirmTimer);
+      logoutConfirmTimer = setTimeout(() => {
+        btn.dataset.armed = '0';
+        btn.classList.remove('logout-confirm');
+        btn.textContent = 'Sign Out';
+      }, 4000);
+    }
 
-    // ===== LOGOUT =====
-    async function handleLogout() {
-      if (!confirm('Are you sure you want to sign out?')) return;
+    async function performLogout() {
+      const btn = document.getElementById('signOutBtn');
       try {
-        // 1. Log activity before clearing
         addActivity('login', 'Signed out');
-
-        // 2. Call API logout (clears token, user, login_ts)
         await API.logout();
-
-        // 3. Clear ALL IndexedDB stores (orders, cart, customers) so next login is fresh
-        try { await dbClear('orders'); } catch (e) {}
-        try { await dbClear('cart'); } catch (e) {}
-        try { await dbClear('customers'); } catch (e) {}
-
-        // 4. Clear user-specific localStorage data
-        localStorage.removeItem('st_activities');
-        localStorage.removeItem('st_addresses');
-        localStorage.removeItem('st_wishlist');
-
-        // 5. Reset in-memory cart so cart drawer shows empty
-        if (typeof cart !== 'undefined') { cart = []; }
-        if (typeof updateCartUI === 'function') updateCartUI();
-
-        // 6. Re-render to show login view
-        renderAccountView();
       } catch (err) {
-        console.error('Logout error:', err);
-        // Force clear even if API call failed
         localStorage.removeItem('st_token');
         localStorage.removeItem('st_user');
         localStorage.removeItem('st_login_ts');
-        localStorage.removeItem('st_activities');
-        localStorage.removeItem('st_addresses');
-        localStorage.removeItem('st_wishlist');
+      } finally {
         try { await dbClear('orders'); } catch (e) {}
         try { await dbClear('cart'); } catch (e) {}
         try { await dbClear('customers'); } catch (e) {}
-        if (typeof cart !== 'undefined') { cart = []; }
+        if (typeof cart !== 'undefined') cart = [];
         if (typeof updateCartUI === 'function') updateCartUI();
+        if (btn) { btn.disabled = false; btn.textContent = 'Sign Out'; }
         renderAccountView();
+        showToast('Signed out');
       }
     }
 
-    // ===== DASHBOARD TAB SWITCHING =====
     function switchDashTab(tabId, btn) {
       document.querySelectorAll('.sidebar-nav-item').forEach(b => b.classList.remove('active'));
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
       if (btn) btn.classList.add('active');
       else {
-        document.querySelectorAll('.sidebar-nav-item').forEach(b => {
-          if (b.textContent.toLowerCase().includes(tabId)) b.classList.add('active');
-        });
+        const match = document.querySelector(`.sidebar-nav-item[data-tab="${tabId}"]`);
+        if (match) match.classList.add('active');
       }
-      const panelId = `tab${tabId.charAt(0).toUpperCase() + tabId.slice(1)}`;
-      const target = document.getElementById(panelId);
+      const target = document.getElementById(`tab${tabId.charAt(0).toUpperCase() + tabId.slice(1)}`);
       if (target) target.classList.add('active');
       if (tabId === 'orders') loadMyOrders();
       if (tabId === 'cart') loadMyCart();
@@ -1789,7 +1015,6 @@
       if (tabId === 'security') renderSecurity();
     }
 
-    // ===== PROFILE UPDATE =====
     async function handleProfileUpdate(e) {
       e.preventDefault();
       const name = document.getElementById('profName').value.trim();
@@ -1800,7 +1025,7 @@
       const newPass = document.getElementById('profNewPass').value;
       const alertBox = document.getElementById('profileAlert');
       const btn = document.getElementById('saveProfBtn');
-      btn.disabled = true; btn.textContent = 'Saving...'; alertBox.style.display = 'none';
+      btn.disabled = true; btn.textContent = 'Saving…'; alertBox.style.display = 'none';
       try {
         const payload = { name, phone, city, address };
         if (newPass) { payload.old_password = oldPass; payload.new_password = newPass; }
@@ -1819,28 +1044,32 @@
       }
     }
 
-    // ===== ORDERS =====
     async function loadMyOrders() {
       const area = document.getElementById('ordersListArea');
-
-      // 1. Instant local render if available
+      if (!area) return;
       try {
         const local = await dbGetAll('orders');
         if (local && local.length > 0) {
           renderOrdersList(local.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)));
         } else {
-          area.innerHTML = '<p style="color:var(--fg2);">Fetching orders...</p>';
+          area.innerHTML = '<p style="color:#94a3b8;">Fetching orders…</p>';
         }
       } catch (e) {
-        area.innerHTML = '<p style="color:var(--fg2);">Fetching orders...</p>';
+        area.innerHTML = '<p style="color:#94a3b8;">Fetching orders…</p>';
       }
 
       try {
         const orders = await dbGetOrders();
         renderOrdersList(orders);
+        const cartTotals = await dbGetCartTotal();
+        const spent = orders.reduce((s, o) => s + (Number(o.total) || 0), 0);
+        document.getElementById('statOrders').textContent = orders.length;
+        document.getElementById('statCart').textContent = cartTotals.count || 0;
+        document.getElementById('statSpent').textContent = `৳ ${spent.toLocaleString()}`;
+        document.getElementById('statPoints').textContent = Math.floor(spent / 100);
       } catch (err) {
-        if (!area.innerHTML || area.innerHTML.includes('Fetching orders...')) {
-          area.innerHTML = `<p style="color:#ef4444;">Error: ${err.message}</p>`;
+        if (area.innerHTML.includes('Fetching orders')) {
+          area.innerHTML = `<p style="color:#f87171;">Error: ${escapeHtml(err.message)}</p>`;
         }
       }
     }
@@ -1850,94 +1079,138 @@
       if (!area) return;
       if (!orders || orders.length === 0) {
         area.innerHTML = `<div style="text-align:center;padding:40px 20px;">
-          <div style="font-size:40px;margin-bottom:12px;">📦</div>
-          <p style="font-size:16px;color:var(--fg);font-weight:600">No orders yet</p>
-          <p style="font-size:13px;color:var(--fg2);margin-bottom:16px;">Your orders will appear here.</p>
+          <div style="font-size:40px;margin-bottom:10px;">📦</div>
+          <p style="font-size:16px;color:#fff;font-weight:700">No orders yet</p>
+          <p style="font-size:13px;color:#94a3b8;margin-bottom:16px;">Your orders will appear here.</p>
           <a href="../index.html" class="btn btn-primary">Start Shopping</a>
         </div>`;
         return;
       }
-      const payMap = {
-        bkash:  { label: '💗 bKash',           color: '#e91e8c', bg: 'rgba(233,30,140,.15)' },
-        nagad:  { label: '🟠 Nagad',            color: '#f97316', bg: 'rgba(249,115,22,.15)' },
-        card:   { label: '💳 Card',             color: '#6366f1', bg: 'rgba(99,102,241,.15)' },
-        cod:    { label: '💵 Cash on Delivery', color: '#10b981', bg: 'rgba(16,185,129,.15)' }
-      };
-      let html = '';
-      orders.forEach(ord => {
-        const payKey = (ord.paymentMethod || 'cod').toLowerCase();
-        const pStyle = payMap[payKey] || { label: (ord.paymentMethod || 'COD').toUpperCase(), color: '#10b981', bg: 'rgba(16,185,129,.15)' };
+      area.innerHTML = orders.map(ord => {
+        const statusKey = String(ord.status || 'pending').toLowerCase();
         const itemCount = (ord.items || []).length;
-        html += `
-          <div style="background:var(--bg2);border:1px solid var(--border-color);border-radius:14px;padding:18px;margin-bottom:12px;transition:all .2s ease;">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
-              <div>
-                <strong style="font-size:15px;color:var(--fg);">${ord.orderId}</strong>
-                <span style="font-size:12px;color:var(--fg2);margin-left:8px;">${new Date(ord.createdAt).toLocaleDateString()}</span>
-              </div>
-              <span class="role-badge" style="background:${pStyle.bg};color:${pStyle.color};border-color:${pStyle.color}40">${pStyle.label}</span>
+        return `<div style="background:#070d19;border:1px solid rgba(59,77,138,.55);border-radius:14px;padding:16px;margin-bottom:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px;">
+            <div>
+              <strong style="font-size:14px;color:#f8fafc;">${escapeHtml(ord.orderId)}</strong>
+              <span style="font-size:12px;color:#94a3b8;margin-left:8px;">${escapeHtml(new Date(ord.createdAt).toLocaleDateString())}</span>
             </div>
-            <div style="font-size:13px;color:var(--fg2);margin-bottom:10px;">
-              ${ord.customer?.name || 'Customer'} • ${ord.customer?.phone || '—'} • ${(ord.paymentMethod || 'COD').toUpperCase()}
-            </div>
-            <div style="border-top:1px solid var(--border-color);padding-top:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-              <div style="font-size:13px;color:var(--fg2);">
-                ${itemCount} item(s) • <strong style="color:var(--accent);font-size:15px;">৳ ${Number(ord.total || 0).toLocaleString()}</strong>
-              </div>
-              <a href="orders.html?id=${encodeURIComponent(ord.orderId)}" class="btn btn-ghost btn-sm">Track Order →</a>
-            </div>
-          </div>`;
-      });
-      area.innerHTML = html;
+            <span class="order-status-pill ${escapeHtml(statusKey)}">${escapeHtml(statusKey)}</span>
+          </div>
+          <div style="font-size:12px;color:#94a3b8;margin-bottom:10px;">
+            ${escapeHtml(ord.customer?.name || 'Customer')} • ${escapeHtml(ord.customer?.phone || '—')} • ${escapeHtml(String(ord.paymentMethod || 'cod').toUpperCase())}
+          </div>
+          <div style="border-top:1px solid rgba(59,77,138,.35);padding-top:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <div style="font-size:13px;color:#cbd5e1;">${itemCount} item(s) • <strong style="color:#38bdf8;font-size:15px;">৳ ${Number(ord.total || 0).toLocaleString()}</strong></div>
+            <a href="orders.html?id=${encodeURIComponent(ord.orderId)}" class="btn btn-dark btn-sm">Track Order →</a>
+          </div>
+        </div>`;
+      }).join('');
     }
 
-    // ===== CART =====
     async function loadMyCart() {
       const area = document.getElementById('cartListArea');
       const sumArea = document.getElementById('cartSummaryArea');
-      area.innerHTML = '<p style="color:var(--fg2);">Loading cart...</p>';
+      area.innerHTML = '<p style="color:#94a3b8;">Loading cart…</p>';
       try {
-        const res = await API.getCart();
-        const data = res.data || { items: [], total: 0 };
+        let data = await dbGetCartTotal();
+        if (!data.items || data.items.length === 0) {
+          const res = await API.getCart();
+          if (res?.data?.items?.length > 0) data = res.data;
+        }
         if (data.items.length === 0) {
-          area.innerHTML = `<div style="text-align:center;padding:30px 20px;"><div style="font-size:36px;margin-bottom:10px;">🛍️</div><p style="color:var(--fg2)">Your cart is empty.</p></div>`;
+          area.innerHTML = `<div style="text-align:center;padding:30px 20px;"><div style="font-size:36px;margin-bottom:10px;">🛍️</div><p style="color:#94a3b8">Your cart is empty.</p></div>`;
           sumArea.innerHTML = '';
           return;
         }
-        let html = '';
-        data.items.forEach(it => {
-          html += `<div class="cart-item-row">
+        area.innerHTML = data.items.map(it => {
+          const safeId = escapeHtml(it.id);
+          const safeName = escapeHtml(it.name);
+          const icon = it.img
+            ? `<img src="${escapeHtml(getAssetPath(it.img))}" alt="${safeName}" loading="lazy" />`
+            : escapeHtml(it.emoji || '🛍️');
+          return `<div class="cart-item-row">
             <div class="cart-item-left">
-              <div class="cart-item-img">${it.img ? `<img src="${window.getAssetPath ? getAssetPath(it.img) : it.img}" alt="${it.name}">` : it.emoji}</div>
-              <div><div style="font-weight:600;font-size:14px;color:var(--fg);">${it.name}</div><div style="font-size:12px;color:var(--fg2);">৳ ${it.price.toLocaleString()} × ${it.qty}</div></div>
+              <div class="cart-item-img">${icon}</div>
+              <div style="min-width:0">
+                <div style="font-weight:700;font-size:14px;color:#f8fafc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${safeName}</div>
+                <div style="font-size:12px;color:#94a3b8;">৳ ${Number(it.price).toLocaleString()} each</div>
+              </div>
             </div>
-            <div style="font-weight:700;color:var(--fg);">৳ ${(it.price * it.qty).toLocaleString()}</div>
+            <div class="cart-row-right">
+              <div class="cart-qty-wrap">
+                <button type="button" class="cart-qty-btn" onclick="changeSavedCartQty('${safeId}', -1)" aria-label="Decrease">−</button>
+                <span class="cart-qty-val">${it.qty}</span>
+                <button type="button" class="cart-qty-btn" onclick="changeSavedCartQty('${safeId}', 1)" aria-label="Increase">+</button>
+              </div>
+              <div style="font-weight:800;color:#38bdf8;min-width:90px;text-align:right;">৳ ${(Number(it.price) * Number(it.qty)).toLocaleString()}</div>
+              <button type="button" class="cart-item-remove" onclick="removeSavedCartItem('${safeId}')" aria-label="Remove">×</button>
+            </div>
           </div>`;
-        });
-        area.innerHTML = html;
-        sumArea.innerHTML = `<div style="font-size:16px;font-weight:700;margin-bottom:12px;">Total: ৳ ${data.total.toLocaleString()}</div><button class="btn btn-primary" onclick="openCheckout()">Checkout →</button>`;
+        }).join('');
+        sumArea.innerHTML = `<div style="font-size:16px;font-weight:800;color:#fff;margin-bottom:12px;">Total: ৳ ${Number(data.total).toLocaleString()}</div><button type="button" class="btn btn-primary" onclick="openCheckout()">Checkout →</button>`;
       } catch (err) {
-        area.innerHTML = `<p style="color:#ef4444;">Error: ${err.message}</p>`;
+        area.innerHTML = `<p style="color:#f87171;">Error: ${escapeHtml(err.message)}</p>`;
       }
     }
 
-    // ===== ADDRESSES (IndexedDB) =====
-    function getAddresses() { return JSON.parse(localStorage.getItem('st_addresses') || '[]'); }
-    function saveAddresses(list) { localStorage.setItem('st_addresses', JSON.stringify(list)); }
+    async function changeSavedCartQty(id, delta) {
+      await changeQty(id, delta);
+      await loadMyCart();
+      const ct = await dbGetCartTotal();
+      document.getElementById('statCart').textContent = ct.count || 0;
+    }
+
+    async function removeSavedCartItem(id) {
+      await removeFromCart(id);
+      await loadMyCart();
+      const ct = await dbGetCartTotal();
+      document.getElementById('statCart').textContent = ct.count || 0;
+    }
+
+    // Per-user scoped addresses with legacy key migration
+    function getAddresses() {
+      const key = _userKey('st_addresses');
+      const scoped = _safeJsonGet(key, null);
+      if (Array.isArray(scoped)) return scoped;
+      const legacy = _safeJsonGet('st_addresses', []);
+      if (Array.isArray(legacy) && legacy.length > 0) {
+        localStorage.setItem(key, JSON.stringify(legacy));
+        localStorage.removeItem('st_addresses');
+        return legacy;
+      }
+      return [];
+    }
+    function saveAddresses(list) { localStorage.setItem(_userKey('st_addresses'), JSON.stringify(list)); }
 
     function showAddAddressForm() { document.getElementById('addressFormArea').style.display = 'block'; }
     function hideAddAddressForm() { document.getElementById('addressFormArea').style.display = 'none'; }
 
     function saveAddress() {
-      const label = document.getElementById('addrLabel').value.trim() || 'Home';
-      const name = document.getElementById('addrName').value.trim();
-      const full = document.getElementById('addrFull').value.trim();
-      const city = document.getElementById('addrCity').value.trim() || 'Dhaka';
-      const phone = document.getElementById('addrPhone').value.trim();
+      const labelEl = document.getElementById('addrLabel');
+      const nameEl = document.getElementById('addrName');
+      const fullEl = document.getElementById('addrFull');
+      const cityEl = document.getElementById('addrCity');
+      const phoneEl = document.getElementById('addrPhone');
+      const full = fullEl.value.trim();
       if (!full) { showToast('Please enter the full address'); return; }
+      const label = labelEl.value.trim() || 'Home';
       const addresses = getAddresses();
-      addresses.push({ id: Date.now(), label, name, address: full, city, phone, isDefault: addresses.length === 0 });
+      addresses.push({
+        id: Date.now(),
+        label,
+        name: nameEl.value.trim(),
+        address: full,
+        city: cityEl.value.trim() || 'Dhaka',
+        phone: phoneEl.value.trim(),
+        isDefault: addresses.length === 0
+      });
       saveAddresses(addresses);
+      labelEl.value = '';
+      nameEl.value = '';
+      fullEl.value = '';
+      cityEl.value = 'Dhaka';
+      phoneEl.value = '';
       hideAddAddressForm();
       renderAddresses();
       addActivity('profile', `Added new address: ${label}`);
@@ -1945,14 +1218,12 @@
     }
 
     function deleteAddress(id) {
-      const addresses = getAddresses().filter(a => a.id !== id);
-      saveAddresses(addresses);
+      saveAddresses(getAddresses().filter(a => a.id !== id));
       renderAddresses();
     }
 
     function setDefaultAddress(id) {
-      const addresses = getAddresses().map(a => ({ ...a, isDefault: a.id === id }));
-      saveAddresses(addresses);
+      saveAddresses(getAddresses().map(a => ({ ...a, isDefault: a.id === id })));
       renderAddresses();
     }
 
@@ -1960,7 +1231,6 @@
       const grid = document.getElementById('addressGrid');
       const addresses = getAddresses();
       const user = API.getUser();
-      // Auto-add user's profile address if no addresses exist
       if (addresses.length === 0 && user?.address) {
         addresses.push({ id: Date.now(), label: 'Default', name: user.name || '', address: user.address, city: user.city || 'Dhaka', phone: user.phone || '', isDefault: true });
         saveAddresses(addresses);
@@ -1968,44 +1238,20 @@
       if (addresses.length === 0) {
         grid.innerHTML = `<div style="text-align:center;padding:30px;grid-column:1/-1;">
           <div style="font-size:36px;margin-bottom:10px;">📍</div>
-          <p style="color:var(--fg2)">No saved addresses. Add one to speed up checkout!</p>
+          <p style="color:#94a3b8">No saved addresses yet. Add one to speed up checkout!</p>
         </div>`;
         return;
       }
       grid.innerHTML = addresses.map(a => `
         <div class="address-card ${a.isDefault ? 'default' : ''}">
           ${a.isDefault ? '<div class="default-tag">Default</div>' : ''}
-          <h4>${a.label || 'Address'}</h4>
-          <p>${a.name ? `<strong>${a.name}</strong><br>` : ''}${a.address}${a.city ? ', ' + a.city : ''}${a.phone ? '<br>📞 ' + a.phone : ''}</p>
+          <h4>${escapeHtml(a.label || 'Address')}</h4>
+          <p>${a.name ? `<strong>${escapeHtml(a.name)}</strong><br>` : ''}${escapeHtml(a.address)}${a.city ? ', ' + escapeHtml(a.city) : ''}${a.phone ? '<br>📞 ' + escapeHtml(a.phone) : ''}</p>
           <div class="address-card-actions">
-            ${!a.isDefault ? `<button onclick="setDefaultAddress(${a.id})">Set Default</button>` : ''}
-            <button onclick="deleteAddress(${a.id})">Remove</button>
+            ${!a.isDefault ? `<button type="button" onclick="setDefaultAddress(${a.id})">Set Default</button>` : ''}
+            <button type="button" onclick="deleteAddress(${a.id})">Remove</button>
           </div>
-        </div>
-      `).join('');
-    }
-
-    // ===== WISHLIST (IndexedDB) =====
-    function getWishlist() { return JSON.parse(localStorage.getItem('st_wishlist') || '[]'); }
-    function saveWishlistData(list) { localStorage.setItem('st_wishlist', JSON.stringify(list)); }
-
-    function addToWishlist(productId) {
-      const product = findProduct(productId);
-      if (!product) return;
-      const wishlist = getWishlist();
-      if (wishlist.find(w => w.id === productId)) { showToast('Already in wishlist'); return; }
-      wishlist.push({ id: product.id, name: product.name, price: product.price, emoji: product.emoji, brand: product.brand, addedAt: new Date().toISOString() });
-      saveWishlistData(wishlist);
-      updateWishlistBadge();
-      addActivity('cart', `Added ${product.name} to wishlist`);
-      showToast('Added to wishlist ❤️');
-    }
-
-    function removeFromWishlist(productId) {
-      const wishlist = getWishlist().filter(w => w.id !== productId);
-      saveWishlistData(wishlist);
-      renderWishlist();
-      updateWishlistBadge();
+        </div>`).join('');
     }
 
     function updateWishlistBadge() {
@@ -2021,161 +1267,146 @@
       if (wishlist.length === 0) {
         grid.innerHTML = `<div style="text-align:center;padding:30px;grid-column:1/-1;">
           <div style="font-size:36px;margin-bottom:10px;">❤️</div>
-          <p style="color:var(--fg2)">Your wishlist is empty. Browse products and save your favorites!</p>
+          <p style="color:#94a3b8">Your wishlist is empty. Save your favorite tech while browsing!</p>
           <a href="../index.html" class="btn btn-primary" style="margin-top:12px;display:inline-flex">Explore Products</a>
         </div>`;
         return;
       }
-      grid.innerHTML = wishlist.map(w => `
-        <div class="wishlist-item">
-          <div class="wishlist-item-icon">${w.emoji || '🛍️'}</div>
+      grid.innerHTML = wishlist.map(w => {
+        const safeId = escapeHtml(w.id);
+        const safeName = escapeHtml(w.name);
+        const safeEmoji = escapeHtml(w.emoji || '🛍️');
+        const thumb = w.img
+          ? `<img src="${escapeHtml(getAssetPath(w.img))}" alt="${safeName}" loading="lazy" />`
+          : safeEmoji;
+        return `<div class="wishlist-item">
+          <div class="wishlist-item-icon">${thumb}</div>
           <div class="wishlist-item-info">
-            <div class="wishlist-item-name">${w.name}</div>
-            <div style="font-size:12px;color:var(--fg2)">${w.brand || ''}</div>
-            <div class="wishlist-item-price">৳ ${w.price.toLocaleString()}</div>
+            <div class="wishlist-item-name">${safeName}</div>
+            <div style="font-size:12px;color:#94a3b8">${escapeHtml(w.brand || '')}</div>
+            <div class="wishlist-item-price">৳ ${Number(w.price || 0).toLocaleString()}</div>
           </div>
           <div class="wishlist-item-actions">
-            <button class="btn btn-primary btn-sm" onclick="addToCart('${w.id}',${w.price},'${w.emoji}');showToast('Added to cart ✓')">🛒</button>
-            <button class="btn btn-ghost btn-sm" onclick="removeFromWishlist('${w.id}')" style="color:#ef4444">✕</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="addToCart('${safeId}',${Number(w.price) || 0},'${safeEmoji}',event)" title="Add to cart">🛒</button>
+            <button type="button" class="btn btn-dark btn-sm" onclick="removeFromWishlist('${safeId}')" style="color:#f87171" title="Remove">✕</button>
           </div>
-        </div>
-      `).join('');
+        </div>`;
+      }).join('');
     }
 
-    // ===== ACTIVITY TIMELINE =====
-    function getActivities() { return JSON.parse(localStorage.getItem('st_activities') || '[]'); }
+    // Per-user scoped activity log
+    function getActivities() {
+      const key = _userKey('st_activities');
+      const scoped = _safeJsonGet(key, null);
+      if (Array.isArray(scoped)) return scoped;
+      const legacy = _safeJsonGet('st_activities', []);
+      if (Array.isArray(legacy) && legacy.length > 0) {
+        localStorage.setItem(key, JSON.stringify(legacy));
+        localStorage.removeItem('st_activities');
+        return legacy;
+      }
+      return [];
+    }
     function addActivity(type, text) {
       const activities = getActivities();
       activities.unshift({ type, text, time: new Date().toISOString() });
       if (activities.length > 50) activities.length = 50;
-      localStorage.setItem('st_activities', JSON.stringify(activities));
+      localStorage.setItem(_userKey('st_activities'), JSON.stringify(activities));
     }
 
     function renderActivity() {
       const list = document.getElementById('activityList');
       const activities = getActivities();
       if (activities.length === 0) {
-        list.innerHTML = '<li style="color:var(--fg2);padding:20px;text-align:center">No recent activity</li>';
+        list.innerHTML = '<li style="color:#94a3b8;padding:20px;text-align:center">No recent activity</li>';
         return;
       }
       const icons = { order: '📦', login: '🔓', profile: '👤', cart: '🛒' };
       list.innerHTML = activities.slice(0, 20).map(a => `
         <li class="activity-item">
-          <div class="activity-dot ${a.type}">${icons[a.type] || '📌'}</div>
+          <div class="activity-dot ${escapeHtml(a.type)}">${icons[a.type] || '📌'}</div>
           <div class="activity-content">
-            <h4>${a.text}</h4>
-            <p>${new Date(a.time).toLocaleString()}</p>
+            <h4>${escapeHtml(a.text)}</h4>
+            <p>${escapeHtml(new Date(a.time).toLocaleString())}</p>
           </div>
-        </li>
-      `).join('');
+        </li>`).join('');
     }
 
-    // ===== SECURITY =====
     function renderSecurity() {
       const grid = document.getElementById('securityGrid');
       const user = API.getUser();
-      const hasPassword = true;
       const hasPhone = !!user?.phone;
       const hasEmail = !!user?.email;
+      const safeEmail = escapeHtml(user?.email || 'No email set');
+      const safePhone = escapeHtml(user?.phone || 'No phone added');
+      const safeSess = escapeHtml(String(API.getSessionId() || '').substring(0, 12));
       grid.innerHTML = `
-        <div class="security-card">
-          <div class="sec-icon">🔑</div>
-          <h4>Password</h4>
-          <p>Your password protects your account. Change it regularly for security.</p>
-          <div class="sec-status good">Active</div>
-        </div>
-        <div class="security-card">
-          <div class="sec-icon">📧</div>
-          <h4>Email Verification</h4>
-          <p>${user?.email || 'No email set'}</p>
-          <div class="sec-status ${hasEmail ? 'good' : 'warn'}">${hasEmail ? 'Verified' : 'Not Set'}</div>
-        </div>
-        <div class="security-card">
-          <div class="sec-icon">📱</div>
-          <h4>Phone Number</h4>
-          <p>${user?.phone || 'No phone added'}</p>
-          <div class="sec-status ${hasPhone ? 'good' : 'warn'}">${hasPhone ? 'Active' : 'Not Set'}</div>
-        </div>
-        <div class="security-card">
-          <div class="sec-icon">🛡️</div>
-          <h4>Account Status</h4>
-          <p>Your account is in good standing with all features active.</p>
-          <div class="sec-status good">Secure</div>
-        </div>
-        <div class="security-card">
-          <div class="sec-icon">🌐</div>
-          <h4>Current Session</h4>
-          <p>Session ID: ${API.getSessionId().substring(0, 12)}...</p>
-          <div class="sec-status good">Active</div>
-        </div>
-        <div class="security-card">
-          <div class="sec-icon">🗄️</div>
-          <h4>Database Connection</h4>
-          <p>MySQL (Sohan_Tech_db) connected via XAMPP</p>
-          <div class="sec-status good">Connected</div>
-        </div>
-      `;
+        <div class="security-card"><div class="sec-icon">🔑</div><h4>Password</h4><p>Protected with SHA-256 salted hash. Update regularly.</p><div class="sec-status good">Active</div></div>
+        <div class="security-card"><div class="sec-icon">📧</div><h4>Email</h4><p>${safeEmail}</p><div class="sec-status ${hasEmail ? 'good' : 'warn'}">${hasEmail ? 'Configured' : 'Not Set'}</div></div>
+        <div class="security-card"><div class="sec-icon">📱</div><h4>Phone Number</h4><p>${safePhone}</p><div class="sec-status ${hasPhone ? 'good' : 'warn'}">${hasPhone ? 'Active' : 'Not Set'}</div></div>
+        <div class="security-card"><div class="sec-icon">🛡️</div><h4>Account Status</h4><p>Your account is active and in good standing.</p><div class="sec-status good">Secure</div></div>
+        <div class="security-card"><div class="sec-icon">🌐</div><h4>Current Session</h4><p>ID: ${safeSess}…</p><div class="sec-status good">Active</div></div>
+        <div class="security-card"><div class="sec-icon">☁️</div><h4>Sync Status</h4><p>Offline-safe local cache with cloud backup.</p><div class="sec-status good">${navigator.onLine ? 'Online' : 'Offline Cache'}</div></div>`;
     }
 
-    // ===== USERS (ADMIN) =====
     async function loadAllUsers() {
       const tbody = document.getElementById('usersTableBody');
-      tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;color:var(--fg2);">Loading...</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;color:#94a3b8;">Loading…</td></tr>';
       try {
         const res = await API.getUsers();
         allUsersData = res.data?.users || [];
         renderUsersTable(allUsersData);
       } catch (err) {
-        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center;color:#ef4444;">Error: ${err.message}</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center;color:#f87171;">Error: ${escapeHtml(err.message)}</td></tr>`;
       }
     }
 
     function renderUsersTable(users) {
       const tbody = document.getElementById('usersTableBody');
-      if (users.length === 0) { tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;color:var(--fg2);">No users found.</td></tr>'; return; }
-      tbody.innerHTML = users.map(u => `
-        <tr>
-          <td><strong>#${u.id}</strong></td>
-          <td><strong>${u.name}</strong></td>
-          <td>${u.email}</td>
-          <td>${u.phone || '—'}</td>
-          <td>${u.city || 'Dhaka'}</td>
-          <td><span class="role-badge ${u.role === 'admin' ? 'admin' : ''}" style="background:${u.role === 'admin' ? 'rgba(245,158,11,.15)' : 'rgba(99,102,241,.15)'}; color:${u.role === 'admin' ? '#f59e0b' : 'var(--accent)'}; border:1px solid ${u.role === 'admin' ? 'rgba(245,158,11,.3)' : 'rgba(99,102,241,.3)'}">${u.role.toUpperCase()}</span></td>
-          <td>${u.total_orders || 0}</td>
+      if (users.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;color:#94a3b8;">No users found.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = users.map(u => {
+        const role = String(u.role || 'user').toLowerCase();
+        return `<tr>
+          <td><strong>#${escapeHtml(u.id)}</strong></td>
+          <td><strong>${escapeHtml(u.name)}</strong></td>
+          <td>${escapeHtml(u.email)}</td>
+          <td>${escapeHtml(u.phone || '—')}</td>
+          <td>${escapeHtml(u.city || 'Dhaka')}</td>
+          <td><span class="role-badge ${role === 'admin' ? 'admin' : ''}">${escapeHtml(role.toUpperCase())}</span></td>
+          <td>${Number(u.total_orders || 0)}</td>
           <td>৳ ${Number(u.total_spent || 0).toLocaleString()}</td>
-          <td>${new Date(u.created_at).toLocaleDateString()}</td>
-        </tr>
-      `).join('');
+          <td>${escapeHtml(new Date(u.created_at).toLocaleDateString())}</td>
+        </tr>`;
+      }).join('');
     }
 
     function filterUsers(query) {
-      query = query.toLowerCase().trim();
-      if (!query) { renderUsersTable(allUsersData); return; }
+      const q = String(query || '').toLowerCase().trim();
+      if (!q) { renderUsersTable(allUsersData); return; }
       renderUsersTable(allUsersData.filter(u =>
-        u.name.toLowerCase().includes(query) || u.email.toLowerCase().includes(query) ||
-        (u.phone && u.phone.includes(query)) || (u.city && u.city.toLowerCase().includes(query))
+        String(u.name || '').toLowerCase().includes(q) ||
+        String(u.email || '').toLowerCase().includes(q) ||
+        String(u.phone || '').includes(q) ||
+        String(u.city || '').toLowerCase().includes(q)
       ));
     }
 
-    // ===== DASHBOARD DATA =====
     function renderDashboardData(user, stats = null) {
-      document.getElementById('dashName').textContent = user.name;
-      document.getElementById('dashEmailPhone').textContent = `${user.email} ${user.phone ? '• ' + user.phone : ''}`;
+      document.getElementById('dashName').textContent = user.name || 'User';
+      document.getElementById('dashEmailPhone').textContent = `${user.email || ''}${user.phone ? ' • ' + user.phone : ''}`;
       document.getElementById('dashAvatar').textContent = (user.name || 'U').charAt(0).toUpperCase();
       const roleBadge = document.getElementById('dashRole');
-      roleBadge.textContent = user.role.toUpperCase();
-      if (user.role === 'admin') roleBadge.classList.add('admin');
-      else roleBadge.classList.remove('admin');
+      const role = String(user.role || 'user').toLowerCase();
+      roleBadge.textContent = role.toUpperCase();
+      roleBadge.classList.toggle('admin', role === 'admin');
       if (user.created_at) {
-        try {
-          const dt = new Date(user.created_at);
-          if (!isNaN(dt.getTime())) {
-            const day = dt.getDate();
-            const month = dt.toLocaleDateString('en-US', { month: 'long' });
-            const year = dt.getFullYear();
-            document.getElementById('dashJoined').textContent = `${day} ${month} ${year}`;
-          }
-        } catch (e) { }
+        const dt = new Date(user.created_at);
+        document.getElementById('dashJoined').textContent = isNaN(dt.getTime()) ? '—' : dt.toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric' });
+      } else {
+        document.getElementById('dashJoined').textContent = '—';
       }
       document.getElementById('profName').value = user.name || '';
       document.getElementById('profEmail').value = user.email || '';
@@ -2183,7 +1414,7 @@
       document.getElementById('profCity').value = user.city || 'Dhaka';
       document.getElementById('profAddress').value = user.address || '';
       const usersTabBtn = document.getElementById('usersTabBtn');
-      if (usersTabBtn) usersTabBtn.style.display = user.role === 'admin' ? 'flex' : 'none';
+      if (usersTabBtn) usersTabBtn.style.display = role === 'admin' ? 'flex' : 'none';
       if (stats) {
         document.getElementById('statOrders').textContent = stats.total_orders || 0;
         document.getElementById('statCart').textContent = stats.cart_count || 0;
@@ -2192,7 +1423,6 @@
       }
     }
 
-    // ===== RENDER ACCOUNT VIEW =====
     async function renderAccountView() {
       const authView = document.getElementById('authView');
       const dashView = document.getElementById('dashView');
@@ -2202,25 +1432,30 @@
         authView.style.display = 'none';
         dashView.style.display = 'block';
         heroTitle.textContent = 'Account Dashboard';
-        heroSubtitle.textContent = 'Manage your profile, orders, addresses, and more.';
+        heroSubtitle.textContent = 'Manage your profile, orders, addresses, and wishlist.';
         const cachedUser = API.getUser();
-        renderDashboardData(cachedUser);
+        if (cachedUser) renderDashboardData(cachedUser);
         updateWishlistBadge();
         try {
-          const profileData = await API.getMe();
-          if (profileData?.user) renderDashboardData(profileData.user, profileData.stats);
-        } catch (e) { }
+          const ct = await dbGetCartTotal();
+          document.getElementById('statCart').textContent = ct.count || 0;
+        } catch (e) {}
         loadMyOrders();
       } else {
         authView.style.display = 'block';
         dashView.style.display = 'none';
         heroTitle.textContent = 'Sign In or Register';
-        heroSubtitle.textContent = 'Access your orders, saved items, and personalized shopping experience.';
+        heroSubtitle.textContent = 'Access your orders, saved addresses, wishlist, and personalized shopping experience.';
       }
     }
 
-    // Init
     document.addEventListener('DOMContentLoaded', () => {
+      const emailIn = document.getElementById('regEmail');
+      const passIn = document.getElementById('regPassword');
+      const phoneIn = document.getElementById('regPhone');
+      emailIn?.addEventListener('input', () => { if (emailIn.value && isValidEmail(emailIn.value)) { emailIn.classList.add('input-valid'); emailIn.classList.remove('input-invalid'); } });
+      passIn?.addEventListener('input', () => { if (passIn.value.length >= 6) { passIn.classList.add('input-valid'); passIn.classList.remove('input-invalid'); } });
+      phoneIn?.addEventListener('input', () => { if (phoneIn.value && isValidPhone(phoneIn.value)) { phoneIn.classList.add('input-valid'); phoneIn.classList.remove('input-invalid'); } });
       renderAccountView();
     });
   </script>

@@ -1,6 +1,6 @@
 # SOHAN TECH ⚡
 
-Modern, responsive e-commerce web platform for mobiles, laptops, chargers, drones, and tech accessories.
+Fast, offline-first e-commerce platform for mobiles, laptops, chargers, drones, and tech accessories. Built with static HTML/CSS/JS, IndexedDB offline storage, Supabase Cloud sync, and Midnight Obsidian & Cobalt UI.
 
 [![Live Demo](https://img.shields.io/badge/Live_Demo-sohantech.vercel.app-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://sohantech.vercel.app)
 [![Database](https://img.shields.io/badge/Database-Supabase_PostgreSQL-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)](https://supabase.com)
@@ -14,11 +14,12 @@ Visit the live deployment: **[https://sohantech.vercel.app](https://sohantech.ve
 ---
 
 ## ✨ Features
-- **Categorized Tech Catalog**: Smartphones, Laptops, Chargers, Accessories, and Drones with live brand filters.
-- **Client-Side Cart Engine**: IndexedDB offline persistence with seamless multi-item cart management.
-- **Order Tracking & Management**: Full receipt generation, receipt printing, and status monitoring.
-- **User Authentication**: Secure Login, Registration, and Profile sync powered by Supabase & REST API.
-- **Modern Responsive Design**: Adaptive dark/light theme switching with glassmorphism UI.
+- **Instant Load & PWA**: 100% WebP catalog, lazy Supabase SDK loading, Service Worker offline shell, installable manifest.
+- **Categorized Catalog**: Brand, tag (Sale/New/Hot), price range, in-page search, sort, and reset filters.
+- **Smart Finder (`⌘K`)**: Instant keyboard command palette with natural price queries (`under 50k`, `rtx`, `gan`).
+- **Cart, Wishlist & VS Compare**: Free-shipping progress bar, promo codes (`EXCHANGE15`, `SOHAN10`), guest Wishlist drawer, 3-item side-by-side VS Compare matrix.
+- **Orders & Account**: 4-step live order tracking stepper, invoice printing/sharing, profile/addresses/activity synced with IndexedDB + Supabase Cloud.
+- **Midnight Obsidian & Cobalt UI**: Consistent dark obsidian-cobalt cards & modals across both light and dark modes.
 
 ---
 
@@ -26,10 +27,14 @@ Visit the live deployment: **[https://sohantech.vercel.app](https://sohantech.ve
 
 ```text
 SOHAN TECH/
-├── index.html                     # Main storefront entry point
-├── README.md                      # Documentation
-├── vercel.json                    # Routing and deployment rules
-├── pages/                         # Category & functional pages
+├── index.html                 # Homepage entry point
+├── 404.html                   # Branded 404 page
+├── manifest.json              # PWA web app manifest
+├── sw.js                      # Service worker (offline shell + SWR cache)
+├── robots.txt                 # Crawler instructions
+├── sitemap.xml                # XML sitemap
+├── vercel.json                # Clean URLs, rewrites & security/cache headers
+├── pages/
 │   ├── accessories.html
 │   ├── account.html
 │   ├── chargers.html
@@ -38,27 +43,31 @@ SOHAN TECH/
 │   ├── mobiles.html
 │   ├── orders.html
 │   └── support.html
-├── css/                           # Design system & stylesheets
-│   └── style.css
-├── js/                            # Application JavaScript
-│   ├── api.js                     # Supabase & backend API integration
-│   ├── app.js                     # Catalog, cart, checkout & UI logic
-│   └── db.js                      # IndexedDB local storage engine
-├── images/                        # Static media assets & category icons
-└── backend/                       # API routes & database schemas
-    ├── api/                       # Auth, cart, orders, newsletter endpoints
-    ├── config/                    # Database and CORS configurations
-    ├── helpers/                   # Auth and response utilities
-    ├── schema.sql                 # MySQL schema
-    ├── supabase_schema.sql        # Supabase PostgreSQL schema
-    └── supabase_rls.sql           # Row Level Security policies
+├── css/
+│   └── style.css              # Unified Midnight Obsidian & Cobalt design system
+├── js/
+│   ├── api.js                 # Lazy-loaded Supabase Cloud API client
+│   ├── db.js                  # IndexedDB offline-first engine
+│   └── app.js                 # Catalog, cart, checkout, wishlist, compare, ⌘K
+├── images/
+│   ├── accessories/           # Optimized WebP product photos
+│   ├── banners/               # Optimized WebP hero & promo banners
+│   ├── categories/            # Category SVG icons
+│   ├── chargers/
+│   ├── drones/
+│   ├── icons/                 # PWA icons, favicon & admin avatar
+│   ├── laptops/
+│   └── mobiles/
+└── backend/
+    ├── supabase_schema.sql    # Supabase PostgreSQL schema
+    └── supabase_rls.sql       # Row Level Security policies
 ```
 
 ---
 
 ## 🛠️ Tech Stack
-- **Frontend**: Vanilla JavaScript (ES6+), HTML5, CSS3, IndexedDB API
-- **Database & Cloud**: Supabase (PostgreSQL), MySQL
+- **Frontend**: Vanilla JavaScript (ES6+), HTML5, CSS3, IndexedDB API, PWA (Service Worker & Manifest)
+- **Database & Cloud**: Supabase (PostgreSQL)
 - **Hosting**: Vercel
 
 ---
