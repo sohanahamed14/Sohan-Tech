@@ -2,14 +2,14 @@
 
 Fast, offline-first e-commerce platform for mobiles, laptops, chargers, drones, and tech accessories. Built with static HTML/CSS/JS, IndexedDB offline storage, Supabase Cloud sync, and Midnight Obsidian & Cobalt UI.
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-sohantech.vercel.app-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://sohantech.vercel.app)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-techshop.sohanahmed.co.uk-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://techshop.sohanahmed.co.uk)
 [![Database](https://img.shields.io/badge/Database-Supabase_PostgreSQL-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)](https://supabase.com)
 [![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](LICENSE)
 
 ---
 
 ## 🌐 Live Store
-Visit the live deployment: **[https://sohantech.vercel.app](https://sohantech.vercel.app)**
+Visit the live deployment: **[https://techshop.sohanahmed.co.uk](https://techshop.sohanahmed.co.uk)**
 
 ---
 
