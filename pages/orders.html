@@ -7,17 +7,20 @@
   <title>My Orders – SOHAN TECH</title>
   <meta name="description" content="View and track your order history at SOHAN TECH." />
   <meta name="theme-color" content="#070d19" />
+  <meta property="og:url" content="https://techshop.sohanahmed.co.uk/orders" />
+  <meta property="og:image" content="https://techshop.sohanahmed.co.uk/images/banners/exchange-offer.webp?v=7" />
   <meta property="og:title" content="My Orders – SOHAN TECH" />
   <meta property="og:description" content="Track your orders, status progress, and print invoices." />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary" />
+  <link rel="canonical" href="https://techshop.sohanahmed.co.uk/orders" />
   <link rel="manifest" href="/manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" /></noscript>
   <link rel="icon" type="image/svg+xml" href="../images/icons/icon.svg" />
-  <link rel="stylesheet" href="../css/style.css?v=6" />
+  <link rel="stylesheet" href="../css/style.css?v=7" />
   <script>(function () { const t = localStorage.getItem('st_theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); document.documentElement.setAttribute('data-theme', t); })();</script>
   <style>
     .orders-hero {
@@ -401,9 +404,9 @@
   <div class="toast" id="toast"></div>
   <button type="button" class="scroll-top" id="scrollTop" aria-label="Scroll to top">↑</button>
 
-  <script defer src="../js/api.js?v=6"></script>
-  <script defer src="../js/db.js?v=6"></script>
-  <script defer src="../js/app.js?v=6"></script>
+  <script defer src="../js/api.js?v=7"></script>
+  <script defer src="../js/db.js?v=7"></script>
+  <script defer src="../js/app.js?v=7"></script>
   <script>
     let allOrders = [];
     let currentStatus = 'all';
@@ -559,7 +562,7 @@
           const safeItemName = escapeHtml(item.name);
           const safeItemBrand = escapeHtml(item.brand || '');
           const iconContent = item.img
-            ? `<img src="${escapeHtml(getAssetPath(item.img))}" alt="${safeItemName}" loading="lazy" />`
+            ? `<img src="${escapeHtml(getAssetPath(item.img))}" alt="${safeItemName}" width="56" height="56" loading="lazy" decoding="async" />`
             : escapeHtml(item.emoji || '🛍️');
           return `<div class="order-item-row">
             <div class="order-item-emoji">${iconContent}</div>

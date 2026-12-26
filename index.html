@@ -10,7 +10,7 @@
   <meta property="og:description" content="Discover the latest mobiles, laptops, chargers, drones and accessories in Bangladesh." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://techshop.sohanahmed.co.uk/" />
-  <meta property="og:image" content="https://techshop.sohanahmed.co.uk/images/banners/exchange-offer.webp" />
+  <meta property="og:image" content="https://techshop.sohanahmed.co.uk/images/banners/exchange-offer.webp?v=7" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://techshop.sohanahmed.co.uk/" />
   <link rel="manifest" href="/manifest.json" />
@@ -19,8 +19,8 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" /></noscript>
   <link rel="icon" type="image/svg+xml" href="images/icons/icon.svg" />
-  <link rel="preload" as="image" href="images/banners/exchange-offer.webp" fetchpriority="high" />
-  <link rel="stylesheet" href="css/style.css?v=6" />
+  <link rel="preload" as="image" href="images/banners/exchange-offer.webp?v=7" fetchpriority="high" />
+  <link rel="stylesheet" href="css/style.css?v=7" />
   <script>(function(){const t=localStorage.getItem('st_theme')||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);})();</script>
 </head>
 <body>
@@ -30,7 +30,7 @@
     <div class="nav-inner">
       <!-- Left: Category Menu Drawer Button & Logo -->
       <div class="nav-left">
-        <button class="cat-menu-btn" id="catMenuBtn" aria-label="Browse Categories" title="Browse Categories">
+        <button type="button" class="cat-menu-btn" id="catMenuBtn" aria-label="Browse Categories" title="Browse Categories">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
         </button>
         <a href="index.html" class="nav-logo">SOHAN TECH</a>
@@ -167,7 +167,7 @@
         <input type="text" id="searchInput" placeholder="Search mobiles, laptops, accessories…" autocomplete="off" spellcheck="false" />
         <span class="search-kbd" id="searchClear" style="display:none" title="Clear">✕</span>
       </div>
-      <button id="closeSearch" aria-label="Close search">✕</button>
+      <button type="button" id="closeSearch" aria-label="Close search">✕</button>
     </div>
 
     <!-- Search Results Dropdown -->
@@ -181,7 +181,7 @@
   <aside class="cat-sidebar" id="catSidebar">
     <div class="cat-sidebar-header">
       <h3>Browse Categories</h3>
-      <button class="cat-sidebar-close" id="catSidebarClose" aria-label="Close menu">✕</button>
+      <button type="button" class="cat-sidebar-close" id="catSidebarClose" aria-label="Close menu">✕</button>
     </div>
     <div class="cat-sidebar-body">
       <a href="pages/mobiles.html" class="cat-sidebar-item"><img src="images/categories/1.svg" class="cat-svg-icon" width="18" height="18" alt="" /> Mobiles</a>
@@ -218,12 +218,12 @@
                     <span>⚡ 15% Extra Bonus Credit</span>
                   </div>
                   <div style="display:flex;gap:10px;flex-wrap:wrap">
-                    <button class="btn btn-primary slide-btn" style="background:#f97316;border-color:#f97316" onclick="openExchangeModal()">Exchange Now →</button>
+                    <button type="button" class="btn btn-primary slide-btn" style="background:#f97316;border-color:#f97316" onclick="openExchangeModal()">Exchange Now →</button>
                     <a href="pages/mobiles.html" class="btn btn-ghost slide-btn" style="color:#fff;border-color:rgba(255,255,255,.3)">Explore Mobiles</a>
                   </div>
                 </div>
                 <div class="slide-visual">
-                  <img src="images/banners/exchange-offer.webp" alt="Exchange Offer Bonus" width="1400" height="1050" fetchpriority="high" decoding="async" class="slide-phone-img" style="border-radius:14px;box-shadow:0 12px 36px rgba(0,0,0,.6)" />
+                  <img src="images/banners/exchange-offer.webp?v=7" alt="Exchange Offer Bonus" width="1200" height="675" fetchpriority="high" decoding="async" class="slide-phone-img" style="border-radius:14px;box-shadow:0 12px 36px rgba(0,0,0,.6)" />
                 </div>
               </div>
               <!-- Slide 2: iPhone 17 Flagship Launch -->
@@ -236,7 +236,7 @@
                   <button type="button" class="btn btn-primary slide-btn" style="background:#8b5cf6" onclick="buyNowHero('m2',event)">Buy iPhone 17 Pro Max →</button>
                 </div>
                 <div class="slide-visual">
-                  <img src="images/banners/iphone17-launch.webp" loading="lazy" decoding="async" alt="iPhone 17 Series Launch" width="1400" height="1050" class="slide-phone-img" style="border-radius:14px;box-shadow:0 12px 36px rgba(0,0,0,.6)" />
+                  <img src="images/banners/iphone17-launch.webp?v=7" loading="lazy" decoding="async" alt="iPhone 17 Series Launch" width="1200" height="675" class="slide-phone-img" style="border-radius:14px;box-shadow:0 12px 36px rgba(0,0,0,.6)" />
                 </div>
               </div>
               <!-- Slide 3: MacBook & Windows Deals -->
@@ -249,15 +249,15 @@
                   <a href="pages/laptops.html" class="btn btn-primary slide-btn" style="background:#0ea5e9">Shop Laptops →</a>
                 </div>
                 <div class="slide-visual">
-                  <img src="images/banners/laptop-deals.webp" loading="lazy" decoding="async" alt="Windows Laptops Deals" width="1400" height="783" class="slide-laptop-img" style="border-radius:14px;box-shadow:0 12px 36px rgba(0,0,0,.6)" />
+                  <img src="images/banners/laptop-deals.webp?v=7" loading="lazy" decoding="async" alt="Windows Laptops Deals" width="1200" height="675" class="slide-laptop-img" style="border-radius:14px;box-shadow:0 12px 36px rgba(0,0,0,.6)" />
                 </div>
               </div>
             </div>
             <!-- Slider Nav -->
-            <button class="slider-arrow slider-prev" id="sliderPrev" aria-label="Previous slide">
+            <button type="button" class="slider-arrow slider-prev" id="sliderPrev" aria-label="Previous slide">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
             </button>
-            <button class="slider-arrow slider-next" id="sliderNext" aria-label="Next slide">
+            <button type="button" class="slider-arrow slider-next" id="sliderNext" aria-label="Next slide">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
             </button>
             <div class="slider-dots" id="sliderDots">
@@ -269,7 +269,7 @@
         </div>
         <!-- Side Banners -->
         <div class="banner-side">
-          <a href="pages/laptops.html" class="side-card side-card-top" style="background-image:url('images/banners/laptop-deals.webp');background-size:cover;background-position:center">
+          <a href="pages/laptops.html" class="side-card side-card-top" style="background-image:url('images/banners/laptop-deals.webp?v=7');background-size:cover;background-position:center">
             <div class="side-card-bg" style="background:linear-gradient(135deg,rgba(7,13,25,.92),rgba(14,23,42,.72))"></div>
             <div class="side-card-content" style="position:relative;z-index:2">
               <span class="side-tag" style="color:#38bdf8">Best deals on</span>
@@ -280,7 +280,7 @@
               <span class="side-btn">Buy Now →</span>
             </div>
           </a>
-          <a href="#deals" class="side-card side-card-bottom" style="background-image:url('images/banners/gaming-zone.webp');background-size:cover;background-position:center">
+          <a href="#deals" class="side-card side-card-bottom" style="background-image:url('images/banners/gaming-zone.webp?v=7');background-size:cover;background-position:center">
             <div class="side-card-bg" style="background:linear-gradient(135deg,rgba(7,13,25,.92),rgba(30,27,75,.78))"></div>
             <div class="side-card-content" style="position:relative;z-index:2">
               <span class="side-tag" style="color:#fbbf24">Largest Tech Store</span>
@@ -330,7 +330,7 @@
         <div class="na-hero-card">
           <div class="na-glow"></div>
           <div class="na-image-wrap">
-            <img src="images/mobiles/s26-ultra.webp" loading="lazy" decoding="async" alt="Samsung Galaxy S26 Ultra" width="760" height="513" class="na-phone-img" />
+            <img src="images/mobiles/s26-ultra.webp?v=7" loading="lazy" decoding="async" alt="Samsung Galaxy S26 Ultra" width="900" height="675" class="na-phone-img" />
           </div>
           <div class="na-info">
             <div class="na-label">NEW ARRIVAL</div>
@@ -344,8 +344,8 @@
               <div class="na-discount">-10%</div>
             </div>
             <div class="na-actions">
-              <button class="btn btn-primary" onclick="addToCart('m6',134999,'📱',event)">Add to Cart</button>
-              <button class="btn btn-ghost na-wishlist" id="naWishlistBtn" onclick="toggleWishlist('m6', this)">♡ Wishlist</button>
+              <button type="button" class="btn btn-primary" onclick="addToCart('m6',134999,'📱',event)">Add to Cart</button>
+              <button type="button" class="btn btn-ghost na-wishlist" id="naWishlistBtn" onclick="toggleWishlist('m6', this)">♡ Wishlist</button>
             </div>
           </div>
         </div>
@@ -362,7 +362,7 @@
           <h2>পুরোনো ফোন দিয়ে নতুন ফোন কিনুন! <span>১৫% পর্যন্ত অতিরিক্ত বোনাস</span></h2>
           <p>Upgrade to the latest flagship phone. Get instant doorstep assessment, highest trade-in value, and an extra 15% discount voucher on your next purchase.</p>
           <div style="display:flex;gap:12px;flex-wrap:wrap">
-            <button class="btn btn-primary" style="background:#f97316;border-color:#f97316;padding:12px 24px;font-size:14px" onclick="openExchangeModal()">
+            <button type="button" class="btn btn-primary" style="background:#f97316;border-color:#f97316;padding:12px 24px;font-size:14px" onclick="openExchangeModal()">
               Calculate Trade-in Value ⚡
             </button>
             <a href="pages/mobiles.html" class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.3);padding:12px 20px;font-size:14px">
@@ -371,7 +371,7 @@
           </div>
         </div>
         <div class="exchange-strip-visual">
-          <img src="images/banners/exchange-offer.webp" alt="Exchange Offer Bonus" width="320" height="200" loading="lazy" decoding="async" class="exchange-strip-img" />
+          <img src="images/banners/exchange-offer.webp?v=7" alt="Exchange Offer Bonus" width="320" height="180" loading="lazy" decoding="async" class="exchange-strip-img" />
         </div>
       </div>
     </section>
@@ -389,7 +389,7 @@
     <!-- ===== DUAL PROMO BANNER GRID ===== -->
     <section class="promo-grid-dual">
       <a href="pages/accessories.html" class="promo-card-image">
-        <img src="images/banners/gadgets-banner.webp" loading="lazy" decoding="async" alt="Gadgets & Accessories" width="1400" height="1050" class="promo-card-bg" />
+        <img src="images/banners/gadgets-banner.webp?v=7" loading="lazy" decoding="async" alt="Gadgets & Accessories" width="1200" height="675" class="promo-card-bg" />
         <div class="promo-card-overlay">
           <span class="cat-promo-tag" style="background:#8b5cf6">Trending Tech</span>
           <h3>Gadgets Wonderland</h3>
@@ -398,11 +398,11 @@
         </div>
       </a>
       <a href="pages/laptops.html" class="promo-card-image">
-        <img src="images/banners/gaming-zone.webp" loading="lazy" decoding="async" alt="Pro Gaming Zone" width="1400" height="1050" class="promo-card-bg" />
+        <img src="images/banners/gaming-zone.webp?v=7" loading="lazy" decoding="async" alt="Pro Gaming Zone" width="1200" height="675" class="promo-card-bg" />
         <div class="promo-card-overlay">
           <span class="cat-promo-tag" style="background:#0ea5e9">Performance Beasts</span>
           <h3>Pro Gaming Arena</h3>
-          <p>RTX 40-Series laptops, ultra-responsive mechanical gear & high refresh rate setups.</p>
+          <p>RTX 50-Series &amp; 40-Series laptops, ultra-responsive mechanical gear & high refresh rate setups.</p>
           <span class="btn btn-primary" style="background:#0ea5e9;padding:8px 18px;font-size:12px">Shop Gaming Laptops →</span>
         </div>
       </a>
@@ -611,7 +611,7 @@
   <aside class="cart-drawer" id="cartDrawer">
     <div class="cart-header">
       <h3>Your Cart</h3>
-      <button class="cart-close" id="cartClose">✕</button>
+      <button type="button" class="cart-close" id="cartClose">✕</button>
     </div>
     <div class="cart-body" id="cartBody">
       <div class="cart-empty" id="cartEmpty">
@@ -622,7 +622,7 @@
     </div>
     <div class="cart-footer" id="cartFooter" style="display:none">
       <div class="cart-total">Total: <span id="cartTotal">৳ 0</span></div>
-      <button class="btn btn-primary full-btn" onclick="openCheckout()">Proceed to Checkout</button>
+      <button type="button" class="btn btn-primary full-btn" onclick="openCheckout()">Proceed to Checkout</button>
     </div>
   </aside>
 
@@ -631,7 +631,7 @@
     <div class="checkout-modal">
       <div class="checkout-header">
         <h3>🛒 Checkout</h3>
-        <button class="checkout-close" onclick="closeCheckout()">×</button>
+        <button type="button" class="checkout-close" onclick="closeCheckout()">×</button>
       </div>
       <div class="checkout-steps">
         <div class="step-dot active"></div>
@@ -642,8 +642,8 @@
       </div>
       <div class="checkout-body" id="checkoutBody"></div>
       <div class="checkout-footer">
-        <button class="btn btn-back" id="checkoutBack" onclick="prevStep()" style="display:none">← Back</button>
-        <button class="btn btn-primary" id="checkoutNext" onclick="nextStep()">Continue</button>
+        <button type="button" class="btn btn-back" id="checkoutBack" onclick="prevStep()" style="display:none">← Back</button>
+        <button type="button" class="btn btn-primary" id="checkoutNext" onclick="nextStep()">Continue</button>
       </div>
     </div>
   </div>
@@ -652,10 +652,10 @@
   <div class="toast" id="toast"></div>
 
   <!-- ===== SCROLL TO TOP ===== -->
-  <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">↑</button>
+  <button type="button" class="scroll-top" id="scrollTop" aria-label="Scroll to top">↑</button>
 
-  <script defer src="js/api.js?v=6"></script>
-  <script defer src="js/db.js?v=6"></script>
-  <script defer src="js/app.js?v=6"></script>
+  <script defer src="js/api.js?v=7"></script>
+  <script defer src="js/db.js?v=7"></script>
+  <script defer src="js/app.js?v=7"></script>
 </body>
 </html>

@@ -7,17 +7,20 @@
   <title>Support – SOHAN TECH</title>
   <meta name="description" content="SOHAN TECH Support – Safety information, genuine parts guidance, warranty, and contact us." />
   <meta name="theme-color" content="#070d19" />
+  <meta property="og:url" content="https://techshop.sohanahmed.co.uk/support" />
+  <meta property="og:image" content="https://techshop.sohanahmed.co.uk/images/banners/exchange-offer.webp?v=7" />
   <meta property="og:title" content="Support &amp; Safety – SOHAN TECH" />
   <meta property="og:description" content="Genuine parts guidance, warranty, returns, and 24/7 support." />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary" />
+  <link rel="canonical" href="https://techshop.sohanahmed.co.uk/support" />
   <link rel="manifest" href="/manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" /></noscript>
   <link rel="icon" type="image/svg+xml" href="../images/icons/icon.svg" />
-  <link rel="stylesheet" href="../css/style.css?v=6" />
+  <link rel="stylesheet" href="../css/style.css?v=7" />
   <script>(function () { const t = localStorage.getItem('st_theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); document.documentElement.setAttribute('data-theme', t); })();</script>
   <style>
     /* === SUPPORT PAGE EXTRAS === */
@@ -359,7 +362,7 @@
     <div class="nav-inner">
       <!-- Left: Category Menu Drawer Button & Logo -->
       <div class="nav-left">
-        <button class="cat-menu-btn" id="catMenuBtn" aria-label="Browse Categories" title="Browse Categories">
+        <button type="button" class="cat-menu-btn" id="catMenuBtn" aria-label="Browse Categories" title="Browse Categories">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round">
             <line x1="4" x2="20" y1="12" y2="12" />
@@ -535,7 +538,7 @@
           spellcheck="false" />
         <span class="search-kbd" id="searchClear" style="display:none" title="Clear">✕</span>
       </div>
-      <button id="closeSearch" aria-label="Close search">✕</button>
+      <button type="button" id="closeSearch" aria-label="Close search">✕</button>
     </div>
 
     <!-- Search Results Dropdown -->
@@ -549,7 +552,7 @@
   <aside class="cat-sidebar" id="catSidebar">
     <div class="cat-sidebar-header">
       <h3>Browse Categories</h3>
-      <button class="cat-sidebar-close" id="catSidebarClose" aria-label="Close menu">✕</button>
+      <button type="button" class="cat-sidebar-close" id="catSidebarClose" aria-label="Close menu">✕</button>
     </div>
     <div class="cat-sidebar-body">
       <a href="mobiles.html" class="cat-sidebar-item">📱 Phones</a>
@@ -806,7 +809,7 @@
   <aside class="cart-drawer" id="cartDrawer">
     <div class="cart-header">
       <h3>Your Cart</h3>
-      <button class="cart-close" id="cartClose">✕</button>
+      <button type="button" class="cart-close" id="cartClose">✕</button>
     </div>
     <div class="cart-body" id="cartBody">
       <div class="cart-empty" id="cartEmpty">
@@ -817,7 +820,7 @@
     </div>
     <div class="cart-footer" id="cartFooter" style="display:none">
       <div class="cart-total">Total: <span id="cartTotal">৳ 0</span></div>
-      <button class="btn btn-primary full-btn" onclick="openCheckout()">Proceed to Checkout</button>
+      <button type="button" class="btn btn-primary full-btn" onclick="openCheckout()">Proceed to Checkout</button>
     </div>
   </aside>
 
@@ -826,7 +829,7 @@
     <div class="checkout-modal">
       <div class="checkout-header">
         <h3>🛒 Checkout</h3>
-        <button class="checkout-close" onclick="closeCheckout()">×</button>
+        <button type="button" class="checkout-close" onclick="closeCheckout()">×</button>
       </div>
       <div class="checkout-steps">
         <div class="step-dot active"></div>
@@ -837,18 +840,18 @@
       </div>
       <div class="checkout-body" id="checkoutBody"></div>
       <div class="checkout-footer">
-        <button class="btn btn-back" id="checkoutBack" onclick="prevStep()" style="display:none">← Back</button>
-        <button class="btn btn-primary" id="checkoutNext" onclick="nextStep()">Continue</button>
+        <button type="button" class="btn btn-back" id="checkoutBack" onclick="prevStep()" style="display:none">← Back</button>
+        <button type="button" class="btn btn-primary" id="checkoutNext" onclick="nextStep()">Continue</button>
       </div>
     </div>
   </div>
 
   <div class="toast" id="toast"></div>
-  <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">↑</button>
+  <button type="button" class="scroll-top" id="scrollTop" aria-label="Scroll to top">↑</button>
 
-  <script defer src="../js/api.js?v=6"></script>
-  <script defer src="../js/db.js?v=6"></script>
-  <script defer src="../js/app.js?v=6"></script>
+  <script defer src="../js/api.js?v=7"></script>
+  <script defer src="../js/db.js?v=7"></script>
+  <script defer src="../js/app.js?v=7"></script>
 </body>
 
 </html>

@@ -16,15 +16,17 @@ function escapeHtml(str) {
 window.escapeHtml = escapeHtml;
 
 // Dynamic asset and page path resolver (works for /, /mobiles, /pages/mobiles.html, and file://)
+const ASSET_VER = '7';
 function getAssetPath(path) {
   if (!path) return '';
   if (/^(https?:|data:|blob:)/i.test(path)) return path;
   const cleaned = path.replace(/^(\.\.\/)+/, '').replace(/^\/+/, '');
+  const versioned = cleaned.includes('?') ? cleaned : `${cleaned}?v=${ASSET_VER}`;
   if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
-    return '/' + cleaned;
+    return '/' + versioned;
   }
   const isSub = window.location.pathname.split('/').includes('pages');
-  return isSub ? '../' + cleaned : cleaned;
+  return isSub ? '../' + versioned : versioned;
 }
 window.getAssetPath = getAssetPath;
 
@@ -61,6 +63,8 @@ function highlight(rawText, query) {
 // ===== CATALOG DATA (placeholder replaced with WebP catalog) =====
 const PRODUCTS = {
   mobiles: [
+    { id: 'm22', brand: 'Samsung', name: 'Galaxy Z Fold 7', desc: '8.0" Dynamic AMOLED 2X · Ultra-Thin 8.9mm Titanium · 200MP · Snapdragon 8 Elite', price: 234999, old: 249999, badge: 'New', emoji: '📱', img: 'images/mobiles/m22.webp', bg: 'linear-gradient(135deg,#0f172a,#1e3a8a)', rating: 4.9, reviews: 842 },
+    { id: 'm23', brand: 'Google', name: 'Pixel 10 Pro XL', desc: 'Tensor G5 3nm · 50MP Pro Triple Camera · 6.8" Super Actua · Gemini Live AI', price: 129999, old: 139999, badge: 'New', emoji: '📱', img: 'images/mobiles/m23.webp', bg: 'linear-gradient(135deg,#1e293b,#334155)', rating: 4.9, reviews: 1180 },
     { id: 'm1', brand: 'Samsung', name: 'Galaxy Z Fold 6', desc: '7.6" Dynamic AMOLED 2X · Armor Aluminum · Snapdragon 8 Gen 3 · 12GB RAM', price: 219999, old: 239999, badge: 'Hot', emoji: '📱', img: 'images/mobiles/m1.webp', bg: 'linear-gradient(135deg,#0f2027,#203a43)', rating: 4.8, reviews: 1102 },
     { id: 'm2', brand: 'Apple', name: 'iPhone 17 Pro Max', desc: 'A19 Pro · 48MP Tetraprism · Cosmic Orange · Titanium · ProMotion 120Hz', price: 199999, old: null, badge: 'New', emoji: '📱', img: 'images/mobiles/m2.webp', bg: 'linear-gradient(135deg,#2c2c2c,#1a1a1a)', rating: 4.9, reviews: 4120 },
     { id: 'm3', brand: 'Apple', name: 'iPhone 17 Pro', desc: 'A19 Pro · 48MP Fusion Camera · ProMotion · Ceramic Shield · Apple AI', price: 174999, old: null, badge: 'New', emoji: '📱', img: 'images/mobiles/m3.webp', bg: 'linear-gradient(135deg,#3a3a3a,#1c1c1c)', rating: 4.9, reviews: 3450 },
@@ -84,6 +88,8 @@ const PRODUCTS = {
     { id: 'm21', brand: 'Tecno', name: 'Spark 30 Pro', desc: '108MP Triple Camera · 6.78" 120Hz · 5000mAh · 33W Fast Charge', price: 13999, old: null, badge: 'Hot', emoji: '📱', img: 'images/mobiles/m21.webp', bg: 'linear-gradient(135deg,#0575E6,#021B79)', rating: 4.2, reviews: 2340 },
   ],
   laptops: [
+    { id: 'l24', brand: 'Apple', name: 'MacBook Pro 16" M5 Max', desc: 'M5 Max 16-Core · 64GB Unified Memory · 1TB SSD · Nano-Texture XDR', price: 469999, old: 499999, badge: 'New', emoji: '💻', img: 'images/laptops/l24.webp', bg: 'linear-gradient(135deg,#0b1326,#1e293b)', rating: 5.0, reviews: 690 },
+    { id: 'l25', brand: 'ASUS', name: 'ROG Flow Z13 2026', desc: 'Ryzen AI Max+ 395 · 13.4" 2.5K 180Hz Nebula · 32GB · Detachable RGB KB', price: 264999, old: 284999, badge: 'New', emoji: '💻', img: 'images/laptops/l25.webp', bg: 'linear-gradient(135deg,#0f172a,#312e81)', rating: 4.9, reviews: 415 },
     { id: 'l1', brand: 'Razer', name: 'Blade 16', desc: 'RTX 4090 16GB · Mini-LED Dual-Mode · CNC Aluminum', price: 459999, old: 489999, badge: 'Sale', emoji: '💻', img: 'images/laptops/l1.webp', bg: 'linear-gradient(135deg,#11998e,#38ef7d)', rating: 4.8, reviews: 450 },
     { id: 'l2', brand: 'Apple', name: 'MacBook Pro 16" M3 Max', desc: 'M3 Max 16-core · 40-core GPU · 48GB · Liquid Retina XDR', price: 420999, old: null, badge: 'New', emoji: '💻', img: 'images/laptops/l2.webp', bg: 'linear-gradient(135deg,#232526,#414345)', rating: 5.0, reviews: 1120 },
     { id: 'l3', brand: 'MSI', name: 'Titan GT77 HX', desc: 'RTX 4090 · i9 · 64GB · 4K 144Hz', price: 379999, old: 399999, badge: 'Sale', emoji: '💻', img: 'images/laptops/l3.webp', bg: 'linear-gradient(135deg,#f7797d,#FBD786)', rating: 4.8, reviews: 310 },
@@ -109,6 +115,8 @@ const PRODUCTS = {
     { id: 'l23', brand: 'Lenovo', name: 'IdeaPad Slim 5', desc: 'Snapdragon X Plus · 14" 2.8K OLED · 16GB · 512GB', price: 89999, old: 99999, badge: 'Sale', emoji: '💻', img: 'images/laptops/l23.webp', bg: 'linear-gradient(135deg,#c9d6ff,#e2e2e2)', rating: 4.5, reviews: 2340 },
   ],
   chargers: [
+    { id: 'c22', brand: 'Anker', name: 'Prime 300W GaN Station', desc: '6 Ports · Dual 140W PD 3.1 · Smart TFT Wattage Display · ActiveShield 3.0', price: 16999, old: 19999, badge: 'New', emoji: '⚡', img: 'images/chargers/c22.webp', bg: 'linear-gradient(135deg,#0f172a,#1e3a8a)', rating: 4.9, reviews: 920 },
+    { id: 'c23', brand: 'Belkin', name: 'UltraCharge Pro Qi2 25W 3-in-1', desc: 'Qi2.2 25W CryoBoost Cooling · Magnetic Stand for Phone, Watch & Earbuds', price: 14499, old: 16499, badge: 'New', emoji: '🔋', img: 'images/chargers/c23.webp', bg: 'linear-gradient(135deg,#1e293b,#475569)', rating: 4.8, reviews: 640 },
     { id: 'c1', brand: 'UGREEN', name: 'Nexode 300W GaN Desktop', desc: '5 Ports · 300W Total · PD3.1 · Smart Display · Cooling Fan', price: 14999, old: 17999, badge: 'Sale', emoji: '⚡', img: 'images/chargers/c1.webp', bg: 'linear-gradient(135deg,#0cebeb,#20e3b2)', rating: 4.8, reviews: 1120 },
     { id: 'c2', brand: 'Belkin', name: 'BoostCharge Pro 3-in-1', desc: '15W MagSafe · Charges iPhone, Watch & AirPods Simultaneously', price: 12999, old: 14999, badge: 'Hot', emoji: '🔋', img: 'images/chargers/c2.webp', bg: 'linear-gradient(135deg,#bdc3c7,#2c3e50)', rating: 4.8, reviews: 1205 },
     { id: 'c3', brand: 'Anker', name: 'Prime 250W Desktop', desc: '6 Ports · 250W Total · AI Smart Power Distribution · LED Display', price: 11999, old: 13999, badge: 'Sale', emoji: '⚡', img: 'images/chargers/c3.webp', bg: 'linear-gradient(135deg,#ff512f,#dd2476)', rating: 4.9, reviews: 2340 },
@@ -132,6 +140,8 @@ const PRODUCTS = {
     { id: 'c21', brand: 'UGREEN', name: '25W Samsung Fast Charger', desc: '25W USB-C · AFC · Compatible Galaxy & More', price: 1499, old: 1799, badge: 'Sale', emoji: '⚡', img: 'images/chargers/c21.webp', bg: 'linear-gradient(135deg,#56ab2f,#a8e063)', rating: 4.7, reviews: 5890 },
   ],
   accessories: [
+    { id: 'a22', brand: 'Apple', name: 'AirPods Max (USB-C)', desc: 'Lossless USB-C Audio · Pro-Level ANC · Spatial Audio · Midnight Aluminum', price: 68999, old: 74999, badge: 'New', emoji: '🎧', img: 'images/accessories/a22.webp', bg: 'linear-gradient(135deg,#0f172a,#334155)', rating: 4.9, reviews: 2150 },
+    { id: 'a23', brand: 'DJI', name: 'Osmo Pocket 3 Creator Combo', desc: '1-Inch CMOS 4K/120fps · 3-Axis Gimbal · Rotating OLED · DJI Mic 2 Included', price: 64999, old: 69999, badge: 'Hot', emoji: '📹', img: 'images/accessories/a23.webp', bg: 'linear-gradient(135deg,#0c4a6e,#1e293b)', rating: 4.9, reviews: 1840 },
     { id: 'a1', brand: 'Apple', name: 'Vision Pro 2', desc: 'M5 Chip · Micro-OLED · Spatial Computing · EyeSight · 3D Video', price: 499999, old: null, badge: 'New', emoji: '🥽', img: 'images/accessories/a1.webp', bg: 'linear-gradient(135deg,#ece9e6,#ffffff)', rating: 4.8, reviews: 890 },
     { id: 'a2', brand: 'Apple', name: 'Apple Watch Series 10', desc: '46mm · Always-On Retina · ECG · Crash Detection', price: 49999, old: null, badge: 'New', emoji: '⌚', img: 'images/accessories/a2.webp', bg: 'linear-gradient(135deg,#b0bec5,#607d8b)', rating: 4.8, reviews: 9870 },
     { id: 'a3', brand: 'Sony', name: 'WH-1000XM6', desc: 'Industry-leading ANC · 40hr Battery · Hi-Res Audio · Multi-point', price: 34999, old: 39999, badge: 'Sale', emoji: '🎧', img: 'images/accessories/a3.webp', bg: 'linear-gradient(135deg,#1a1a2e,#16213e)', rating: 4.9, reviews: 8901 },
@@ -155,26 +165,28 @@ const PRODUCTS = {
     { id: 'a21', brand: 'Xiaomi', name: 'Redmi Buds 6 Pro', desc: 'ANC 55dB · 38hr Total · LDAC · Dual Driver', price: 3999, old: 4999, badge: 'Sale', emoji: '🎵', img: 'images/accessories/a21.webp', bg: 'linear-gradient(135deg,#a18cd1,#fbc2eb)', rating: 4.5, reviews: 7890 },
   ],
   drones: [
-    { id: 'd1', brand: 'DJI', name: 'Mavic 3 Pro', desc: 'Triple-Camera System · 4/3 CMOS Hasselblad Camera · 43-Min Flight Time · 15km O3+ HD Video', price: 249999, old: 269999, badge: 'Sale', emoji: '🚁', img: 'images/drones/drone.webp', bg: 'linear-gradient(135deg,#1f1c2c,#928dab)', rating: 4.9, reviews: 1240 },
-    { id: 'd2', brand: 'DJI', name: 'Air 3S', desc: 'Dual 1" CMOS Primary Camera · 48MP HDR · 45-Min Flight · Omnidirectional Obstacle Sensing', price: 134999, old: 149999, badge: 'Sale', emoji: '🚁', img: 'images/drones/drone.webp', bg: 'linear-gradient(135deg,#3a6186,#89253e)', rating: 4.8, reviews: 920 },
-    { id: 'd3', brand: 'DJI', name: 'Avata 2', desc: 'FPV Drone · 1/1.3" CMOS Super-Wide 4K/60fps · 23-Min Flight · ACRO Tricks & Motion Controller', price: 119999, old: null, badge: 'Hot', emoji: '🚁', img: 'images/drones/drone.webp', bg: 'linear-gradient(135deg,#2C3E50,#FD746C)', rating: 4.8, reviews: 645 },
-    { id: 'd4', brand: 'DJI', name: 'Mini 4 Pro', desc: 'Under 249g Ultra-Light · Omnidirectional Sensing · 4K/60fps HDR True Vertical Shooting', price: 99999, old: null, badge: 'New', emoji: '🚁', img: 'images/drones/drone.webp', bg: 'linear-gradient(135deg,#FFAF7B,#D76D77)', rating: 4.8, reviews: 890 },
-    { id: 'd5', brand: 'Autel', name: 'EVO Nano+', desc: '249g · 1/1.28" CMOS 50MP RYYB Color Array · PDAF+CDAF Autofocus · 28-Min Flight', price: 84999, old: 94999, badge: 'Hot', emoji: '🚁', img: 'images/drones/drone.webp', bg: 'linear-gradient(135deg,#eb3349,#f45c43)', rating: 4.7, reviews: 512 },
-    { id: 'd6', brand: 'DJI', name: 'Inspire 3', desc: 'Full-Frame 8K Cinema Drone · ProRes RAW / CinemaDNG · RTK Centimeter-level Positioning', price: 999999, old: 1050000, badge: 'Hot', emoji: '🚁', img: 'images/drones/drone.webp', bg: 'linear-gradient(135deg,#000000,#434343)', rating: 5.0, reviews: 180 },
-    { id: 'd7', brand: 'Autel', name: 'EVO Lite+', desc: '6K 30fps Video · 1" CMOS Sensor · 40-Min Flight · Dynamic Track 2.1 · 12km Transmission', price: 149999, old: 164999, badge: 'Sale', emoji: '🚁', img: 'images/drones/drone.webp', bg: 'linear-gradient(135deg,#f857a6,#ff5858)', rating: 4.7, reviews: 340 },
-    { id: 'd8', brand: 'Autel', name: 'EVO II Pro V3', desc: '6K 1" Sony Sensor · 12-bit A-Log · 360° Obstacle Avoidance · 42-Min Flight', price: 219999, old: 239999, badge: 'Sale', emoji: '🚁', img: 'images/drones/drone.webp', bg: 'linear-gradient(135deg,#4e54c8,#8f94fb)', rating: 4.8, reviews: 420 },
-    { id: 'd9', brand: 'Skydio', name: 'Skydio 2+ Cinema Kit', desc: 'Autonomous 360° AI Tracking & Follow-Me · 4K60 HDR · KeyFrame Flight Paths', price: 189999, old: null, badge: 'Hot', emoji: '🚁', img: 'images/drones/drone.webp', bg: 'linear-gradient(135deg,#0f2027,#203a43)', rating: 4.8, reviews: 290 },
-    { id: 'd10', brand: 'DJI', name: 'Mini 3 Fly More Combo', desc: 'Under 249g · 4K HDR · 38-Min Battery · True Vertical Shooting · Level 5 Wind Resistance', price: 69999, old: 79999, badge: 'Sale', emoji: '🚁', img: 'images/drones/drone.webp', bg: 'linear-gradient(135deg,#11998e,#38ef7d)', rating: 4.7, reviews: 1450 },
-    { id: 'd11', brand: 'DJI', name: 'Neo Compact Drone', desc: '135g Palm Takeoff & Landing · AI Subject Tracking · 4K Ultra-Stabilized Video', price: 27999, old: 32999, badge: 'New', emoji: '🚁', img: 'images/drones/drone.webp', bg: 'linear-gradient(135deg,#fc4a1a,#f7b733)', rating: 4.6, reviews: 830 },
-    { id: 'd12', brand: 'Holy Stone', name: 'HS720G 2-Axis Gimbal', desc: '4K EIS Camera · 2-Axis Gimbal · Brushless Motor · GPS Auto Return · 26-Min Flight', price: 39999, old: 45999, badge: 'Sale', emoji: '🚁', img: 'images/drones/drone.webp', bg: 'linear-gradient(135deg,#2980b9,#2c3e50)', rating: 4.4, reviews: 920 },
-    { id: 'd13', brand: 'Holy Stone', name: 'HS175D 4K GPS Drone', desc: '4K Ultra HD Camera · GPS Assisted Flight · Optical Flow Positioning · 46-Min (2 Batteries)', price: 24999, old: 29999, badge: 'Sale', emoji: '🚁', img: 'images/drones/drone.webp', bg: 'linear-gradient(135deg,#373b44,#4286f4)', rating: 4.3, reviews: 1120 },
-    { id: 'd14', brand: 'Holy Stone', name: 'HS440 Foldable FPV', desc: '1080P HD Auto-Adjustable Camera · 20-Min Flight · Gravity Sensor · Voice Control', price: 14999, old: 17999, badge: 'Hot', emoji: '🚁', img: 'images/drones/drone.webp', bg: 'linear-gradient(135deg,#8e2de2,#4a00e0)', rating: 4.3, reviews: 750 },
-    { id: 'd15', brand: 'BetaFPV', name: 'Cetus Pro FPV Kit', desc: 'Ready to Fly FPV Drone · Includes VR02 FPV Goggles + LiteRadio 2 SE Transmitter', price: 34999, old: 39999, badge: 'Hot', emoji: '🚁', img: 'images/drones/drone.webp', bg: 'linear-gradient(135deg,#ff416c,#ff4b2b)', rating: 4.7, reviews: 580 },
-    { id: 'd16', brand: 'BetaFPV', name: 'Pavo20 Whoop Quadcopter', desc: 'HD Digital VTX Support · Pocket-Sized Cinematic Cinewhoop · Carbon Fiber Frame', price: 21999, old: null, badge: 'New', emoji: '🚁', img: 'images/drones/drone.webp', bg: 'linear-gradient(135deg,#134e5e,#71b280)', rating: 4.6, reviews: 310 },
-    { id: 'd17', brand: 'DJI', name: 'Mavic 3 Classic', desc: '4/3 CMOS Hasselblad 5.1K HD · 46-Min Flight Time · Omnidirectional Obstacle Sensing', price: 169999, old: 184999, badge: 'Sale', emoji: '🚁', img: 'images/drones/drone.webp', bg: 'linear-gradient(135deg,#005aa7,#fffde4)', rating: 4.9, reviews: 840 },
-    { id: 'd18', brand: 'DJI', name: 'Matrice 350 RTK', desc: 'Commercial Enterprise Grade · 55-Min Flight · IP55 Weatherproof · 2.7kg Payload Support', price: 849999, old: null, badge: 'Hot', emoji: '🚁', img: 'images/drones/drone.webp', bg: 'linear-gradient(135deg,#141e30,#243b55)', rating: 5.0, reviews: 95 },
-    { id: 'd19', brand: 'Autel', name: 'EVO Max 4T', desc: 'Triple Optical + Thermal + Night Vision Zoom · Autonomous Obstacle Avoidance · A-Mesh 1.0', price: 699999, old: null, badge: 'New', emoji: '🚁', img: 'images/drones/drone.webp', bg: 'linear-gradient(135deg,#e65c00,#F9D423)', rating: 4.9, reviews: 110 },
-    { id: 'd20', brand: 'DJI', name: 'FPV Combo 4K', desc: '140km/h High-Speed Racing Drone · 150° Super-Wide FOV 4K/60fps · Emergency Brake & Hover', price: 109999, old: 124999, badge: 'Sale', emoji: '🚁', img: 'images/drones/drone.webp', bg: 'linear-gradient(135deg,#cc2b5e,#753a88)', rating: 4.7, reviews: 740 },
+    { id: 'd21', brand: 'DJI', name: 'Mavic 4 Pro Cine', desc: '100MP Hasselblad 6K/60fps · 360° Infinity Gimbal · 51-Min Flight · O4+', price: 289999, old: 315000, badge: 'New', emoji: '🚁', img: 'images/drones/d21.webp', bg: 'linear-gradient(135deg,#0b1326,#334155)', rating: 5.0, reviews: 530 },
+    { id: 'd22', brand: 'DJI', name: 'Flip Fly More Combo', desc: 'Foldable Full-Coverage Prop Guards · 4K/60fps 1/1.3" CMOS · Palm Takeoff', price: 64999, old: 72999, badge: 'New', emoji: '🚁', img: 'images/drones/d22.webp', bg: 'linear-gradient(135deg,#1e293b,#0284c7)', rating: 4.8, reviews: 760 },
+    { id: 'd1', brand: 'DJI', name: 'Mavic 3 Pro', desc: 'Triple-Camera System · 4/3 CMOS Hasselblad Camera · 43-Min Flight Time · 15km O3+ HD Video', price: 249999, old: 269999, badge: 'Sale', emoji: '🚁', img: 'images/drones/d-mavic.webp', bg: 'linear-gradient(135deg,#1f1c2c,#928dab)', rating: 4.9, reviews: 1240 },
+    { id: 'd2', brand: 'DJI', name: 'Air 3S', desc: 'Dual 1" CMOS Primary Camera · 48MP HDR · 45-Min Flight · Omnidirectional Obstacle Sensing', price: 134999, old: 149999, badge: 'Sale', emoji: '🚁', img: 'images/drones/d-mavic.webp', bg: 'linear-gradient(135deg,#3a6186,#89253e)', rating: 4.8, reviews: 920 },
+    { id: 'd3', brand: 'DJI', name: 'Avata 2', desc: 'FPV Drone · 1/1.3" CMOS Super-Wide 4K/60fps · 23-Min Flight · ACRO Tricks & Motion Controller', price: 119999, old: null, badge: 'Hot', emoji: '🚁', img: 'images/drones/d-fpv.webp', bg: 'linear-gradient(135deg,#2C3E50,#FD746C)', rating: 4.8, reviews: 645 },
+    { id: 'd4', brand: 'DJI', name: 'Mini 4 Pro', desc: 'Under 249g Ultra-Light · Omnidirectional Sensing · 4K/60fps HDR True Vertical Shooting', price: 99999, old: null, badge: 'New', emoji: '🚁', img: 'images/drones/d-mini.webp', bg: 'linear-gradient(135deg,#FFAF7B,#D76D77)', rating: 4.8, reviews: 890 },
+    { id: 'd5', brand: 'Autel', name: 'EVO Nano+', desc: '249g · 1/1.28" CMOS 50MP RYYB Color Array · PDAF+CDAF Autofocus · 28-Min Flight', price: 84999, old: 94999, badge: 'Hot', emoji: '🚁', img: 'images/drones/d-autel.webp', bg: 'linear-gradient(135deg,#eb3349,#f45c43)', rating: 4.7, reviews: 512 },
+    { id: 'd6', brand: 'DJI', name: 'Inspire 3', desc: 'Full-Frame 8K Cinema Drone · ProRes RAW / CinemaDNG · RTK Centimeter-level Positioning', price: 999999, old: 1050000, badge: 'Hot', emoji: '🚁', img: 'images/drones/d-cinema.webp', bg: 'linear-gradient(135deg,#000000,#434343)', rating: 5.0, reviews: 180 },
+    { id: 'd7', brand: 'Autel', name: 'EVO Lite+', desc: '6K 30fps Video · 1" CMOS Sensor · 40-Min Flight · Dynamic Track 2.1 · 12km Transmission', price: 149999, old: 164999, badge: 'Sale', emoji: '🚁', img: 'images/drones/d-autel.webp', bg: 'linear-gradient(135deg,#f857a6,#ff5858)', rating: 4.7, reviews: 340 },
+    { id: 'd8', brand: 'Autel', name: 'EVO II Pro V3', desc: '6K 1" Sony Sensor · 12-bit A-Log · 360° Obstacle Avoidance · 42-Min Flight', price: 219999, old: 239999, badge: 'Sale', emoji: '🚁', img: 'images/drones/d-autel.webp', bg: 'linear-gradient(135deg,#4e54c8,#8f94fb)', rating: 4.8, reviews: 420 },
+    { id: 'd9', brand: 'Skydio', name: 'Skydio 2+ Cinema Kit', desc: 'Autonomous 360° AI Tracking & Follow-Me · 4K60 HDR · KeyFrame Flight Paths', price: 189999, old: null, badge: 'Hot', emoji: '🚁', img: 'images/drones/d-consumer.webp', bg: 'linear-gradient(135deg,#0f2027,#203a43)', rating: 4.8, reviews: 290 },
+    { id: 'd10', brand: 'DJI', name: 'Mini 3 Fly More Combo', desc: 'Under 249g · 4K HDR · 38-Min Battery · True Vertical Shooting · Level 5 Wind Resistance', price: 69999, old: 79999, badge: 'Sale', emoji: '🚁', img: 'images/drones/d-mini.webp', bg: 'linear-gradient(135deg,#11998e,#38ef7d)', rating: 4.7, reviews: 1450 },
+    { id: 'd11', brand: 'DJI', name: 'Neo Compact Drone', desc: '135g Palm Takeoff & Landing · AI Subject Tracking · 4K Ultra-Stabilized Video', price: 27999, old: 32999, badge: 'New', emoji: '🚁', img: 'images/drones/d-mini.webp', bg: 'linear-gradient(135deg,#fc4a1a,#f7b733)', rating: 4.6, reviews: 830 },
+    { id: 'd12', brand: 'Holy Stone', name: 'HS720G 2-Axis Gimbal', desc: '4K EIS Camera · 2-Axis Gimbal · Brushless Motor · GPS Auto Return · 26-Min Flight', price: 39999, old: 45999, badge: 'Sale', emoji: '🚁', img: 'images/drones/d-consumer.webp', bg: 'linear-gradient(135deg,#2980b9,#2c3e50)', rating: 4.4, reviews: 920 },
+    { id: 'd13', brand: 'Holy Stone', name: 'HS175D 4K GPS Drone', desc: '4K Ultra HD Camera · GPS Assisted Flight · Optical Flow Positioning · 46-Min (2 Batteries)', price: 24999, old: 29999, badge: 'Sale', emoji: '🚁', img: 'images/drones/d-consumer.webp', bg: 'linear-gradient(135deg,#373b44,#4286f4)', rating: 4.3, reviews: 1120 },
+    { id: 'd14', brand: 'Holy Stone', name: 'HS440 Foldable FPV', desc: '1080P HD Auto-Adjustable Camera · 20-Min Flight · Gravity Sensor · Voice Control', price: 14999, old: 17999, badge: 'Hot', emoji: '🚁', img: 'images/drones/d-consumer.webp', bg: 'linear-gradient(135deg,#8e2de2,#4a00e0)', rating: 4.3, reviews: 750 },
+    { id: 'd15', brand: 'BetaFPV', name: 'Cetus Pro FPV Kit', desc: 'Ready to Fly FPV Drone · Includes VR02 FPV Goggles + LiteRadio 2 SE Transmitter', price: 34999, old: 39999, badge: 'Hot', emoji: '🚁', img: 'images/drones/d-fpv.webp', bg: 'linear-gradient(135deg,#ff416c,#ff4b2b)', rating: 4.7, reviews: 580 },
+    { id: 'd16', brand: 'BetaFPV', name: 'Pavo20 Whoop Quadcopter', desc: 'HD Digital VTX Support · Pocket-Sized Cinematic Cinewhoop · Carbon Fiber Frame', price: 21999, old: null, badge: 'New', emoji: '🚁', img: 'images/drones/d-fpv.webp', bg: 'linear-gradient(135deg,#134e5e,#71b280)', rating: 4.6, reviews: 310 },
+    { id: 'd17', brand: 'DJI', name: 'Mavic 3 Classic', desc: '4/3 CMOS Hasselblad 5.1K HD · 46-Min Flight Time · Omnidirectional Obstacle Sensing', price: 169999, old: 184999, badge: 'Sale', emoji: '🚁', img: 'images/drones/d-mavic.webp', bg: 'linear-gradient(135deg,#005aa7,#fffde4)', rating: 4.9, reviews: 840 },
+    { id: 'd18', brand: 'DJI', name: 'Matrice 350 RTK', desc: 'Commercial Enterprise Grade · 55-Min Flight · IP55 Weatherproof · 2.7kg Payload Support', price: 849999, old: null, badge: 'Hot', emoji: '🚁', img: 'images/drones/d-cinema.webp', bg: 'linear-gradient(135deg,#141e30,#243b55)', rating: 5.0, reviews: 95 },
+    { id: 'd19', brand: 'Autel', name: 'EVO Max 4T', desc: 'Triple Optical + Thermal + Night Vision Zoom · Autonomous Obstacle Avoidance · A-Mesh 1.0', price: 699999, old: null, badge: 'New', emoji: '🚁', img: 'images/drones/d-cinema.webp', bg: 'linear-gradient(135deg,#e65c00,#F9D423)', rating: 4.9, reviews: 110 },
+    { id: 'd20', brand: 'DJI', name: 'FPV Combo 4K', desc: '140km/h High-Speed Racing Drone · 150° Super-Wide FOV 4K/60fps · Emergency Brake & Hover', price: 109999, old: 124999, badge: 'Sale', emoji: '🚁', img: 'images/drones/d-fpv.webp', bg: 'linear-gradient(135deg,#cc2b5e,#753a88)', rating: 4.7, reviews: 740 },
   ]
 };
 
@@ -371,7 +383,7 @@ function renderCartBody() {
     const safeDesc = escapeHtml(item.desc || '');
     const safeId = escapeHtml(item.id);
     const iconContent = item.img
-      ? `<img src="${escapeHtml(getAssetPath(item.img))}" alt="${safeName}" loading="lazy" decoding="async" />`
+      ? `<img src="${escapeHtml(getAssetPath(item.img))}" alt="${safeName}" width="56" height="56" loading="lazy" decoding="async" />`
       : escapeHtml(item.emoji || '🛍️');
 
     html += `<div class="cart-item">
@@ -570,7 +582,7 @@ async function renderCheckoutStep() {
       subtotal += t;
       if (item.oldPrice) savings += (item.oldPrice - item.price) * qty;
       const iconEl = item.img
-        ? `<img src="${escapeHtml(getAssetPath(item.img))}" alt="${escapeHtml(item.name)}" />`
+        ? `<img src="${escapeHtml(getAssetPath(item.img))}" alt="${escapeHtml(item.name)}" width="48" height="48" decoding="async" />`
         : escapeHtml(item.emoji || '🛍️');
       items += `<div class="review-item">
         <div class="review-icon">${iconEl}</div>
@@ -1077,7 +1089,7 @@ function renderWishlistDrawer() {
     const safeBrand = escapeHtml(w.brand || '');
     const safeEmoji = escapeHtml(w.emoji || '🛍️');
     const thumb = w.img
-      ? `<img src="${escapeHtml(getAssetPath(w.img))}" alt="${safeName}" loading="lazy" />`
+      ? `<img src="${escapeHtml(getAssetPath(w.img))}" alt="${safeName}" width="56" height="56" loading="lazy" decoding="async" />`
       : safeEmoji;
     return `<div class="wish-drawer-item">
       <div class="cart-item-icon" onclick="closeWishlist();openQuickView('${safeId}')" style="cursor:pointer">${thumb}</div>
@@ -1209,7 +1221,7 @@ function renderCompareDock() {
     const p = getProductById(id);
     if (!p) return '';
     return `<div class="cd-chip" title="${escapeHtml(p.name)}">
-      <img src="${escapeHtml(getAssetPath(p.img))}" alt="${escapeHtml(p.name)}" />
+      <img src="${escapeHtml(getAssetPath(p.img))}" alt="${escapeHtml(p.name)}" width="36" height="36" decoding="async" />
       <button type="button" onclick="toggleCompare('${escapeHtml(id)}')" aria-label="Remove">×</button>
     </div>`;
   }).join('');
@@ -1253,7 +1265,7 @@ function openCompareModal() {
     return `<div class="cm-col">
       <button type="button" class="cm-remove" onclick="toggleCompare('${escapeHtml(p.id)}'); if(getCompareList().length>0){openCompareModal();}else{closeCompareModal();}" aria-label="Remove">×</button>
       <div class="cm-img-wrap">
-        <img src="${escapeHtml(getAssetPath(p.img))}" alt="${escapeHtml(p.name)}" />
+        <img src="${escapeHtml(getAssetPath(p.img))}" alt="${escapeHtml(p.name)}" width="140" height="140" decoding="async" />
       </div>
       <div class="cm-brand">${escapeHtml(p.brand)}</div>
       <div class="cm-name">${escapeHtml(p.name)}</div>
@@ -1319,7 +1331,7 @@ function openQuickView(productId) {
       <div class="qv-grid">
         <div class="qv-stage" id="qvStage">
           ${p.badge ? `<span class="product-badge ${escapeHtml(p.badge.toLowerCase())}">${escapeHtml(p.badge)}</span>` : ''}
-          <img src="${escapeHtml(getAssetPath(p.img))}" alt="${escapeHtml(p.name)}" id="qvImg" />
+          <img src="${escapeHtml(getAssetPath(p.img))}" alt="${escapeHtml(p.name)}" id="qvImg" width="320" height="320" decoding="async" />
           <div class="qv-stage-hint">Move cursor to inspect</div>
         </div>
         <div class="qv-info">
@@ -1481,7 +1493,7 @@ function triggerFlyToCart(sourceEvent, product) {
   const orb = document.createElement('div');
   orb.className = 'fly-orb';
   if (product?.img) {
-    orb.innerHTML = `<img src="${escapeHtml(getAssetPath(product.img))}" alt="" />`;
+    orb.innerHTML = `<img src="${escapeHtml(getAssetPath(product.img))}" alt="" width="36" height="36" decoding="async" />`;
   } else {
     orb.textContent = product?.emoji || '⚡';
   }
@@ -1819,7 +1831,7 @@ function renderCommandResults(rawQuery) {
     html += `<div class="cmd-group-label">${maxPrice !== null ? `Tech under ৳ ${maxPrice.toLocaleString()}` : (q ? 'Matching Tech' : 'Trending Flagships')}</div>`;
     products.forEach(p => {
       html += `<button type="button" class="cmd-item ${idx === 0 ? 'active' : ''}" data-idx="${idx}" onclick="runCmdItem(${idx})">
-        <div class="cmd-thumb"><img src="${escapeHtml(getAssetPath(p.img))}" alt="${escapeHtml(p.name)}" /></div>
+        <div class="cmd-thumb"><img src="${escapeHtml(getAssetPath(p.img))}" alt="${escapeHtml(p.name)}" width="40" height="40" decoding="async" /></div>
         <div class="cmd-meta">
           <div class="cmd-title">${escapeHtml(p.brand)} ${escapeHtml(p.name)}</div>
           <div class="cmd-sub">${escapeHtml(p.desc)}</div>
@@ -2026,7 +2038,7 @@ function renderSearchResults(query) {
       html += `
         <div class="srp-item" data-cat="${safeCat}" data-id="${safeId}" onclick="handleSearchClick('${safeCat}','${safeId}')">
           <div class="srp-item-icon">
-            ${p.img ? `<img src="${escapeHtml(getAssetPath(p.img))}" alt="${safeName}" loading="lazy" />` : `<span style="font-size:18px">${safeEmoji}</span>`}
+            ${p.img ? `<img src="${escapeHtml(getAssetPath(p.img))}" alt="${safeName}" width="48" height="48" loading="lazy" decoding="async" />` : `<span style="font-size:18px">${safeEmoji}</span>`}
             ${p.badge ? `<span class="srp-item-badge ${badgeClass}">${escapeHtml(p.badge)}</span>` : ''}
           </div>
           <div class="srp-item-body">
@@ -2201,14 +2213,14 @@ function initCatSidebar() {
 
 // ===== LIVE RECENT PURCHASE POPUP SYSTEM =====
 const LIVE_PURCHASES = [
-  { name: 'Samsung Galaxy S26 Ultra 5G', img: 'images/mobiles/m6.webp', city: 'Dhanmondi, Dhaka', time: '12 mins ago', id: 'm6', price: 134999 },
-  { name: 'iPhone 17 Pro Max (Cosmic Orange)', img: 'images/mobiles/m2.webp', city: 'Gulshan, Dhaka', time: '24 mins ago', id: 'm2', price: 199999 },
-  { name: 'MacBook Air M5 24GB', img: 'images/laptops/l15.webp', city: 'GEC Circle, Chittagong', time: '41 mins ago', id: 'l15', price: 149999 },
-  { name: 'Apple AirPods Pro 2 (USB-C)', img: 'images/accessories/a6.webp', city: 'Sylhet Sadar', time: '18 mins ago', id: 'a6', price: 29999 },
-  { name: 'Anker Prime 250W 6-Port GaN', img: 'images/chargers/c3.webp', city: 'Uttara, Dhaka', time: '7 mins ago', id: 'c3', price: 11999 },
-  { name: 'Apple Watch Series 10 46mm', img: 'images/accessories/a2.webp', city: 'Banani, Dhaka', time: '32 mins ago', id: 'a2', price: 49999 },
-  { name: 'Xiaomi 15 Ultra (Leica Quad)', img: 'images/mobiles/m10.webp', city: 'Rajshahi', time: '15 mins ago', id: 'm10', price: 99999 },
-  { name: 'DJI Mini 4 Pro 4K HDR', img: 'images/drones/drone.webp', city: "Cox's Bazar", time: '55 mins ago', id: 'd4', price: 99999 }
+  { name: 'Samsung Galaxy Z Fold 7', img: 'images/mobiles/m22.webp', city: 'Dhanmondi, Dhaka', time: '8 mins ago', id: 'm22', price: 234999 },
+  { name: 'MacBook Pro 16" M5 Max', img: 'images/laptops/l24.webp', city: 'Gulshan, Dhaka', time: '14 mins ago', id: 'l24', price: 469999 },
+  { name: 'iPhone 17 Pro Max (Cosmic Orange)', img: 'images/mobiles/m2.webp', city: 'Banani, Dhaka', time: '24 mins ago', id: 'm2', price: 199999 },
+  { name: 'DJI Mavic 4 Pro Cine', img: 'images/drones/d21.webp', city: "Cox's Bazar", time: '31 mins ago', id: 'd21', price: 289999 },
+  { name: 'Apple AirPods Max (USB-C)', img: 'images/accessories/a22.webp', city: 'GEC Circle, Chittagong', time: '18 mins ago', id: 'a22', price: 68999 },
+  { name: 'Anker Prime 300W GaN Station', img: 'images/chargers/c22.webp', city: 'Uttara, Dhaka', time: '7 mins ago', id: 'c22', price: 16999 },
+  { name: 'DJI Osmo Pocket 3 Creator Combo', img: 'images/accessories/a23.webp', city: 'Sylhet Sadar', time: '39 mins ago', id: 'a23', price: 64999 },
+  { name: 'DJI Mini 4 Pro 4K HDR', img: 'images/drones/d-mini.webp', city: 'Rajshahi', time: '52 mins ago', id: 'd4', price: 99999 }
 ];
 
 let liveToastIndex = 0;
@@ -2303,7 +2315,7 @@ function createExchangeModal() {
       </div>
       <div class="exchange-modal-body">
         <div class="exchange-banner-preview">
-          <img src="${escapeHtml(getAssetPath('images/banners/exchange-offer.webp'))}" alt="Exchange Offer Bonus" />
+          <img src="${escapeHtml(getAssetPath('images/banners/exchange-offer.webp'))}" alt="Exchange Offer Bonus" width="480" height="270" loading="lazy" decoding="async" />
         </div>
         <div class="exchange-form-grid">
           <div class="form-group">

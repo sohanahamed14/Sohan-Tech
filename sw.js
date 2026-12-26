@@ -1,18 +1,18 @@
-// SOHAN TECH — Service Worker v6 (instant repeat loads + offline shell)
-const CACHE_NAME = 'st-cache-v6';
+// SOHAN TECH — Service Worker v7 (instant repeat loads + offline shell)
+const CACHE_NAME = 'st-cache-v7';
 const SHELL_ASSETS = [
   '/',
   '/index.html',
   '/404.html',
   '/manifest.json',
-  '/css/style.css?v=6',
-  '/js/api.js?v=6',
-  '/js/db.js?v=6',
-  '/js/app.js?v=6',
+  '/css/style.css?v=7',
+  '/js/api.js?v=7',
+  '/js/db.js?v=7',
+  '/js/app.js?v=7',
   '/images/icons/icon.svg',
   '/images/icons/admin-avatar.webp',
-  '/images/banners/exchange-offer.webp',
-  '/images/mobiles/s26-ultra.webp'
+  '/images/banners/exchange-offer.webp?v=7',
+  '/images/mobiles/s26-ultra.webp?v=7'
 ];
 
 self.addEventListener('install', (event) => {
